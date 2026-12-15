@@ -1565,7 +1565,7 @@ function validateContent() {
 <script>
 /* ================= 저장 ================= */
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-const APP_VERSION = '16.457', APP_DATE = '2026-12-16 0052';
+const APP_VERSION = '16.458', APP_DATE = '2026-12-16 0107';
 /* v16.260 얻은 글쇠(키캡) 한 가지 모양 — 1장 v16.180 키캡을 기준으로, 장 조명·화면 거리에 상관없이 1~10장이 같게 보이도록 그늘과 색을 미리 칠함(빛을 받지 않음).
    __axKeyMesh(T, ch): 떠오르는 글쇠 하나 · __axKeyLine(T, cam, MG, n): 화면에서 늘 같은 거리·자리에 줄 서는 자리 */
 /* v16.299 구르미(영어판 3·4·5장이 함께 씀): 모아와 늘 함께 다니는 작은 구름(1·2장과 같은 모습). follow면 모아 왼쪽 조금 앞 위(화면 기준)에 떠서 따라옴.
@@ -15705,7 +15705,7 @@ build(E) { const {T, S, rnd, M, add, flat, MG, burst, sleep} = E;
 };
 })();
 </script>
-<script type="text/plain" id="a3-lib-suhodae">/* 글쇠 수호대 v2.4 (v16.457, 선생님 "시작") — 반 전체가 마을 문을 지키는 지키기 게임. 새 모듈: 다른 장 모듈은 고치지 않고 불러 쓰기만 함 */
+<script type="text/plain" id="a3-lib-suhodae">/* 글쇠 수호대 v2.4 (v16.458, 선생님 "시작") — 반 전체가 마을 문을 지키는 지키기 게임. 새 모듈: 다른 장 모듈은 고치지 않고 불러 쓰기만 함 */
 (function () {
 /* ── 글쇠 수호대 규칙(화면과 떨어진 부분: TV·혼자·집 모드·규칙 계산이 함께 씀) ── */
 const SU = {
@@ -16930,7 +16930,7 @@ window.__SUHO = {open: suhoOpen, ver: SUHO_VER, sim: suSim, room: () => { const 
    기존 12종 동물·꾸미지 않은 동물 모습·명단 없는 반의 로그인은 그대로. */
 (function () {
   /* ── 1. 새 동물 8종 ── */
-  window.AVATARS_PLUS = ['🐧', '🐘', '🦒', '🐮', '🦕', '🦌', '🐝', '🐑'];   /* v16.455 고슴도치·라쿤(너구리)·햄스터·거북이 → 젖소·공룡·사슴·꿀벌 */
+  window.AVATARS_PLUS = ['🐧', '🐘', '🦦', '🐮', '🦕', '🦌', '🐝', '🐑'];   /* v16.455 고슴도치·라쿤(너구리)·햄스터·거북이 → 젖소·공룡·사슴·꿀벌, v16.458 기린 → 수달 */
   Object.assign(G3.ANI, {
     '🐧': {c: '#343a40', ear: 'none', belly: '#ffffff', face: '#ffffff', limb: '#495057', x: 'peng'},
     '🐘': {c: '#adb5bd', ear: 'none', x: 'ele'},
@@ -17650,7 +17650,7 @@ window.suCSV = (rows, file) => { const q = v => { v = String(v === undefined || 
   const HAB = {'🦊': 'forest', '🐻': 'forest', '🦌': 'forest', '🐵': 'forest', '🐨': 'forest',
     '🦁': 'savanna', '🦒': 'savanna', '🐘': 'savanna',
     '🐱': 'yard', '🐶': 'yard', '🐰': 'yard', '🐥': 'yard', '🐮': 'yard', '🐑': 'yard', '🐝': 'yard',
-    '🐸': 'pond', '🦕': 'pond', '🐧': 'ice', '🐼': 'bamboo', '🐯': 'bamboo'};
+    '🐸': 'pond', '🦕': 'pond', '🦦': 'pond', '🐧': 'ice', '🐼': 'bamboo', '🐯': 'bamboo'};
   const NAME = {forest: '🌲 숲', savanna: '🌾 초원', yard: '🏡 마을 마당', pond: '🪷 연못', ice: '🧊 얼음 바다', bamboo: '🎋 대나무 숲'};
   const E = (c, w, h, x, y) => `radial-gradient(ellipse ${w}% ${h}% at ${x}% ${y}%, ${c} 96%, #0000 100%)`;
   const D = (c, r, x, y) => `radial-gradient(circle ${r}px at ${x}% ${y}%, ${c} 92%, #0000 100%)`;
@@ -17684,6 +17684,38 @@ window.suCSV = (rows, file) => { const q = v => { v = String(v === undefined || 
       if (u && pv && !pv.dataset.hab) { const h = HAB[avatarOf(u)] || 'yard'; pv.dataset.hab = h; pv.insertAdjacentHTML('beforeend', `<span class="hab">${NAME[h]}</span>`); } } catch (e) {}
     return r;
   };
+})();
+
+/* v16.458 기린 → 수달(선생님 "기린 목이 길지 않아" → 시안 "적용해", 배 조개 없이). 예전에 기린을 고른 아이는 수달로 보임. 꾸미기 배경은 연못 */
+(function () {
+  if (typeof avatarOf === 'function') { const a0 = avatarOf; avatarOf = function (u) { const a = a0(u); return a === '🦒' ? '🦦' : a; }; window.avatarOf = avatarOf; }
+  try { if (pickedAvatar === '🦒') pickedAvatar = '🦦'; } catch (e) {}
+  Object.assign(ART.FACES, {
+    '🦦': () => `<ellipse cx="10" cy="32" rx="5" ry="4.5" fill="#6e4329"/><ellipse cx="54" cy="32" rx="5" ry="4.5" fill="#6e4329"/><ellipse cx="32" cy="36" rx="25" ry="21" fill="#8a5a3b"/><ellipse cx="32" cy="46" rx="16" ry="9" fill="#f1dcc0"/><circle cx="24" cy="32" r="3.4" fill="#212529"/><circle cx="40" cy="32" r="3.4" fill="#212529"/><circle cx="25.2" cy="30.8" r="1.2" fill="#fff"/><circle cx="41.2" cy="30.8" r="1.2" fill="#fff"/><ellipse cx="32" cy="41" rx="4.5" ry="3" fill="#3b2416"/><path d="M20 44 L10 42 M20 46 L10 47 M44 44 L54 42 M44 46 L54 47" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/><ellipse cx="16" cy="40" rx="3.5" ry="2.2" fill="#ff8fab" opacity=".5"/><ellipse cx="48" cy="40" rx="3.5" ry="2.2" fill="#ff8fab" opacity=".5"/>`
+  });
+/* 수달 3D: 넓적한 머리, 옆에 붙은 작은 귀, 얼굴 아래 넓은 크림색, 큰 코·수염, 턱부터 배까지 크림색, 굵은 꼬리, 물갈퀴 발 */
+(function () {
+  G3.ANI['🦦'] = {c: '#8a5a3b', ear: 'none', belly: '#f1dcc0', limb: '#6e4329', x: 'otter2'};
+  const prev = G3.animalX;
+  G3.animalX = function (g, C) {
+    if (prev) prev.call(this, g, C);
+    if (C.x !== 'otter2') return;
+    const T = this.T, add = o => { g.add(o); return o; };
+    const rm = (px, py, pz) => { const o = g.children.find(m => m.isMesh && Math.abs(m.position.x - px) < .01 && Math.abs(m.position.y - py) < .01 && Math.abs(m.position.z - pz) < .01); if (o) g.remove(o); return o; };
+    const hd = g.children.find(m => m.isMesh && Math.abs(m.position.y - 1.04) < .01 && m.geometry.parameters && Math.abs(m.geometry.parameters.radius - .46) < .01); if (hd) hd.scale.set(1.1, .9, 1);   /* 넓적한 머리 */
+    rm(0, 1.01, .5);
+    const on = (dx, dy, dz, r, col, sx, sy) => { const v = new T.Vector3(dx, dy, dz).normalize(), px = v.x * .46 * 1.1, py = 1.04 + v.y * .46 * .9, pz = v.z * .46; const m = add(this.m(this.sph(r, 16), col, px, py, pz)); m.scale.set(sx || 1, sy || 1, .32); m.lookAt(px * 4, 1.04 + (py - 1.04) * 4, pz * 4); return m; };
+    on(0, -.5, 1, .19, '#f1dcc0', 1.6, .8);   /* 얼굴 아래 넓은 크림색 */
+    const ns = add(this.m(this.sph(.075, 12), '#3b2416', 0, .97, .5)); ns.scale.set(1.3, .8, .8);   /* 큰 코 */
+    [-1, 1].forEach(s => { add(this.m(this.sph(.075, 10), '#6e4329', s * .47, 1.16, -.02)).scale.set(1, .85, .6);   /* 옆에 붙은 작은 귀 */
+      [0, 1, 2].forEach(k => { const w = add(this.m(this.box(.2, .01, .01), '#f8f9fa', s * .26, .97 - k * .035, .43)); w.rotation.z = s * (.14 - k * .14); w.rotation.y = -s * .3; }); });
+    const th = add(this.m(this.sph(.2, 14), '#f1dcc0', 0, .74, .2)); th.scale.set(1.2, .6, .7);   /* 턱밑 크림색 */
+    /* 굵고 끝이 가는 꼬리 */
+    for (let i = 0; i < 14; i++) { const t = i / 13; add(this.m(this.sph(.15 - t * .1, 10), '#7a4c2e', 0, .2 - t * .1, -.32 - t * .5)); }
+    /* 물갈퀴 발 */
+    [-1, 1].forEach(s => { const f = add(this.m(this.sph(.08, 10), '#5a3520', s * .17, .05, .2)); f.scale.set(1.3, .35, .9); });
+  };
+})();
 })();</script>
 <script>
 /* ================= 모험 3D (1~10장) — 처음 열 때만 3D 엔진과 그 장을 만든다 ================= */
