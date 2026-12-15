@@ -1565,7 +1565,7 @@ function validateContent() {
 <script>
 /* ================= 저장 ================= */
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-const APP_VERSION = '16.444', APP_DATE = '2026-12-15 2316';
+const APP_VERSION = '16.445', APP_DATE = '2026-12-15 2323';
 /* v16.260 얻은 글쇠(키캡) 한 가지 모양 — 1장 v16.180 키캡을 기준으로, 장 조명·화면 거리에 상관없이 1~10장이 같게 보이도록 그늘과 색을 미리 칠함(빛을 받지 않음).
    __axKeyMesh(T, ch): 떠오르는 글쇠 하나 · __axKeyLine(T, cam, MG, n): 화면에서 늘 같은 거리·자리에 줄 서는 자리 */
 /* v16.299 구르미(영어판 3·4·5장이 함께 씀): 모아와 늘 함께 다니는 작은 구름(1·2장과 같은 모습). follow면 모아 왼쪽 조금 앞 위(화면 기준)에 떠서 따라옴.
@@ -15705,7 +15705,7 @@ build(E) { const {T, S, rnd, M, add, flat, MG, burst, sleep} = E;
 };
 })();
 </script>
-<script type="text/plain" id="a3-lib-suhodae">/* 글쇠 수호대 v1.7 (v16.444, 선생님 "시작") — 반 전체가 마을 문을 지키는 지키기 게임. 새 모듈: 다른 장 모듈은 고치지 않고 불러 쓰기만 함 */
+<script type="text/plain" id="a3-lib-suhodae">/* 글쇠 수호대 v1.8 (v16.445, 선생님 "시작") — 반 전체가 마을 문을 지키는 지키기 게임. 새 모듈: 다른 장 모듈은 고치지 않고 불러 쓰기만 함 */
 (function () {
 /* ── 글쇠 수호대 규칙(화면과 떨어진 부분: TV·혼자·집 모드·규칙 계산이 함께 씀) ── */
 const SU = {
@@ -15768,12 +15768,18 @@ function suMkCloud(W, road, kind, wordFor, d, lane) {
   const c = {id: W.nextId++, road, d: d != null ? d : SU.GATE_R + SU.SEA_D + suRand() * 3, sp, kind, hp: K.hp, owner: owner ? owner.key : '', word: wd.w, big: wd.big || hard ? 1 : 0, lane: lane != null ? lane : (suRand() - .5) * 1.6, ph: suRand() * 6, hold: 0};
   W.clouds.push(c); return c;
 }
+/* v16.445 구름 간격(선생님 "뭉쳐서 겹침"): 같은 길 앞 구름이 나온 자리에서 SU_GAP만큼 나아가야 그 길에 새 구름. 비어 있는 다른 길로 보내고, 다 차 있으면 가장 덜 찬 길의 맨 뒤 구름보다 SU_GAP 뒤(먼 바다)에서 나옴 — 기다리지 않으므로 구름 수·어려움은 그대로 */
+const SU_GAP = 2.6;
+const suBack = (W, k) => W.clouds.reduce((m, c) => !c.dead && c.road === k ? Math.max(m, c.d) : m, -1e9);
+const suFree = (W, k) => suBack(W, k) <= SU.GATE_R + SU.SEA_D - SU_GAP;
 function suSpawn(W, wordFor) {
   let road = W.nextRoad >= 0 && W.nextRoad < W.nroads ? W.nextRoad : Math.floor(suRand() * W.nroads);
+  let d0 = null; if (!suFree(W, road)) { const fr = []; for (let k = 0; k < W.nroads; k++) if (suFree(W, k)) fr.push(k); if (fr.length) road = suPick(fr); else { road = 0; for (let k = 1; k < W.nroads; k++) if (suBack(W, k) < suBack(W, road)) road = k; d0 = suBack(W, road) + SU_GAP; } }
   W.nextRoad = Math.floor(suRand() * W.nroads); if (suHas(W, 'owl')) W.ev.push({t: 'owl', road: W.nextRoad});
   const kind = suKindFor(W);
-  if (SU_KIND[kind].twin) { suMkCloud(W, road, kind, wordFor, null, -.9); suMkCloud(W, road, kind, wordFor, null, .9); }
-  else suMkCloud(W, road, kind, wordFor);
+  if (SU_KIND[kind].twin) { suMkCloud(W, road, kind, wordFor, d0, -.9); suMkCloud(W, road, kind, wordFor, d0, .9); }
+  else suMkCloud(W, road, kind, wordFor, d0);
+  return true;
 }
 /* 구름이 문에 닿음: 표지판 글자 → 그 길 집 불 → 글쇠 돌 빛 */
 function suLeak(W, c) {
@@ -15856,7 +15862,7 @@ function suSim(prof, n, seed) {
 }
 
 /* ── 글쇠 수호대 화면·입력·연결 ── */
-const SUHO_VER = 'v1.7';
+const SUHO_VER = 'v1.8';
 const suTouch = matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
 const suEsc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const suStore = {get(k, d) { try { const v = localStorage.getItem('suho_' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('suho_' + k, JSON.stringify(v)); } catch (e) {} }};
