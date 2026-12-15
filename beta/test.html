@@ -1565,7 +1565,7 @@ function validateContent() {
 <script>
 /* ================= 저장 ================= */
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-const APP_VERSION = '16.455', APP_DATE = '2026-12-16 0046';
+const APP_VERSION = '16.456', APP_DATE = '2026-12-16 0049';
 /* v16.260 얻은 글쇠(키캡) 한 가지 모양 — 1장 v16.180 키캡을 기준으로, 장 조명·화면 거리에 상관없이 1~10장이 같게 보이도록 그늘과 색을 미리 칠함(빛을 받지 않음).
    __axKeyMesh(T, ch): 떠오르는 글쇠 하나 · __axKeyLine(T, cam, MG, n): 화면에서 늘 같은 거리·자리에 줄 서는 자리 */
 /* v16.299 구르미(영어판 3·4·5장이 함께 씀): 모아와 늘 함께 다니는 작은 구름(1·2장과 같은 모습). follow면 모아 왼쪽 조금 앞 위(화면 기준)에 떠서 따라옴.
@@ -15705,7 +15705,7 @@ build(E) { const {T, S, rnd, M, add, flat, MG, burst, sleep} = E;
 };
 })();
 </script>
-<script type="text/plain" id="a3-lib-suhodae">/* 글쇠 수호대 v2.3 (v16.455, 선생님 "시작") — 반 전체가 마을 문을 지키는 지키기 게임. 새 모듈: 다른 장 모듈은 고치지 않고 불러 쓰기만 함 */
+<script type="text/plain" id="a3-lib-suhodae">/* 글쇠 수호대 v2.3 (v16.456, 선생님 "시작") — 반 전체가 마을 문을 지키는 지키기 게임. 새 모듈: 다른 장 모듈은 고치지 않고 불러 쓰기만 함 */
 (function () {
 /* ── 글쇠 수호대 규칙(화면과 떨어진 부분: TV·혼자·집 모드·규칙 계산이 함께 씀) ── */
 const SU = {
@@ -17622,6 +17622,48 @@ window.suCSV = (rows, file) => { const q = v => { v = String(v === undefined || 
   };
 })();
 
+})();
+
+/* v16.456 캐릭터 꾸미기 배경(선생님 "시작"): 동물마다 어울리는 곳 여섯 — 숲·초원·마을 마당·연못·얼음 바다·대나무 숲.
+   꾸미기 창의 그림 칸 뒤 배경만 바꿈(그림은 CSS만, 3D 장면·물건·저장은 그대로). */
+(function () {
+  const HAB = {'🦊': 'forest', '🐻': 'forest', '🦌': 'forest', '🐵': 'forest', '🐨': 'forest',
+    '🦁': 'savanna', '🦒': 'savanna', '🐘': 'savanna',
+    '🐱': 'yard', '🐶': 'yard', '🐰': 'yard', '🐥': 'yard', '🐮': 'yard', '🐑': 'yard', '🐝': 'yard',
+    '🐸': 'pond', '🦕': 'pond', '🐧': 'ice', '🐼': 'bamboo', '🐯': 'bamboo'};
+  const NAME = {forest: '🌲 숲', savanna: '🌾 초원', yard: '🏡 마을 마당', pond: '🪷 연못', ice: '🧊 얼음 바다', bamboo: '🎋 대나무 숲'};
+  const E = (c, w, h, x, y) => `radial-gradient(ellipse ${w}% ${h}% at ${x}% ${y}%, ${c} 96%, #0000 100%)`;
+  const D = (c, r, x, y) => `radial-gradient(circle ${r}px at ${x}% ${y}%, ${c} 92%, #0000 100%)`;
+  const R = (c, x, y, w, h) => `linear-gradient(${c}, ${c}) ${x}% ${y}% / ${w}% ${h}% no-repeat`;
+  const BG = {
+    forest: [E('#2b8a3e', 15, 20, 8, 46), E('#37b24d', 12, 16, 22, 54), E('#2b8a3e', 15, 20, 92, 44), E('#40c057', 11, 15, 79, 55),
+      R('#7b4f2c', 7, 74, 3, 18), R('#7b4f2c', 22, 76, 2.4, 14), R('#7b4f2c', 93, 74, 3, 18), R('#7b4f2c', 79, 76, 2.4, 14),
+      D('#ffe066', 4, 30, 82), D('#ff8787', 4, 70, 85), 'linear-gradient(#0000 68%, #69db7c 68%, #40c057)', 'linear-gradient(#bfe8ff, #effaff)'],
+    savanna: [D('#ffe066', 26, 84, 20), E('#5c940d', 13, 4, 15, 47), E('#5c940d', 9, 3, 88, 53), R('#6b4423', 15, 64, 1.6, 22), R('#6b4423', 88, 63, 1.3, 16),
+      'linear-gradient(#0000 67%, #e3cf7a 67%, #c9b458)', 'linear-gradient(#ffd8a8, #fff4dc)'],
+    yard: [D('#ff8fab', 5, 10, 84), D('#ffd43b', 5, 16, 90), D('#ff8fab', 5, 86, 88), D('#ffffff', 5, 92, 83), D('#ffd43b', 5, 80, 92),
+      R('#c8935a', 0, 50, 100, 2.6), R('#c8935a', 0, 58, 100, 2.6), 'repeating-linear-gradient(90deg, #e9b880 0 14px, #0000 14px 30px) 0 60% / 100% 17% no-repeat',
+      E('#ffffff', 9, 4, 20, 18), E('#ffffff', 7, 3, 74, 12), 'linear-gradient(#0000 66%, #8ce99a 66%, #69db7c)', 'linear-gradient(#a5d8ff, #e7f5ff)'],
+    pond: [E('#51cf66', 4, 1.6, 30, 77), E('#51cf66', 3.4, 1.4, 66, 79), D('#ff8fab', 4, 31, 76),
+      R('#2b8a3e', 88, 70, .8, 20), R('#2b8a3e', 91, 68, .8, 24), R('#2b8a3e', 10, 70, .8, 20), E('#7b4f2c', .9, 2.4, 91, 54), E('#7b4f2c', .9, 2.4, 10, 59),
+      E('#4dabf7', 44, 10, 50, 77), 'linear-gradient(#0000 64%, #8ce99a 64%, #69db7c)', 'linear-gradient(#c5f6fa, #ebfbee)'],
+    ice: [D('#ffffff', 3, 12, 18), D('#ffffff', 2, 30, 10), D('#ffffff', 3, 70, 16), D('#ffffff', 2, 88, 26), D('#ffffff', 2, 50, 8),
+      E('#ffffff', 10, 2.6, 16, 63), E('#f1f8ff', 8, 2.2, 84, 66), 'linear-gradient(#0000 72%, #f8f9fa 72%, #dee2e6)',
+      'linear-gradient(#0000 57%, #74c0fc 57%, #339af0 72%, #0000 72%)', 'linear-gradient(#d0ebff, #f3f9ff)'],
+    bamboo: [E('#82c91e', 4, 1.4, 14, 30), E('#82c91e', 4, 1.4, 34, 22), E('#82c91e', 4, 1.4, 68, 26), E('#82c91e', 4, 1.4, 88, 34),
+      'repeating-linear-gradient(#0000 0 44px, #5c940d55 44px 47px)', 'repeating-linear-gradient(90deg, #0000 0 7%, #94d82d 7% 9.5%, #0000 9.5% 17%, #74b816 17% 19%, #0000 19% 23%)',
+      'linear-gradient(#0000 74%, #a9e34b 74%, #94d82d)', 'linear-gradient(#e6fcf5, #d3f9d8)']
+  };
+  const css = Object.keys(BG).map(k => `#deco-ov .pv[data-hab="${k}"]{background:${BG[k].join(',')}}`).join('\n') +
+    `\n#deco-ov .pv .hab{position:absolute;left:10px;top:10px;font-size:13px;font-weight:900;color:#14324a;background:#ffffffcc;border-radius:99px;padding:3px 10px;pointer-events:none;z-index:1}`;
+  const o0 = window.openDeco; if (typeof o0 !== 'function') return;
+  window.openDeco = function () {
+    const r = o0.apply(this, arguments);
+    try { if (!document.getElementById('deco-hab-css')) { const st = document.createElement('style'); st.id = 'deco-hab-css'; st.textContent = css; document.head.appendChild(st); }
+      const u = typeof user === 'function' && user(), pv = document.querySelector('#deco-ov .pv');
+      if (u && pv && !pv.dataset.hab) { const h = HAB[avatarOf(u)] || 'yard'; pv.dataset.hab = h; pv.insertAdjacentHTML('beforeend', `<span class="hab">${NAME[h]}</span>`); } } catch (e) {}
+    return r;
+  };
 })();</script>
 <script>
 /* ================= 모험 3D (1~10장) — 처음 열 때만 3D 엔진과 그 장을 만든다 ================= */
