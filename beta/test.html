@@ -1565,7 +1565,7 @@ function validateContent() {
 <script>
 /* ================= 저장 ================= */
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-const APP_VERSION = '16.472', APP_DATE = '2026-12-16 0304';
+const APP_VERSION = '16.473', APP_DATE = '2026-12-16 0313';
 /* v16.260 얻은 글쇠(키캡) 한 가지 모양 — 1장 v16.180 키캡을 기준으로, 장 조명·화면 거리에 상관없이 1~10장이 같게 보이도록 그늘과 색을 미리 칠함(빛을 받지 않음).
    __axKeyMesh(T, ch): 떠오르는 글쇠 하나 · __axKeyLine(T, cam, MG, n): 화면에서 늘 같은 거리·자리에 줄 서는 자리 */
 /* v16.299 구르미(영어판 3·4·5장이 함께 씀): 모아와 늘 함께 다니는 작은 구름(1·2장과 같은 모습). follow면 모아 왼쪽 조금 앞 위(화면 기준)에 떠서 따라옴.
@@ -15705,7 +15705,7 @@ build(E) { const {T, S, rnd, M, add, flat, MG, burst, sleep} = E;
 };
 })();
 </script>
-<script type="text/plain" id="a3-lib-suhodae">/* 글쇠 수호대 v3.8 (v16.472, 선생님 "시작") — 반 전체가 마을 문을 지키는 지키기 게임. 새 모듈: 다른 장 모듈은 고치지 않고 불러 쓰기만 함 */
+<script type="text/plain" id="a3-lib-suhodae">/* 글쇠 수호대 v3.9 (v16.473, 선생님 "시작") — 반 전체가 마을 문을 지키는 지키기 게임. 새 모듈: 다른 장 모듈은 고치지 않고 불러 쓰기만 함 */
 (function () {
 /* ── 글쇠 수호대 규칙(화면과 떨어진 부분: TV·혼자·집 모드·규칙 계산이 함께 씀) ── */
 const SU = {
@@ -15878,7 +15878,7 @@ function suSim(prof, n, seed) {
 }
 
 /* ── 글쇠 수호대 화면·입력·연결 ── */
-const SUHO_VER = 'v3.8';
+const SUHO_VER = 'v3.9';
 const SU_CS = 1;   /* v16.471 구름 크기: 8장 원래 설정(예전 2.7배 → 1배, 선생님 "원래 설정으로") */
 /* v16.467 글쇠 돌 색: 남은 만큼 금빛(1) → 주황(.66) → 빨강(.33) → 잿빛(0) */
 const suStoneCol = tw => { const S = [[1, '#ffe08a', '#ffb800'], [.66, '#ffa94d', '#ff7a00'], [.33, '#ff6b6b', '#e03131'], [0, '#7d7f86', '#2b2d33']]; tw = Math.max(0, Math.min(1, tw));
@@ -16457,7 +16457,8 @@ function suhoTyper(root, lang, onBreak) {
     if (!T.aim) { const f = T.cands[0]; const h = f ? '<span style="opacity:.55">' + suEsc(f.word) + '</span>' : '&nbsp;'; if (now._h !== h) { now._h = h; now.innerHTML = h; } } else now._h = ''; hint(); };
   T.key = (code, shift) => { const ch = keyChar(code, shift, lang); if (ch == null || ch === '\n' || ch === '\b') return;
     if (!T.aim) { const c = T.cands.find(x => x.units[0].jamo === ch); if (!c) return miss(); T.aim = c; T.pos = 0; }
-    const u = T.aim.units[T.pos]; if (u.jamo !== ch) return miss();
+    if (T.aim.units[T.pos].jamo !== ch) { const pre = T.aim.units.slice(0, T.pos), alt = T.cands.find(x => x !== T.aim && x.units.length > T.pos && pre.every((p, i) => x.units[i].jamo === p.jamo) && x.units[T.pos].jamo === ch); if (alt) T.aim = alt; else return miss(); }   /* v16.473 첫 글자가 같은 구름이 여럿이면 친 글자에 맞는 구름으로 바꿔 겨냥(옆 길 초록 구름도) */
+    const u = T.aim.units[T.pos];
     T.pos++; T.ok++; T.keys += u.w; suSnd.key(); if (typeof KB !== 'undefined' && KB.flash) try { KB.flash(code, true); } catch (e) {}
     if (T.pos >= T.aim.units.length) { const id = T.aim.id; T.aim = null; T.pos = 0; draw(); onBreak(id); } else draw(); hint(); };
   const miss = () => { T.bad++; suSnd.bad(); root._miss = performance.now(); now.classList.remove('shake'); void now.offsetWidth; now.classList.add('shake'); };
