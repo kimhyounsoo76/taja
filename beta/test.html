@@ -1565,7 +1565,7 @@ function validateContent() {
 <script>
 /* ================= 저장 ================= */
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-const APP_VERSION = '16.448', APP_DATE = '2026-12-15 2331';
+const APP_VERSION = '16.449', APP_DATE = '2026-12-15 2341';
 /* v16.260 얻은 글쇠(키캡) 한 가지 모양 — 1장 v16.180 키캡을 기준으로, 장 조명·화면 거리에 상관없이 1~10장이 같게 보이도록 그늘과 색을 미리 칠함(빛을 받지 않음).
    __axKeyMesh(T, ch): 떠오르는 글쇠 하나 · __axKeyLine(T, cam, MG, n): 화면에서 늘 같은 거리·자리에 줄 서는 자리 */
 /* v16.299 구르미(영어판 3·4·5장이 함께 씀): 모아와 늘 함께 다니는 작은 구름(1·2장과 같은 모습). follow면 모아 왼쪽 조금 앞 위(화면 기준)에 떠서 따라옴.
@@ -15705,7 +15705,7 @@ build(E) { const {T, S, rnd, M, add, flat, MG, burst, sleep} = E;
 };
 })();
 </script>
-<script type="text/plain" id="a3-lib-suhodae">/* 글쇠 수호대 v2.1 (v16.448, 선생님 "시작") — 반 전체가 마을 문을 지키는 지키기 게임. 새 모듈: 다른 장 모듈은 고치지 않고 불러 쓰기만 함 */
+<script type="text/plain" id="a3-lib-suhodae">/* 글쇠 수호대 v2.1 (v16.449, 선생님 "시작") — 반 전체가 마을 문을 지키는 지키기 게임. 새 모듈: 다른 장 모듈은 고치지 않고 불러 쓰기만 함 */
 (function () {
 /* ── 글쇠 수호대 규칙(화면과 떨어진 부분: TV·혼자·집 모드·규칙 계산이 함께 씀) ── */
 const SU = {
@@ -16877,7 +16877,7 @@ async function suhoOpen() {
   const r = suhoShell(); SUHO.cur = {alive: true, close() {}}; suhoMenu(r);
 }
 
-window.__SUHO = {open: suhoOpen, ver: SUHO_VER, sim: suSim};
+window.__SUHO = {open: suhoOpen, ver: SUHO_VER, sim: suSim, room: () => { const r = suhoShell(); SUHO.cur = {alive: true, close() {}}; suhoRoom(r, suhoClose); }};
 })();</script>
 <script id="suho-card-js">/* 글쇠 수호대 지도 카드(v16.422, v16.448 학생 집 모드 없앰) — 줄다리기 카드 아래. 선생님은 방 열기·점검, 학생은 방이 열렸으면 교실로, 아니면 내 방 꾸미기 */
 (function () {
@@ -17060,9 +17060,9 @@ window.__SUHO = {open: suhoOpen, ver: SUHO_VER, sim: suSim};
     const M = G3.map; if (!M || !M.v || !M.me || !G3.T || document.getElementById('deco-ov')) return; const cv = M.v.cv; if (!cv || !cv.isConnected || cv.offsetParent === null) return;
     const r = cv.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) return;
     const T = G3.T, rc = new T.Raycaster(), p = new T.Vector2((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1); rc.setFromCamera(p, M.v.cam);
-    if (rc.intersectObject(M.me, true).length) openDeco();
+    /* v16.449 지도 동물을 눌러 꾸미기 여는 것은 없앰(선생님: 섬 고르다 잘못 들어감) → 맨 위 이름표로 */
   }, true);
-  setInterval(() => { if (hinted || !G3.map || !G3.map.me || !G3.map.v || G3.map.v.cv.offsetParent === null) return; const u = typeof user === 'function' && user(); if (!u || u.name === TEACHER) return; const S = suhoInv(u); if (S.hinted) { hinted = true; return; } hinted = true; S.hinted = 1; save(); toast('🎀 지도에서 내 동물을 누르면 꾸밀 수 있어요'); }, 3000);
+  setInterval(() => { if (hinted || !G3.map || !G3.map.me || !G3.map.v || G3.map.v.cv.offsetParent === null) return; const u = typeof user === 'function' && user(); if (!u || u.name === TEACHER) return; const S = suhoInv(u); if (S.hinted) { hinted = true; return; } hinted = true; S.hinted = 1; save(); toast('🎀 맨 위 내 이름을 누르면 꾸밀 수 있어요'); }, 3000);
 
   /* ── 4. 반 명단: 선생님 등록 → 아이는 이름 단추를 누름(명단이 없는 반은 예전처럼 이름을 씀) ── */
   const key = n => Cloud.key(n);
@@ -17125,7 +17125,7 @@ window.__SUHO = {open: suhoOpen, ver: SUHO_VER, sim: suSim};
   let home = null; const pickH = e => { if (e.target.closest('button')) setTimeout(close, 180); };
   const close = () => { const ov = document.getElementById('av-ov'), ap = document.getElementById('avatar-pick'); if (ap) ap.removeEventListener('click', pickH); if (ap && home) { home.parentNode.insertBefore(ap, home.nextSibling); ap.style.display = 'none'; } if (ov) ov.remove(); one(); };
   const open = () => { const ap = document.getElementById('avatar-pick'); if (!ap || document.getElementById('av-ov')) return; home = one();
-    const ov = document.createElement('div'); ov.id = 'av-ov'; ov.innerHTML = '<div class="bx"><h3>🐾 캐릭터 고르기</h3><p>하나를 누르면 바로 바뀌어요 · 지도에서 내 동물을 누르면 꾸밀 수 있어요</p><div class="slot"></div><button class="cl" type="button">닫기</button></div>';
+    const ov = document.createElement('div'); ov.id = 'av-ov'; ov.innerHTML = '<div class="bx"><h3>🐾 캐릭터 고르기</h3><p>하나를 누르면 바로 바뀌어요 · 들어간 뒤 맨 위 내 이름을 누르면 꾸밀 수 있어요</p><div class="slot"></div><button class="cl" type="button">닫기</button></div>';
     document.body.appendChild(ov); ov.querySelector('.slot').appendChild(ap); ap.style.display = '';
     ov.querySelector('.cl').onclick = close; ov.addEventListener('click', e => { if (e.target === ov) close(); });
     ap.addEventListener('click', pickH); };
@@ -17348,6 +17348,19 @@ window.suCSV = (rows, file) => { const q = v => { v = String(v === undefined || 
     new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1 && n.id === 'av-ov') { swap(n); new MutationObserver(mo).observe(n, {childList: true, subtree: true}); } }))).observe(document.body, {childList: true});
     swap(scr); return true; };
   const t = setInterval(() => { if (hookAt()) clearInterval(t); }, 300);
+})();
+
+/* v16.449 꾸미기는 맨 위 이름표에서(선생님 "이름을 누르면 꾸미기로"): 지도 화면에서 이름표를 누르면 캐릭터 꾸미기 / 내 방 꾸미기를 고름. 이름표에 🎀 표시. 선생님·다른 화면에서는 열리지 않음 */
+(function () {
+  const st = document.createElement('style'); st.textContent = `#userchip.deco{cursor:pointer;box-shadow:inset 0 0 0 2px #ffd43b}#userchip.deco::after{content:'🎀';font-size:14px;margin-left:2px}#userchip.deco:hover{background:#fff3bf}
+#chip-pop{position:fixed;z-index:80;background:#fffdf5;border-radius:16px;box-shadow:0 12px 30px #0005;padding:8px;display:none;flex-direction:column;gap:6px;min-width:190px}#chip-pop.on{display:flex}
+#chip-pop button{border:0;border-radius:12px;background:#fff3bf;color:#14324a;font:inherit;font-weight:900;font-size:15px;padding:.7em 1em;cursor:pointer;text-align:left}#chip-pop button:hover{background:#ffe066}`; document.head.appendChild(st);
+  const can = () => { const u = typeof user === 'function' && user(), m = document.getElementById('scr-map'); return !!u && u.name !== TEACHER && !!m && m.classList.contains('on') && !document.getElementById('suho-root') && typeof openDeco === 'function'; };
+  const pop = document.createElement('div'); pop.id = 'chip-pop'; pop.innerHTML = '<button type="button" data-c="1">🎀 캐릭터 꾸미기</button><button type="button" data-r="1">🏠 내 방 꾸미기</button>'; document.body.appendChild(pop);
+  const room = () => { if (!window.__SUHO) { try { (0, eval)(document.getElementById('a3-lib-suhodae').textContent); } catch (e) { console.error(e); return; } } if (window.__SUHO.room) window.__SUHO.room(); };
+  pop.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; pop.classList.remove('on'); if (!can()) return; if (b.dataset.c) openDeco(); else room(); });
+  document.addEventListener('click', e => { const chip = document.getElementById('userchip'); if (chip && chip.contains(e.target)) { if (!can()) return; const r = chip.getBoundingClientRect(); pop.style.top = (r.bottom + 8) + 'px'; pop.style.left = Math.max(8, Math.min(innerWidth - 206, r.left)) + 'px'; pop.classList.toggle('on'); return; } if (!pop.contains(e.target)) pop.classList.remove('on'); });
+  setInterval(() => { const chip = document.getElementById('userchip'); if (!chip) return; const ok = can(); if (chip.classList.contains('deco') !== ok) { chip.classList.toggle('deco', ok); chip.title = ok ? '꾸미기' : ''; if (!ok) pop.classList.remove('on'); } }, 500);
 })();</script>
 <script>
 /* ================= 모험 3D (1~10장) — 처음 열 때만 3D 엔진과 그 장을 만든다 ================= */
