@@ -1565,7 +1565,7 @@ function validateContent() {
 <script>
 /* ================= 저장 ================= */
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-const APP_VERSION = '16.459', APP_DATE = '2026-12-16 0110';
+const APP_VERSION = '16.460', APP_DATE = '2026-12-16 0118';
 /* v16.260 얻은 글쇠(키캡) 한 가지 모양 — 1장 v16.180 키캡을 기준으로, 장 조명·화면 거리에 상관없이 1~10장이 같게 보이도록 그늘과 색을 미리 칠함(빛을 받지 않음).
    __axKeyMesh(T, ch): 떠오르는 글쇠 하나 · __axKeyLine(T, cam, MG, n): 화면에서 늘 같은 거리·자리에 줄 서는 자리 */
 /* v16.299 구르미(영어판 3·4·5장이 함께 씀): 모아와 늘 함께 다니는 작은 구름(1·2장과 같은 모습). follow면 모아 왼쪽 조금 앞 위(화면 기준)에 떠서 따라옴.
@@ -15705,7 +15705,7 @@ build(E) { const {T, S, rnd, M, add, flat, MG, burst, sleep} = E;
 };
 })();
 </script>
-<script type="text/plain" id="a3-lib-suhodae">/* 글쇠 수호대 v2.5 (v16.459, 선생님 "시작") — 반 전체가 마을 문을 지키는 지키기 게임. 새 모듈: 다른 장 모듈은 고치지 않고 불러 쓰기만 함 */
+<script type="text/plain" id="a3-lib-suhodae">/* 글쇠 수호대 v2.6 (v16.460, 선생님 "시작") — 반 전체가 마을 문을 지키는 지키기 게임. 새 모듈: 다른 장 모듈은 고치지 않고 불러 쓰기만 함 */
 (function () {
 /* ── 글쇠 수호대 규칙(화면과 떨어진 부분: TV·혼자·집 모드·규칙 계산이 함께 씀) ── */
 const SU = {
@@ -15865,7 +15865,7 @@ function suSim(prof, n, seed) {
 }
 
 /* ── 글쇠 수호대 화면·입력·연결 ── */
-const SUHO_VER = 'v2.5';
+const SUHO_VER = 'v2.6';
 const suTouch = matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
 const suEsc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const suStore = {get(k, d) { try { const v = localStorage.getItem('suho_' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('suho_' + k, JSON.stringify(v)); } catch (e) {} }};
@@ -16422,8 +16422,8 @@ ${plant}<polygon points="150,8 210,-20 270,8" fill="${R.roof || '#d92f35'}" opac
 /* ── 내 방 꾸미기 v2: 미니룸 — 비스듬히 내려다본 3D 방, 내 동물이 방 안을 돌아다님 (v16.427, 선생님 "시작") ──
    형식만 미니룸에서 빌려 옴(작은 방·끌어다 놓기·내 캐릭터). 그림은 본 게임과 같은 3D 그림체.
    갈래 넷: 벽지 · 바닥 · 가구 · 장식(화분·양탄자·장난감·액자·창문 장식·마을 지붕). 3D를 못 쓰면 예전 평면 방으로. */
-const RM_N = 6, RM_H = 3.4;
-const RM_W = 10, RM_D = 6, RM_HX = RM_W / 2, RM_HZ = RM_D / 2, RM_FS = .85;   /* v16.457 가로로 긴 방 10×6, 가구는 조금 작게(칸은 그대로) */
+const RM_N = 6, RM_H = 4.0;
+const RM_W = 10, RM_D = 8, RM_HX = RM_W / 2, RM_HZ = RM_D / 2, RM_FS = 1;   /* v16.457 가로로 긴 방, v16.460 10×8·모서리가 가운데 오는 45° 시점·가구 원래 크기 */
 const RM_KIND = {bed: {w: 2, d: 3}, desk: {w: 2, d: 1}, chair: {w: 1, d: 1}, sofa: {w: 2, d: 1}, shelf: {w: 2, d: 1}, lamp: {w: 1, d: 1}, plant: {w: 1, d: 1}, toy: {w: 1, d: 1}, rug: {w: 2, d: 2, flat: 1}, frame: {wall: 1}};
 const RM_TABS = [['wall', '🧱', '벽지', ['wall']], ['floor', '🟫', '바닥', ['floor']], ['furn', '🛋️', '가구', ['bed', 'desk', 'chair', 'sofa', 'shelf', 'lamp']], ['deco', '🪴', '장식', ['plant', 'rug', 'toy', 'frame', 'win', 'roof']]];
 const RM_CSS = `#suho-mr{position:fixed;inset:0;z-index:80;background:radial-gradient(circle at 50% 30%,#2b3a78,#0f1533);display:flex;align-items:center;justify-content:center;padding:10px;font-family:inherit;color:#14324a}
@@ -16431,25 +16431,27 @@ const RM_CSS = `#suho-mr{position:fixed;inset:0;z-index:80;background:radial-gra
 #suho-mr .hd{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:2px solid #f1e6cc}
 #suho-mr .hd h2{margin:0;font-size:clamp(17px,2.6vmin,22px);flex:1;text-align:left}
 #suho-mr .hd button{border:0;border-radius:99px;padding:.55em 1.4em;font:inherit;font-weight:900;cursor:pointer;background:#f08c00;color:#fff;box-shadow:0 4px 0 #b86a00;font-size:15px}
-#suho-mr .bd{flex:1;display:flex;min-height:0}
-#suho-mr .st{flex:2.2;position:relative;min-width:0;background:linear-gradient(#cfe8ff,#fdf3e1)}
+#suho-mr .bd{flex:1;position:relative;min-height:0;overflow:hidden}
+#suho-mr .st{position:absolute;inset:0;background:radial-gradient(circle at 50% 42%,#fffaf0 0,#fbf0dc 60%,#f3e2c4 100%)}
+#suho-mr .st .spk{position:absolute;color:#f4c95d;font-size:20px;pointer-events:none;opacity:.8}
 #suho-mr .st canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
-#suho-mr .tb{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);display:none;gap:8px;background:#fffdf5ee;border-radius:99px;padding:6px 8px;box-shadow:0 6px 18px #0003}
+#suho-mr .tb{position:absolute;left:50%;top:48px;transform:translateX(-50%);display:none;gap:8px;background:#fffdf5ee;border-radius:99px;padding:6px 8px;box-shadow:0 6px 18px #0003}
 #suho-mr .tb.on{display:flex}#suho-mr .tb button{border:0;border-radius:99px;padding:.45em 1em;font:inherit;font-weight:800;cursor:pointer;background:#fff3bf;color:#14324a;font-size:14px}
 #suho-mr .tip{position:absolute;left:12px;top:10px;font-size:12px;color:#14324acc;background:#fffdf5cc;border-radius:12px;padding:4px 10px;pointer-events:none}
-#suho-mr .pn{flex:1;display:flex;flex-direction:column;min-width:0;border-left:2px solid #f1e6cc;background:#fffaf0}
-#suho-mr .tabs{display:flex;gap:6px;padding:10px}
-#suho-mr .tabs button{flex:1;border:2px solid #f1e6cc;background:#fff;border-radius:16px;padding:8px 4px;font:inherit;font-weight:900;font-size:14px;cursor:pointer;color:#14324a;display:flex;flex-direction:column;align-items:center;gap:2px}
+#suho-mr .pn{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column-reverse;align-items:center;pointer-events:none}
+#suho-mr .tabs{display:flex;gap:4px;padding:6px;margin:10px auto 12px;background:#fffdf5;border:2px solid #e8d5ad;border-radius:20px;box-shadow:0 6px 16px #8a5a2b33;pointer-events:auto}
+#suho-mr .tabs button{width:76px;border:2px solid transparent;background:transparent;border-radius:14px;padding:6px 4px;font:inherit;font-weight:900;font-size:14px;cursor:pointer;color:#14324a;display:flex;flex-direction:column;align-items:center;gap:2px}
 #suho-mr .tabs button i{font-style:normal;font-size:22px}#suho-mr .tabs button.on{border-color:#f08c00;background:#fff3bf}
-#suho-mr .grid{flex:1;overflow:auto;padding:4px 10px 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;align-content:start}
+#suho-mr .grid{display:none;width:min(760px,calc(100% - 20px));max-height:min(300px,42vh);overflow:auto;padding:12px;background:#fffaf0f5;border:2px solid #e8d5ad;border-radius:20px;box-shadow:0 10px 26px #8a5a2b40;pointer-events:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;align-content:start}
 #suho-mr .it{position:relative;border:2px solid #efe3c6;background:#fff;border-radius:16px;padding:4px 4px 6px;cursor:pointer;font:inherit;color:#14324a;text-align:center}
 #suho-mr .it img,#suho-mr .it .sw{width:100%;aspect-ratio:1;object-fit:contain;display:block;border-radius:12px}
 #suho-mr .it b{display:block;font-size:12px;line-height:1.2;margin-top:2px;word-break:keep-all}
 #suho-mr .it.on{border-color:#f08c00;background:#fff3bf}#suho-mr .it.lock{opacity:.45;cursor:default}
 #suho-mr .it .bd2{position:absolute;right:6px;top:6px;font-size:11px;font-weight:900;background:#f08c00;color:#fff;border-radius:99px;padding:1px 6px}
 #suho-mr .it.lock .bd2{background:#868e96}
-#suho-mr .ft{padding:6px 12px 10px;font-size:12px;color:#6b7a8c;text-align:center}
-@media (max-width:760px),(max-aspect-ratio:1/1){#suho-mr .bd{flex-direction:column}#suho-mr .st{flex:1.2}#suho-mr .pn{border-left:0;border-top:2px solid #f1e6cc;flex:1}#suho-mr .grid{grid-template-columns:repeat(auto-fill,minmax(80px,1fr))}}`;
+#suho-mr .ft{display:none;padding:4px 12px 2px;font-size:12px;color:#6b7a8c;text-align:center;background:#fffaf0e6;border-radius:99px;pointer-events:auto}
+#suho-mr .pn.open .grid{display:grid}#suho-mr .pn.open .ft{display:block}
+@media (max-width:760px),(max-aspect-ratio:1/1){#suho-mr .tabs button{width:64px}#suho-mr .grid{grid-template-columns:repeat(auto-fill,minmax(80px,1fr))}}`;
 
 /* 예전 방 자료를 새 방(놓인 물건 목록)으로 옮김 */
 function rmMigrate(room) {
@@ -16552,7 +16554,7 @@ function suhoRoom(root, back) {
   if (!document.getElementById('suho-mr-css')) { const st = document.createElement('style'); st.id = 'suho-mr-css'; st.textContent = RM_CSS; document.head.appendChild(st); }
   const R = rmMigrate(JSON.parse(JSON.stringify(S.room || {})));
   const ov = document.createElement('div'); ov.id = 'suho-mr';
-  ov.innerHTML = `<div class="mr"><div class="hd"><h2>🏠 ${suEsc(u.name)}의 방</h2><button data-ok="1">다 꾸몄어요</button></div><div class="bd"><div class="st"><div class="tip">물건을 끌어서 옮겨요 · 바닥을 누르거나 방향키로 내 동물을 움직여요</div><div class="tb"><button data-rot="1">↻ 돌리기</button><button data-put="1">📦 넣기</button></div></div><div class="pn"><div class="tabs">${RM_TABS.map((t, i) => `<button data-t="${i}" class="${i === 2 ? 'on' : ''}"><i>${t[1]}</i>${t[2]}</button>`).join('')}</div><div class="grid"></div><div class="ft">잠긴 물건은 「글쇠 수호대」에서 판을 깰 때 받는 상자로 열려요</div></div></div></div>`;
+  ov.innerHTML = `<div class="mr"><div class="hd"><h2>🏠 ${suEsc(u.name)}의 방</h2><button data-ok="1">다 꾸몄어요</button></div><div class="bd"><div class="st"><span class="spk" style="left:6%;top:70%">✦</span><span class="spk" style="left:9%;top:78%;font-size:14px">✦</span><span class="spk" style="right:7%;top:16%">✦</span><span class="spk" style="right:4%;top:22%;font-size:13px">✦</span><div class="tip">물건을 끌어서 옮겨요 · 바닥을 누르거나 방향키로 내 동물을 움직여요</div><div class="tb"><button data-rot="1">↻ 돌리기</button><button data-put="1">📦 넣기</button></div></div><div class="pn"><div class="tabs">${RM_TABS.map((t, i) => `<button data-t="${i}" class=""><i>${t[1]}</i>${t[2]}</button>`).join('')}</div><div class="grid"></div><div class="ft">잠긴 물건은 「글쇠 수호대」에서 판을 깰 때 받는 상자로 열려요</div></div></div></div>`;
   document.body.appendChild(ov);
   const stEl = ov.querySelector('.st'), grid = ov.querySelector('.grid'), tb = ov.querySelector('.tb'); let tab = 2, alive = true, V = null;
   const close = () => { alive = false; if (V) V.dispose(); ov.remove(); };
@@ -16563,7 +16565,7 @@ function suhoRoom(root, back) {
   G3.load().then(T => { if (!alive) return; if (!T) { close(); fallback(); return; } try { V = rmStage(T, stEl, R, u, sel => { tb.classList.toggle('on', !!sel); drawGrid(); }); } catch (e) { console.warn(e); close(); fallback(); return; } drawGrid(); });
   tb.querySelector('[data-rot]').onclick = () => V && V.rotate();
   tb.querySelector('[data-put]').onclick = () => V && V.putAway();
-  ov.querySelectorAll('.tabs button').forEach(b => b.onclick = () => { tab = +b.dataset.t; ov.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x === b)); drawGrid(); });
+  ov.querySelectorAll('.tabs button').forEach(b => b.onclick = () => { const pn = ov.querySelector('.pn'), same = pn.classList.contains('open') && tab === +b.dataset.t; tab = +b.dataset.t; pn.classList.toggle('open', !same); ov.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', !same && x === b)); drawGrid(); });   /* v16.460 아래 단추를 누르면 물건 칸이 올라오고, 다시 누르면 내려감 */
   const thumbs = {};
   const drawGrid = () => {
     const kinds = RM_TABS[tab][3], list = SUHO_ITEMS.filter(i => kinds.includes(i.s)), own = id => S.own.includes(id);
@@ -16584,53 +16586,68 @@ function rmStage(T, host, R, u, onSel) {
   const gq = window.__gfx ? window.__gfx.level() : 'high', low = gq === 'low';
   const Rr = new T.WebGLRenderer({antialias: !low, alpha: true, powerPreference: 'high-performance'}); Rr.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); Rr.shadowMap.enabled = true; Rr.shadowMap.type = T.PCFSoftShadowMap; Rr.toneMapping = T.ACESFilmicToneMapping; Rr.toneMappingExposure = 1.08; host.prepend(Rr.domElement);
   const S = new T.Scene(), Bd = rmBuilder(T), HX = RM_HX, HZ = RM_HZ;
-  const cam = new T.OrthographicCamera(-5, 5, 5, -5, .1, 80); cam.position.set(8.0, 9.2, 11.5); cam.lookAt(0, 1.0, 0); cam.updateMatrixWorld(true);
-  S.add(new T.HemisphereLight('#fff8ec', '#b08a6a', 1.0));
-  const key = new T.DirectionalLight('#fff1dc', 1.5); key.position.set(6, 10, 7); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); Object.assign(key.shadow.camera, {left: -8, right: 8, top: 8, bottom: -8, near: 1, far: 34}); key.shadow.bias = -.0004; key.shadow.normalBias = .02; key.shadow.radius = 4; S.add(key, key.target);
-  const win = new T.DirectionalLight('#ffe8b0', 1.1); win.position.set(1.5, 6.5, -9); win.target.position.set(.2, 0, 1.2); win.castShadow = true; win.shadow.mapSize.set(1024, 1024); Object.assign(win.shadow.camera, {left: -7, right: 7, top: 7, bottom: -7, near: 1, far: 25}); win.shadow.bias = -.0005; S.add(win, win.target);
-  const fill = new T.DirectionalLight('#c5d8ff', .35); fill.position.set(-6, 5, 8); S.add(fill);
+  const cam = new T.OrthographicCamera(-5, 5, 5, -5, .1, 80); cam.position.set(12, 10.4, 12); cam.lookAt(0, 1.2, 0); cam.updateMatrixWorld(true);
+  S.add(new T.HemisphereLight('#fff4e0', '#b8875a', 1.05));
+  const key = new T.DirectionalLight('#ffe6c2', 1.45); key.position.set(6, 10, 7); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); Object.assign(key.shadow.camera, {left: -10, right: 10, top: 10, bottom: -10, near: 1, far: 40}); key.shadow.bias = -.0004; key.shadow.normalBias = .02; key.shadow.radius = 4; S.add(key, key.target);
+  const win = new T.DirectionalLight('#ffd89a', 1.25); win.position.set(1.5, 6.5, -9); win.target.position.set(.2, 0, 1.2); win.castShadow = true; win.shadow.mapSize.set(1024, 1024); Object.assign(win.shadow.camera, {left: -7, right: 7, top: 7, bottom: -7, near: 1, far: 25}); win.shadow.bias = -.0005; S.add(win, win.target);
+  const fill = new T.DirectionalLight('#ffe9d0', .3); fill.position.set(-6, 5, 8); S.add(fill);
   if (window.__gfx) window.__gfx.install(Rr, S, key, T);
-  /* 방 상자: 바닥 판·벽 둘(뒤 벽에 창문)·걸레받이·문 */
+  /* 방 상자(v16.460 별책방 참고): 나무 받침 위 바닥, 두께 있는 벽 둘(아래 나무 판벽·위 벽지), 모서리 기둥·위 나무 테, 뒤 벽 아치 창문·커튼, 문 */
   const room = new T.Group(); S.add(room);
+  const RH = RM_H, wood = Bd.M('#8b5a2b', {roughness: .6}), woodL = Bd.M('#a86b3c', {roughness: .6});
+  Bd.box(RM_W + .3, .36, RM_D + .3, Bd.M('#9c6438', {roughness: .65}), -.15, -.18, -.15, room, .04).castShadow = false;
   const floorMat = new T.MeshStandardMaterial({roughness: .75}); const floor = new T.Mesh(new T.PlaneGeometry(RM_W, RM_D), floorMat); floor.rotation.x = -Math.PI / 2; floor.position.y = .005; floor.receiveShadow = true; room.add(floor);
-  const wallMat = new T.MeshStandardMaterial({roughness: .92, emissive: '#ffffff', emissiveIntensity: .16}), wallSide = Bd.M('#e9dcc3', {roughness: .9}), trim = Bd.M('#fffdf5', {roughness: .5});
+  const wallMat = new T.MeshStandardMaterial({roughness: .92}), wallSide = Bd.M('#e9dcc3', {roughness: .9});
   const wallPiece = (w, h, x, y, z, ry) => { const g = new T.Group(); g.position.set(x, y, z); g.rotation.y = ry || 0; const pg = new T.PlaneGeometry(w, h), uv = pg.attributes.uv, a0 = ry ? -z - w / 2 : x - w / 2; for (let i = 0; i < uv.count; i++) uv.setXY(i, (a0 + uv.getX(i) * w) / 2.4, (y - h / 2 + uv.getY(i) * h) / 2.4); const f = new T.Mesh(pg, wallMat); f.receiveShadow = true; f.position.z = .101; g.add(f); const b = Bd.box(w, h, .2, wallSide, 0, 0, 0, g, .01); b.castShadow = true; room.add(g); return g; };
-  const WX0 = -2.4, WX1 = 2.4, WY0 = .8, WY1 = 2.75, bz = -HZ - .1;
-  wallPiece(HX + WX0, RM_H, (-HX + WX0) / 2, RM_H / 2, bz); wallPiece(HX - WX1, RM_H, (HX + WX1) / 2, RM_H / 2, bz);
-  wallPiece(WX1 - WX0, WY0, 0, WY0 / 2, bz); wallPiece(WX1 - WX0, RM_H - WY1, 0, (RM_H + WY1) / 2, bz);
-  wallPiece(RM_D + .2, RM_H, -HX - .1, RM_H / 2, -.1, Math.PI / 2);
-  [[RM_W, 0, -HZ + .02, 0], [RM_D, -HX + .02, 0, Math.PI / 2]].forEach(([w, x, z, ry]) => { const e = Bd.box(w, .16, .05, trim, x, .08, z, room, .01); e.rotation.y = ry; });
-  Bd.box(RM_W + .4, .12, .32, trim, 0, RM_H + .02, bz, room, .03); const tl = Bd.box(RM_D + .4, .12, .32, trim, -HX - .1, RM_H + .02, 0, room, .03); tl.rotation.y = Math.PI / 2;
-  /* 창문 틀·유리·바깥 풍경 */
-  const wf = Bd.M('#ffffff', {roughness: .4}); [[WX1 - WX0 + .2, .12, 0, WY0], [WX1 - WX0 + .2, .12, 0, WY1], [.12, WY1 - WY0, WX0, (WY0 + WY1) / 2], [.12, WY1 - WY0, WX1, (WY0 + WY1) / 2], [.06, WY1 - WY0, 0, (WY0 + WY1) / 2], [.06, WY1 - WY0, -1.2, (WY0 + WY1) / 2], [.06, WY1 - WY0, 1.2, (WY0 + WY1) / 2], [WX1 - WX0, .06, 0, (WY0 + WY1) / 2]].forEach(([w, h, x, y]) => Bd.box(w, h, .26, wf, x, y, bz + .02, room, .02));
-  Bd.box(WX1 - WX0 + .5, .08, .4, wf, 0, WY0 - .05, bz + .2, room, .02);
-  const glass = new T.Mesh(new T.PlaneGeometry(WX1 - WX0, WY1 - WY0), new T.MeshPhysicalMaterial({color: '#e7f5ff', transparent: true, opacity: .14, roughness: .05, metalness: 0})); glass.position.set(0, (WY0 + WY1) / 2, bz); room.add(glass);
-  const out = new T.Mesh(new T.PlaneGeometry(WX1 - WX0 + .9, WY1 - WY0 + .7), new T.MeshBasicMaterial({map: Bd.tex('out', rmOutside), fog: false})); out.position.set(0, (WY0 + WY1) / 2, bz - .45); room.add(out);
-  const door = new T.Group(); door.position.set(-HX + .02, 0, 2.45); door.rotation.y = Math.PI / 2; room.add(door); Bd.box(1.0, 2.2, .06, Bd.M('#b5835a', {roughness: .55}), 0, 1.1, 0, door, .03); Bd.box(.84, .8, .02, Bd.M('#a0704a', {roughness: .6}), 0, 1.6, .035, door, .02); Bd.box(.84, .8, .02, Bd.M('#a0704a', {roughness: .6}), 0, .65, .035, door, .02); Bd.cyl(.05, .05, .08, Bd.M('#ffd43b', {metalness: .6, roughness: .3}), .36, 1.05, .07, door).rotation.x = Math.PI / 2;
+  const WR = 1.15, WX0 = -WR, WX1 = WR, WY0 = 1.35, WYm = 2.45, WY1 = WYm + WR, bz = -HZ - .1;
+  { const sh = new T.Shape(); sh.moveTo(-HX - .2, 0); sh.lineTo(HX, 0); sh.lineTo(HX, RH); sh.lineTo(-HX - .2, RH); sh.lineTo(-HX - .2, 0);
+    const hole = new T.Path(); hole.moveTo(WX0, WY0); hole.lineTo(WX1, WY0); hole.lineTo(WX1, WYm); hole.absarc(0, WYm, WR, 0, Math.PI, false); hole.lineTo(WX0, WY0); sh.holes.push(hole);
+    const eg = new T.ExtrudeGeometry(sh, {depth: .2, bevelEnabled: false, curveSegments: 24}), pos = eg.attributes.position, uv = eg.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, pos.getX(i) / 2.4, pos.getY(i) / 2.4);
+    const bw = new T.Mesh(eg, [wallMat, wallSide]); bw.position.z = -HZ - .2; bw.castShadow = true; bw.receiveShadow = true; room.add(bw); }
+  wallPiece(RM_D + .2, RH, -HX - .1, RH / 2, -.1, Math.PI / 2);
+  /* 아래 나무 판벽·걸레받이·판벽 위 테 */
+  const wainTex = len => Bd.tex('wain' + len, () => rmCanvas(256, 128, (x, w, h) => { x.fillStyle = '#b5773f'; x.fillRect(0, 0, w, h); for (let i = 0; i < 8; i++) { x.fillStyle = '#9a6232'; x.fillRect(i * 32, 0, 3, h); x.fillStyle = '#c98d55'; x.fillRect(i * 32 + 3, 0, 2, h); } }), [len / 1.3, 1]);
+  const wain = (len, x, z, ry) => { const m = new T.MeshStandardMaterial({map: wainTex(len), roughness: .65}); const e = Bd.box(len, 1.1, .06, m, x, .55, z, room, .01); e.rotation.y = ry; const r = Bd.box(len, .08, .12, wood, x, 1.12, z, room, .02); r.rotation.y = ry; const b = Bd.box(len, .16, .1, wood, x, .08, z, room, .02); b.rotation.y = ry; };
+  wain(RM_W, 0, -HZ + .03, 0); const DZ0 = HZ - 1.1; wain(DZ0 + HZ, -HX + .03, (-HZ + DZ0) / 2, Math.PI / 2);
+  /* 위 나무 테·모서리 기둥 */
+  Bd.box(RM_W + .5, .2, .36, wood, .05, RH + .06, bz, room, .03); const tl = Bd.box(RM_D + .5, .2, .36, wood, -HX - .1, RH + .06, .05, room, .03); tl.rotation.y = Math.PI / 2;
+  [[-HX - .1, -HZ - .1], [HX + .08, -HZ - .1], [-HX - .1, HZ + .08]].forEach(([x, z]) => Bd.box(.36, RH + .3, .36, woodL, x, (RH + .3) / 2 - .02, z, room, .04));
+  /* 아치 창문: 나무 틀·창살·유리·바깥 풍경·햇살 */
+  const wf = Bd.M('#8b5a2b', {roughness: .5}), fz = -HZ + .02;
+  [[.12, WYm - WY0, WX0, (WY0 + WYm) / 2], [.12, WYm - WY0, WX1, (WY0 + WYm) / 2], [.06, WY1 - WY0, 0, (WY0 + WY1) / 2], [WX1 - WX0, .06, 0, WYm]].forEach(([w, h, x, y]) => Bd.box(w, h, .2, wf, x, y, fz, room, .02));
+  { const ar = new T.Mesh(new T.TorusGeometry(WR, .07, 10, 32, Math.PI), wf); ar.position.set(0, WYm, fz); ar.castShadow = true; room.add(ar); }
+  Bd.box(WX1 - WX0 + .5, .1, .42, wf, 0, WY0 - .05, fz + .14, room, .03);
+  { const gs = new T.Shape(); gs.moveTo(WX0, WY0); gs.lineTo(WX1, WY0); gs.lineTo(WX1, WYm); gs.absarc(0, WYm, WR, 0, Math.PI, false); gs.lineTo(WX0, WY0);
+    const glass = new T.Mesh(new T.ShapeGeometry(gs, 24), new T.MeshPhysicalMaterial({color: '#e7f5ff', transparent: true, opacity: .14, roughness: .05, metalness: 0})); glass.position.z = -HZ - .1; room.add(glass); }
+  const out = new T.Mesh(new T.PlaneGeometry(WX1 - WX0 + 1.4, WY1 - WY0 + 1.0), new T.MeshBasicMaterial({map: Bd.tex('out', rmOutside), fog: false})); out.position.set(0, (WY0 + WY1) / 2, -HZ - .7); room.add(out);
+  const sun = new T.Mesh(new T.PlaneGeometry(2.6, 2.2), new T.MeshBasicMaterial({map: Bd.tex('sunp', () => rmCanvas(128, 128, (x, w, h) => { const g = x.createRadialGradient(64, 64, 10, 64, 64, 64); g.addColorStop(0, '#fff6d0'); g.addColorStop(1, '#fff6d000'); x.fillStyle = g; x.fillRect(0, 0, w, h); x.fillStyle = '#c9a06055'; x.fillRect(62, 0, 4, h); x.fillRect(0, 62, w, 4); })), transparent: true, opacity: .55, depthWrite: false})); sun.rotation.x = -Math.PI / 2; sun.position.set(.3, .012, -HZ + 1.5); room.add(sun);
+  /* 기본 커튼(창문 장식을 고르지 않았을 때만) */
+  const curtain = new T.Group(); room.add(curtain); { const cm = Bd.M('#f08c7e', {roughness: 1}); Bd.cyl(.035, .035, WX1 - WX0 + 1.4, wf, 0, WY1 + .18, fz + .3, curtain, 10).rotation.z = Math.PI / 2; [-1, 1].forEach(s => { Bd.cyl(.07, .07, .14, wf, s * (WR + .72), WY1 + .18, fz + .3, curtain, 10).rotation.z = Math.PI / 2; for (let i = 0; i < 3; i++) Bd.cyl(.09, .11, WY1 - WY0 + .55, cm, s * (WR + .25 + i * .15), (WY0 + WY1) / 2 - .02, fz + .28 + (i % 2) * .04, curtain, 10); }); }
+  const door = new T.Group(); door.position.set(-HX + .02, 0, HZ - .55); door.rotation.y = Math.PI / 2; room.add(door); Bd.box(1.0, 2.2, .06, Bd.M('#b5835a', {roughness: .55}), 0, 1.1, 0, door, .03); Bd.box(.84, .8, .02, Bd.M('#a0704a', {roughness: .6}), 0, 1.6, .035, door, .02); Bd.box(.84, .8, .02, Bd.M('#a0704a', {roughness: .6}), 0, .65, .035, door, .02); Bd.cyl(.05, .05, .08, Bd.M('#ffd43b', {metalness: .6, roughness: .3}), .36, 1.05, .07, door).rotation.x = Math.PI / 2;
   let winDeco = null;
   const applyLook = () => {
     const wi = SUHO_ITEMS.find(i => i.s === 'wall' && i.v === R.wall) || {id: 'wall:x', v: R.wall || '#fff4e6'}; const wt = Bd.tex('w' + wi.id + wi.v, () => rmWallPat(wi), [1, 1]); wallMat.map = wt; wallMat.needsUpdate = true;
-    const fi = SUHO_ITEMS.find(i => i.s === 'floor' && i.v === R.floor) || {id: 'floor:x', v: R.floor || '#c8935a'}; floorMat.map = Bd.tex('f' + fi.id + fi.v, () => rmFloorPat(fi), [2.5, 1.5]); floorMat.needsUpdate = true;
-    if (winDeco) { room.remove(winDeco); winDeco = null; } const wd = R.win && SUHO_ITEMS.find(i => i.s === 'win' && i.v === R.win); if (wd) { winDeco = Bd.make(wd); winDeco.position.set(0, WY1 + .15, bz + .16); if (wd.v !== '#63e6be') winDeco.scale.x = (WX1 - WX0) / 2; room.add(winDeco); } };
+    const fi = SUHO_ITEMS.find(i => i.s === 'floor' && i.v === R.floor) || {id: 'floor:x', v: R.floor || '#c8935a'}; floorMat.map = Bd.tex('f' + fi.id + fi.v, () => rmFloorPat(fi), [2.5, 2]); floorMat.needsUpdate = true;
+    if (winDeco) { room.remove(winDeco); winDeco = null; } const wd = R.win && SUHO_ITEMS.find(i => i.s === 'win' && i.v === R.win); if (wd) { winDeco = Bd.make(wd); winDeco.position.set(0, WY1 + .12, bz + .3); if (wd.v !== '#63e6be') winDeco.scale.x = (WX1 - WX0 + .6) / 2; room.add(winDeco); } curtain.visible = !wd; };
   applyLook();
   /* 놓인 물건 */
   const objs = []; let sel = null;
   const itOf = o => SUHO_ITEMS.find(i => i.id === o.id);
-  const place = (ob, instant) => { const it = itOf(ob.d); if (RM_KIND[it.s].wall) { if (ob.d.w === 'l') { ob.tx = -HX + .05; ob.tz = ob.d.p + .5 - HZ; ob.g.rotation.y = Math.PI / 2; } else { ob.tx = ob.d.p + .5 - HX; ob.tz = -HZ + .05; ob.g.rotation.y = 0; } ob.ty = 2.0; }
+  const place = (ob, instant) => { const it = itOf(ob.d); if (RM_KIND[it.s].wall) { if (ob.d.w === 'l') { ob.tx = -HX + .05; ob.tz = ob.d.p + .5 - HZ; ob.g.rotation.y = Math.PI / 2; } else { ob.tx = ob.d.p + .5 - HX; ob.tz = -HZ + .05; ob.g.rotation.y = 0; } ob.ty = 2.3; }
     else { const f = rmFoot(it, ob.d.r || 0); ob.tx = ob.d.x + f.w / 2 - HX; ob.tz = ob.d.z + f.d / 2 - HZ; ob.ty = 0; ob.g.rotation.y = -(ob.d.r || 0) * Math.PI / 2; }
     if (instant) ob.g.position.set(ob.tx, ob.ty, ob.tz); };
   const addObj = (d, drop) => { const it = itOf(d); if (!it) return null; const g = Bd.make(it); g.scale.setScalar(RM_FS); room.add(g); const ob = {d, g, it, drop: drop ? 1 : 0}; place(ob, true); if (drop) g.position.y += 1.6; objs.push(ob); return ob; };
   R.items.forEach(d => addObj(d));
   /* 칸 차지: 양탄자는 따로(바닥에 깔림) */
-  const fits = (it, x, z, r, skip) => { const f = rmFoot(it, r); if (x < 0 || z < 0 || x + f.w > RM_W || z + f.d > RM_D) return false; const flat = !!RM_KIND[it.s].flat; if (!flat && x === 0 && z + f.d > 5) return false;   /* 문 앞은 비워 둠 */
+  const fits = (it, x, z, r, skip) => { const f = rmFoot(it, r); if (x < 0 || z < 0 || x + f.w > RM_W || z + f.d > RM_D) return false; const flat = !!RM_KIND[it.s].flat; if (!flat && x === 0 && z + f.d > RM_D - 1) return false;   /* 문 앞은 비워 둠 */
     return !objs.some(o => { if (o === skip || RM_KIND[o.it.s].wall || !!RM_KIND[o.it.s].flat !== flat) return false; const g = rmFoot(o.it, o.d.r || 0); return x < o.d.x + g.w && o.d.x < x + f.w && z < o.d.z + g.d && o.d.z < z + f.d; }); };
-  const wallFits = (w, p, skip) => p >= 0 && p < (w === 'b' ? RM_W : RM_D) && !(w === 'b' && p >= 2 && p <= 7) && !(w === 'l' && p === 5) && !objs.some(o => o !== skip && RM_KIND[o.it.s].wall && o.d.w === w && o.d.p === p);
+  const wallFits = (w, p, skip) => p >= 0 && p < (w === 'b' ? RM_W : RM_D) && !(w === 'b' && p >= 2 && p <= 7) && !(w === 'l' && p === RM_D - 1) && !objs.some(o => o !== skip && RM_KIND[o.it.s].wall && o.d.w === w && o.d.p === p);
   const blocked = (cx, cz) => objs.some(o => { if (RM_KIND[o.it.s].wall || RM_KIND[o.it.s].flat) return false; const g = rmFoot(o.it, o.d.r || 0); return cx >= o.d.x && cx < o.d.x + g.w && cz >= o.d.z && cz < o.d.z + g.d; });
   /* 고른 표시 */
   const ring = new T.Mesh(new T.RingGeometry(.5, .58, 40), new T.MeshBasicMaterial({color: '#f08c00', transparent: true, opacity: .9, depthWrite: false})); ring.rotation.x = -Math.PI / 2; ring.position.y = .03; ring.visible = false; S.add(ring);
   const setSel = ob => { sel = ob; onSel(ob); };
   /* 내 동물 — 미니룸의 작은 사람 자리 */
-  const deco = window.suhoDecoOf ? suhoDecoOf(u) : null, me = G3.animal(avatarOf(u), undefined, deco); const bb = new T.Box3().setFromObject(me), hh = bb.max.y - bb.min.y || 1.6; const sc = 1.7 / hh; me.scale.setScalar(sc); me.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } }); S.add(me);
+  const deco = window.suhoDecoOf ? suhoDecoOf(u) : null, me = G3.animal(avatarOf(u), undefined, deco); const bb = new T.Box3().setFromObject(me), hh = bb.max.y - bb.min.y || 1.6; const sc = 2.0 / hh; me.scale.setScalar(sc); me.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } }); S.add(me);
   const pet = {x: 3, z: 4, tx: 3, tz: 4, t: 1.5, jump: 0, heart: null};
   const cellC = (cx, cz) => [cx + .5 - HX, cz + .5 - HZ];
   const freeCell = () => { for (let k = 0; k < 40; k++) { const cx = Math.floor(Math.random() * RM_W), cz = Math.floor(Math.random() * RM_D); if (!blocked(cx, cz)) return [cx, cz]; } return null; };
@@ -16639,8 +16656,8 @@ function rmStage(T, host, R, u, onSel) {
   const heartTex = Bd.tex('heart', () => rmCanvas(64, 64, x => { x.fillStyle = '#ff6b9a'; x.beginPath(); x.moveTo(32, 54); x.bezierCurveTo(4, 34, 10, 8, 32, 22); x.bezierCurveTo(54, 8, 60, 34, 32, 54); x.fill(); }));
   /* 화면 크기 */
   let W = 0, Hh = 0; const fit = () => { const w = host.clientWidth, h = host.clientHeight; if (!w || !h) return; if (w === W && h === Hh) return; W = w; Hh = h; Rr.setSize(w, h, false); const a = w / h; let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; const v = new T.Vector3();
-    for (const x of [-HX - .25, HX]) for (const y of [0, RM_H + .1]) for (const z of [-HZ - .25, HZ]) { v.set(x, y, z).applyMatrix4(cam.matrixWorldInverse); x0 = Math.min(x0, v.x); x1 = Math.max(x1, v.x); y0 = Math.min(y0, v.y); y1 = Math.max(y1, v.y); }
-    let bw = (x1 - x0) * 1.03, bh = (y1 - y0) * 1.03; if (bw / bh > a) bh = bw / a; else bw = bh * a; const mx = (x0 + x1) / 2, my = (y0 + y1) / 2; cam.left = mx - bw / 2; cam.right = mx + bw / 2; cam.top = my + bh / 2; cam.bottom = my - bh / 2; cam.updateProjectionMatrix(); };
+    for (const x of [-HX - .3, HX + .26]) for (const y of [-.36, RM_H + .3]) for (const z of [-HZ - .3, HZ + .26]) { v.set(x, y, z).applyMatrix4(cam.matrixWorldInverse); x0 = Math.min(x0, v.x); x1 = Math.max(x1, v.x); y0 = Math.min(y0, v.y); y1 = Math.max(y1, v.y); }
+    let bw = (x1 - x0) * 1.1, bh = (y1 - y0) * 1.22; if (bw / bh > a) bh = bw / a; else bw = bh * a; const mx = (x0 + x1) / 2, my = (y0 + y1) / 2 - bh * .04; cam.left = mx - bw / 2; cam.right = mx + bw / 2; cam.top = my + bh / 2; cam.bottom = my - bh / 2; cam.updateProjectionMatrix(); };
   /* 끌기 */
   const rc = new T.Raycaster(), pv = new T.Vector2(), pl = new T.Plane(new T.Vector3(0, 1, 0), 0), hit = new T.Vector3(); let drag = null;
   const ray = e => { const r = Rr.domElement.getBoundingClientRect(); pv.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1); rc.setFromCamera(pv, cam); };
@@ -16658,7 +16675,7 @@ function rmStage(T, host, R, u, onSel) {
     if ((x !== ob.d.x || z !== ob.d.z) && fits(ob.it, x, z, ob.d.r || 0, ob)) { ob.d.x = x; ob.d.z = z; place(ob); drag.moved = true; } });
   const up = () => { drag = null; }; cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
   /* 고르기 칸에서 고른 물건 */
-  const spot = it => { if (RM_KIND[it.s].wall) { for (const w of ['l', 'b']) for (const p of (w === 'b' ? [1, 8, 0, 9] : [1, 4, 2, 0, 3])) if (wallFits(w, p)) return {w, p}; return null; }
+  const spot = it => { if (RM_KIND[it.s].wall) { for (const w of ['l', 'b']) for (const p of (w === 'b' ? [1, 8, 0, 9] : [1, 4, 2, 5, 0, 3])) if (wallFits(w, p)) return {w, p}; return null; }
     const order = []; for (let z = 0; z < RM_D; z++) for (let x = 0; x < RM_W; x++) order.push([x, z]); const byWall = ['bed', 'desk', 'sofa', 'shelf', 'lamp', 'plant'].includes(it.s), sc = ([x, z]) => byWall ? Math.min(x, z) * 6 + Math.hypot(x - 4.5, z - 2.5) * .3 : Math.hypot(x - 5, z - 3.5); order.sort((a, b) => sc(a) - sc(b));   /* 큰 가구·스탠드·화분은 벽 쪽부터 */
     for (const r of [0, 1]) for (const [x, z] of order) if (fits(it, x, z, r)) return {x, z, r}; return null; };
   objs.filter(o => RM_KIND[o.it.s].wall && !wallFits(o.d.w, o.d.p, o)).forEach(o => { const sp = spot(o.it); if (sp) { o.d.w = sp.w; o.d.p = sp.p; place(o, true); } });   /* v16.457 창문이 커져 겹치는 액자만 옮김 */
@@ -16716,7 +16733,7 @@ function rmStage(T, host, R, u, onSel) {
     else { pet.t -= dt; if (pet.t <= 0) { pet.t = 2.5 + Math.random() * 3.5; const c = freeCell(); if (c) { const [x, z] = cellC(c[0], c[1]); if (pathOk(pet.x, pet.z, x, z)) { pet.tx = x; pet.tz = z; } } else me.rotation.y += Math.sin(t) * dt; } }
     let y = walking ? Math.abs(Math.sin(t * 9)) * .07 : 0; if (pet.jump > 0) { pet.jump = Math.max(0, pet.jump - dt * 1.6); y += Math.sin((1 - pet.jump) * Math.PI) * .7; }
     me.position.set(pet.x, y, pet.z); me.rotation.z = walking ? Math.sin(t * 9) * .06 : 0;
-    if (pet.heart > 0) { if (!pet.hs) { pet.hs = new T.Sprite(new T.SpriteMaterial({map: heartTex, transparent: true, depthWrite: false})); pet.hs.scale.set(.45, .45, 1); S.add(pet.hs); } pet.heart -= dt; pet.hs.visible = true; pet.hs.position.set(pet.x, 2.0 + (1.2 - pet.heart) * .8, pet.z); pet.hs.material.opacity = Math.min(1, pet.heart * 2); } else if (pet.hs) pet.hs.visible = false;
+    if (pet.heart > 0) { if (!pet.hs) { pet.hs = new T.Sprite(new T.SpriteMaterial({map: heartTex, transparent: true, depthWrite: false})); pet.hs.scale.set(.45, .45, 1); S.add(pet.hs); } pet.heart -= dt; pet.hs.visible = true; pet.hs.position.set(pet.x, 2.3 + (1.2 - pet.heart) * .8, pet.z); pet.hs.material.opacity = Math.min(1, pet.heart * 2); } else if (pet.hs) pet.hs.visible = false;
     Rr.render(S, cam); };
   requestAnimationFrame(loop);
   return api;
@@ -17394,7 +17411,7 @@ window.suCSV = (rows, file) => { const q = v => { v = String(v === undefined || 
   const st = document.createElement('style'); st.textContent = `#userchip.deco{cursor:pointer;box-shadow:inset 0 0 0 2px #ffd43b}#userchip.deco::after{content:'🎀';font-size:14px;margin-left:2px}#userchip.deco:hover{background:#fff3bf}
 #chip-pop{position:fixed;z-index:80;background:#fffdf5;border-radius:16px;box-shadow:0 12px 30px #0005;padding:8px;display:none;flex-direction:column;gap:6px;min-width:190px}#chip-pop.on{display:flex}
 #chip-pop button{border:0;border-radius:12px;background:#fff3bf;color:#14324a;font:inherit;font-weight:900;font-size:15px;padding:.7em 1em;cursor:pointer;text-align:left}#chip-pop button:hover{background:#ffe066}`; document.head.appendChild(st);
-  const can = () => { const u = typeof user === 'function' && user(), m = document.getElementById('scr-map'); return !!u && u.name !== TEACHER && !!m && m.classList.contains('on') && !document.getElementById('suho-root') && typeof openDeco === 'function' && ![...document.querySelectorAll('#adv3d, #adv3de, .axhost')].some(e => e.getClientRects().length); };   /* v16.459 장(코스) 화면이 떠 있으면 안 열림 */
+  const can = () => { const u = typeof user === 'function' && user(); return !!u && u.name !== TEACHER && !document.getElementById('suho-root') && typeof openDeco === 'function'; };   /* v16.460 이름표가 보이면 어디서나(지도·장·연습) 열림 — 글쇠 수호대 안에서만 빼고 */
   const pop = document.createElement('div'); pop.id = 'chip-pop'; pop.innerHTML = '<button type="button" data-c="1">🎀 캐릭터 꾸미기</button><button type="button" data-r="1">🏠 내 방 꾸미기</button>'; document.body.appendChild(pop);
   const room = () => { if (!window.__SUHO) { try { (0, eval)(document.getElementById('a3-lib-suhodae').textContent); } catch (e) { console.error(e); return; } } if (window.__SUHO.room) window.__SUHO.room(); };
   pop.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; pop.classList.remove('on'); if (!can()) return; if (b.dataset.c) openDeco(); else room(); });
