@@ -1565,7 +1565,7 @@ function validateContent() {
 <script>
 /* ================= 저장 ================= */
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-const APP_VERSION = '16.449', APP_DATE = '2026-12-15 2341';
+const APP_VERSION = '16.450', APP_DATE = '2026-12-15 2348';
 /* v16.260 얻은 글쇠(키캡) 한 가지 모양 — 1장 v16.180 키캡을 기준으로, 장 조명·화면 거리에 상관없이 1~10장이 같게 보이도록 그늘과 색을 미리 칠함(빛을 받지 않음).
    __axKeyMesh(T, ch): 떠오르는 글쇠 하나 · __axKeyLine(T, cam, MG, n): 화면에서 늘 같은 거리·자리에 줄 서는 자리 */
 /* v16.299 구르미(영어판 3·4·5장이 함께 씀): 모아와 늘 함께 다니는 작은 구름(1·2장과 같은 모습). follow면 모아 왼쪽 조금 앞 위(화면 기준)에 떠서 따라옴.
@@ -15705,7 +15705,7 @@ build(E) { const {T, S, rnd, M, add, flat, MG, burst, sleep} = E;
 };
 })();
 </script>
-<script type="text/plain" id="a3-lib-suhodae">/* 글쇠 수호대 v2.1 (v16.449, 선생님 "시작") — 반 전체가 마을 문을 지키는 지키기 게임. 새 모듈: 다른 장 모듈은 고치지 않고 불러 쓰기만 함 */
+<script type="text/plain" id="a3-lib-suhodae">/* 글쇠 수호대 v2.2 (v16.450, 선생님 "시작") — 반 전체가 마을 문을 지키는 지키기 게임. 새 모듈: 다른 장 모듈은 고치지 않고 불러 쓰기만 함 */
 (function () {
 /* ── 글쇠 수호대 규칙(화면과 떨어진 부분: TV·혼자·집 모드·규칙 계산이 함께 씀) ── */
 const SU = {
@@ -15865,7 +15865,7 @@ function suSim(prof, n, seed) {
 }
 
 /* ── 글쇠 수호대 화면·입력·연결 ── */
-const SUHO_VER = 'v2.1';
+const SUHO_VER = 'v2.2';
 const suTouch = matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
 const suEsc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const suStore = {get(k, d) { try { const v = localStorage.getItem('suho_' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('suho_' + k, JSON.stringify(v)); } catch (e) {} }};
@@ -16317,6 +16317,8 @@ const SUHO_CSS = `
 #suho-root.typing .suho-kbt{position:fixed;right:10px;bottom:26px;pointer-events:auto;background:rgba(255,255,255,.92);color:#14324a}
 #suho-root.typing .suho-ver2{position:fixed;right:12px;bottom:6px;color:#ffffffcc}
 #suho-root.typing .suho-kb{pointer-events:auto;background:rgba(18,26,68,.85);border-radius:14px;padding:6px;margin-bottom:46px}
+/* v16.450 화면 자판 없앰(선생님 "컴퓨터든 태블릿이든 필요 없음"): 자판과 ⌨️ 단추를 보이지 않게 */
+#suho-root .suho-kb,#suho-root .suho-kbt{display:none!important}
 `;
 function suhoRoot() {
   if (!document.getElementById('suho-css')) { const st = document.createElement('style'); st.id = 'suho-css'; st.textContent = SUHO_CSS; document.head.appendChild(st); }
