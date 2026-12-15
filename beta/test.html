@@ -1565,7 +1565,7 @@ function validateContent() {
 <script>
 /* ================= 저장 ================= */
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-const APP_VERSION = '16.463', APP_DATE = '2026-12-16 0131';
+const APP_VERSION = '16.464', APP_DATE = '2026-12-16 0136';
 /* v16.260 얻은 글쇠(키캡) 한 가지 모양 — 1장 v16.180 키캡을 기준으로, 장 조명·화면 거리에 상관없이 1~10장이 같게 보이도록 그늘과 색을 미리 칠함(빛을 받지 않음).
    __axKeyMesh(T, ch): 떠오르는 글쇠 하나 · __axKeyLine(T, cam, MG, n): 화면에서 늘 같은 거리·자리에 줄 서는 자리 */
 /* v16.299 구르미(영어판 3·4·5장이 함께 씀): 모아와 늘 함께 다니는 작은 구름(1·2장과 같은 모습). follow면 모아 왼쪽 조금 앞 위(화면 기준)에 떠서 따라옴.
@@ -15705,7 +15705,7 @@ build(E) { const {T, S, rnd, M, add, flat, MG, burst, sleep} = E;
 };
 })();
 </script>
-<script type="text/plain" id="a3-lib-suhodae">/* 글쇠 수호대 v2.9 (v16.463, 선생님 "시작") — 반 전체가 마을 문을 지키는 지키기 게임. 새 모듈: 다른 장 모듈은 고치지 않고 불러 쓰기만 함 */
+<script type="text/plain" id="a3-lib-suhodae">/* 글쇠 수호대 v3.0 (v16.464, 선생님 "시작") — 반 전체가 마을 문을 지키는 지키기 게임. 새 모듈: 다른 장 모듈은 고치지 않고 불러 쓰기만 함 */
 (function () {
 /* ── 글쇠 수호대 규칙(화면과 떨어진 부분: TV·혼자·집 모드·규칙 계산이 함께 씀) ── */
 const SU = {
@@ -15865,7 +15865,7 @@ function suSim(prof, n, seed) {
 }
 
 /* ── 글쇠 수호대 화면·입력·연결 ── */
-const SUHO_VER = 'v2.9';
+const SUHO_VER = 'v3.0';
 const suTouch = matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
 const suEsc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const suStore = {get(k, d) { try { const v = localStorage.getItem('suho_' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('suho_' + k, JSON.stringify(v)); } catch (e) {} }};
@@ -16438,6 +16438,8 @@ const RM_CSS = `#suho-mr{position:fixed;inset:0;z-index:80;background:radial-gra
 #suho-mr .tb{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);display:none;gap:8px;background:#fffdf5ee;border-radius:99px;padding:6px 8px;box-shadow:0 6px 18px #0003}
 #suho-mr .tb.on{display:flex}#suho-mr .tb button{border:0;border-radius:99px;padding:.45em 1em;font:inherit;font-weight:800;cursor:pointer;background:#fff3bf;color:#14324a;font-size:14px}
 #suho-mr .rot{position:absolute;right:12px;bottom:12px;display:flex;gap:6px}#suho-mr .rot button{width:40px;height:40px;border:0;border-radius:50%;background:#fffdf5ee;box-shadow:0 4px 12px #0003;font-size:20px;font-weight:900;color:#14324a;cursor:pointer}#suho-mr .rot button:hover{background:#fff3bf}
+#suho-mr .hd .fr{background:#e7f5ff;color:#1864ab;box-shadow:0 4px 0 #a5d8ff}#suho-mr .hd .lk{font-weight:900;color:#e64980;font-size:15px}#suho-mr .hd .lkb{background:#ffdeeb;color:#c2255c;box-shadow:0 4px 0 #fcc2d7}#suho-mr .hd .lkb:disabled{opacity:.6;cursor:default}
+#suho-mr .frl{position:absolute;inset:0;z-index:5;background:#14324a66;display:flex;align-items:center;justify-content:center;padding:14px}#suho-mr .frl .bx{background:#fffdf5;border-radius:22px;padding:14px;width:min(560px,100%);max-height:100%;overflow:auto;box-shadow:0 16px 40px #0006;text-align:center}#suho-mr .frl h3{margin:0 0 8px}#suho-mr .frl .ls{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin:8px 0}#suho-mr .frl .ls button{border:2px solid #efe3c6;background:#fff;border-radius:16px;padding:8px 4px;font:inherit;font-weight:800;font-size:14px;color:#14324a;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px}#suho-mr .frl .ls button:hover{border-color:#f08c00;background:#fff3bf}#suho-mr .frl .ls svg{width:44px;height:44px}#suho-mr .frl .ls small{font-size:11px;color:#e64980}#suho-mr .frl .cl{border:0;border-radius:99px;padding:.5em 1.6em;font:inherit;font-weight:900;background:#e9ecef;color:#14324a;cursor:pointer}
 #suho-mr .tip{position:absolute;left:12px;top:10px;font-size:12px;color:#14324acc;background:#fffdf5cc;border-radius:12px;padding:4px 10px;pointer-events:none}
 #suho-mr .pn{flex:1;display:flex;flex-direction:column;min-width:0;border-left:2px solid #f1e6cc;background:#fffaf0}
 #suho-mr .tabs{display:flex;gap:6px;padding:10px}
@@ -16554,14 +16556,25 @@ function suhoRoom(root, back) {
   if (!document.getElementById('suho-mr-css')) { const st = document.createElement('style'); st.id = 'suho-mr-css'; st.textContent = RM_CSS; document.head.appendChild(st); }
   const R = rmMigrate(JSON.parse(JSON.stringify(S.room || {})));
   const ov = document.createElement('div'); ov.id = 'suho-mr';
-  ov.innerHTML = `<div class="mr"><div class="hd"><h2>🏠 ${suEsc(u.name)}의 방</h2><button data-ok="1">다 꾸몄어요</button></div><div class="bd"><div class="st"><div class="tip">물건을 끌어서 옮겨요 · 바닥을 누르거나 방향키로 내 동물을 움직여요 · ↺↻나 빈 곳을 끌어 방을 돌려요</div><div class="tb"><button data-rot="1">↻ 돌리기</button><button data-put="1">📦 넣기</button></div></div><div class="pn"><div class="tabs">${RM_TABS.map((t, i) => `<button data-t="${i}" class="${i === 2 ? 'on' : ''}"><i>${t[1]}</i>${t[2]}</button>`).join('')}</div><div class="grid"></div><div class="ft">잠긴 물건은 「글쇠 수호대」에서 판을 깰 때 받는 상자로 열려요</div></div></div></div>`;
+  ov.innerHTML = `<div class="mr"><div class="hd"><h2>🏠 ${suEsc(u.name)}의 방</h2><span class="lk"></span><button data-fr="1" class="fr">🚪 친구 방 놀러 가기</button><button data-ok="1">다 꾸몄어요</button></div><div class="bd"><div class="st"><div class="tip">물건을 끌어서 옮겨요 · 바닥을 누르거나 방향키로 내 동물을 움직여요 · ↺↻나 빈 곳을 끌어 방을 돌려요</div><div class="tb"><button data-rot="1">↻ 돌리기</button><button data-put="1">📦 넣기</button></div></div><div class="pn"><div class="tabs">${RM_TABS.map((t, i) => `<button data-t="${i}" class="${i === 2 ? 'on' : ''}"><i>${t[1]}</i>${t[2]}</button>`).join('')}</div><div class="grid"></div><div class="ft">잠긴 물건은 「글쇠 수호대」에서 판을 깰 때 받는 상자로 열려요</div></div></div></div>`;
   document.body.appendChild(ov);
   const stEl = ov.querySelector('.st'), grid = ov.querySelector('.grid'), tb = ov.querySelector('.tb'); let tab = 2, alive = true, V = null;
   const close = () => { alive = false; if (V) V.dispose(); ov.remove(); };
-  ov.querySelector('[data-ok]').onclick = () => {
+  const commit = () => {
     const first = s => { const o = R.items.find(q => (SUHO_ITEMS.find(i => i.id === q.id) || {}).s === s); return o ? SUHO_ITEMS.find(i => i.id === o.id).v : ''; };
     S.room = {wall: R.wall, floor: R.floor, roof: R.roof, win: R.win || '', items: R.items.map(o => Object.assign({}, o)), plant: first('plant'), bed: first('bed'), desk: first('desk'), frame: first('frame')};
-    try { save(); } catch (e) {} close(); if (back) back(); };
+    try { save(); } catch (e) {} rmUpload(u, S.room); };
+  ov.querySelector('[data-ok]').onclick = () => { commit(); close(); if (back) back(); };
+  /* v16.464 친구 방 놀러 가기: 내 방을 저장해 올리고 → 반 친구 고르기 → 구경(내 동물이 손님으로) */
+  ov.querySelector('[data-fr]').onclick = async () => { commit(); const L = await rmList(); if (!alive) return;
+    if (!L) { if (typeof toast === 'function') toast('선생님 반에 들어오면 친구 방에 갈 수 있어요'); return; }
+    const me = Cloud.key(u.name), fr = Object.keys(L).filter(k => k !== me && L[k] && L[k].name).map(k => Object.assign({key: k}, L[k])).sort((a, b) => a.name.localeCompare(b.name, 'ko'));
+    const box = document.createElement('div'); box.className = 'frl';
+    box.innerHTML = `<div class="bx"><h3>🚪 누구 방에 놀러 갈까요?</h3><div class="ls">${fr.map((f, i) => `<button type="button" data-i="${i}">${ART.face(f.av || '🐱')}<span>${suEsc(f.name)}</span></button>`).join('') || '<p>아직 방을 올린 친구가 없어요</p>'}</div><button type="button" class="cl">닫기</button></div>`;
+    ov.querySelector('.bd').appendChild(box); box.querySelector('.cl').onclick = () => box.remove();
+    box.querySelectorAll('[data-i]').forEach(b => b.onclick = () => { const f = fr[+b.dataset.i]; close(); rmVisit(f, u, () => suhoRoom(root, back)); }); };
+  rmLikes(Cloud.key ? Cloud.key(u.name) : '').then(n => { const e = ov.querySelector('.hd .lk'); if (e && n) e.textContent = '❤️ ' + n; });
+  rmUpload(u, S.room);
   G3.load().then(T => { if (!alive) return; if (!T) { close(); fallback(); return; } try { V = rmStage(T, stEl, R, u, sel => { tb.classList.toggle('on', !!sel); drawGrid(); }); } catch (e) { console.warn(e); close(); fallback(); return; } drawGrid(); });
   tb.querySelector('[data-rot]').onclick = () => V && V.rotate();
   tb.querySelector('[data-put]').onclick = () => V && V.putAway();
@@ -16581,8 +16594,32 @@ function suhoRoom(root, back) {
   };
 }
 
+/* v16.464 친구 방: 반 공간(suhodae/rooms·likes)에 내 방을 올리고 친구 방을 구경 */
+const rmCls = async () => { try { return typeof classAvailableFor === 'function' && classAvailableFor() && Cloud.enabled() && !!(await Cloud.init()) && !!Cloud.code(); } catch (e) { return false; } };
+async function rmUpload(u, room) { if (!u || !room || !(await rmCls())) return; const ok = id => SUHO_ITEMS.some(i => i.id === id);
+  const items = (room.items || []).filter(o => o && ok(o.id)).map(o => { const q = {id: o.id}; ['x', 'z', 'r', 'p'].forEach(k => { if (typeof o[k] === 'number') q[k] = o[k]; }); if (o.w === 'l' || o.w === 'b') q.w = o.w; return q; });
+  try { await Cloud.fb.set(Cloud.fb.ref(Cloud.db, suBase() + '/rooms/' + Cloud.key(u.name)), {name: u.name, av: avatarOf(u), deco: (window.suhoDecoOf && suhoDecoOf(u)) || null, wall: room.wall || '', floor: room.floor || '', win: room.win || '', items, t: Date.now()}); } catch (e) {} }
+async function rmList() { if (!(await rmCls())) return null; try { return (await Cloud.fb.get(Cloud.fb.ref(Cloud.db, suBase() + '/rooms'))).val() || {}; } catch (e) { return null; } }
+async function rmLikes(key) { if (!key || !(await rmCls())) return 0; try { const v = (await Cloud.fb.get(Cloud.fb.ref(Cloud.db, suBase() + '/likes/' + key))).val() || {}; return Object.values(v).reduce((a, x) => a + ((x && +x.n) || 0), 0); } catch (e) { return 0; } }
+const rmToday = () => { const d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
+function rmVisit(f, u, home) {
+  const known = (s, v) => SUHO_ITEMS.some(i => i.s === s && i.v === v) ? v : '';
+  const Rf = {wall: known('wall', f.wall) || '#fff4e6', floor: known('floor', f.floor) || '#c8935a', win: known('win', f.win), items: (Array.isArray(f.items) ? f.items : []).filter(o => o && SUHO_ITEMS.some(i => i.id === o.id && RM_KIND[i.s])).map(o => Object.assign({}, o))};
+  const host = {name: f.name, avatar: f.av || '🐱', suho: {deco: f.deco || {}}};
+  const ov = document.createElement('div'); ov.id = 'suho-mr';
+  ov.innerHTML = `<div class="mr"><div class="hd"><button data-back="1" class="fr">← 내 방으로</button><h2>🏠 ${suEsc(f.name)}의 방</h2><button data-like="1" class="lkb">❤️ 좋아요</button></div><div class="bd"><div class="st"><div class="tip">친구 방을 구경해요 · 바닥을 누르거나 방향키로 내 동물을 움직여요 · ↺↻로 방을 돌려요</div></div></div></div>`;
+  document.body.appendChild(ov); let V = null, alive = true;
+  const close = () => { alive = false; if (V) V.dispose(); ov.remove(); };
+  ov.querySelector('[data-back]').onclick = () => { close(); home(); };
+  const lb = ov.querySelector('[data-like]'), me = Cloud.key(u.name), lref = () => Cloud.fb.ref(Cloud.db, suBase() + '/likes/' + f.key + '/' + me);
+  Cloud.fb.get(lref()).then(sn => { const v = sn.val(); if (v && v.d === rmToday()) { lb.disabled = true; lb.textContent = '❤️ 오늘 보냈어요'; } }).catch(() => {});
+  lb.onclick = async () => { if (lb.disabled) return; lb.disabled = true; try { const v = (await Cloud.fb.get(lref())).val() || {}; if (v.d !== rmToday()) await Cloud.fb.set(lref(), {n: (+v.n || 0) + 1, d: rmToday()}); lb.textContent = '❤️ 오늘 보냈어요'; if (typeof Snd !== 'undefined' && Snd.ok) try { Snd.ok(); } catch (x) {} } catch (e) { lb.disabled = false; } };
+  G3.load().then(T => { if (!alive) return; if (!T) { close(); home(); return; } try { V = rmStage(T, ov.querySelector('.st'), Rf, u, () => {}, {visit: true, host}); } catch (e) { console.warn(e); close(); home(); } });
+}
+
 /* 3D 방 무대 */
-function rmStage(T, host, R, u, onSel) {
+function rmStage(T, host, R, u, onSel, opt) {
+  opt = opt || {};
   const gq = window.__gfx ? window.__gfx.level() : 'high', low = gq === 'low';
   const Rr = new T.WebGLRenderer({antialias: !low, alpha: true, powerPreference: 'high-performance'}); Rr.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); Rr.shadowMap.enabled = true; Rr.shadowMap.type = T.PCFSoftShadowMap; Rr.toneMapping = T.ACESFilmicToneMapping; Rr.toneMappingExposure = 1.08; host.prepend(Rr.domElement);
   const S = new T.Scene(), Bd = rmBuilder(T), HX = RM_HX, HZ = RM_HZ;
@@ -16635,10 +16672,13 @@ function rmStage(T, host, R, u, onSel) {
   /* 내 동물 — 미니룸의 작은 사람 자리 */
   const deco = window.suhoDecoOf ? suhoDecoOf(u) : null, me = G3.animal(avatarOf(u), undefined, deco); const bb = new T.Box3().setFromObject(me), hh = bb.max.y - bb.min.y || 1.6; const sc = 1.7 / hh; me.scale.setScalar(sc); me.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } }); S.add(me);
   const pet = {x: 3, z: 4, tx: 3, tz: 4, t: 1.5, jump: 0, heart: null};
+  let npc = null;   /* v16.464 친구 방: 방 주인 동물은 혼자 돌아다님, 내 동물은 손님 */
+  if (opt.host) { const g = G3.animal(avatarOf(opt.host), undefined, window.suhoDecoOf ? suhoDecoOf(opt.host) : null); const b2 = new T.Box3().setFromObject(g), h2 = b2.max.y - b2.min.y || 1.6; g.scale.setScalar(1.7 / h2); g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } }); S.add(g); npc = {g, x: 0, z: 0, tx: 0, tz: 0, t: 1}; }
   const cellC = (cx, cz) => [cx + .5 - HX, cz + .5 - HZ];
   const freeCell = () => { for (let k = 0; k < 40; k++) { const cx = Math.floor(Math.random() * RM_W), cz = Math.floor(Math.random() * RM_D); if (!blocked(cx, cz)) return [cx, cz]; } return null; };
   const pathOk = (ax, az, bx, bz) => { for (let i = 1; i <= 12; i++) { const t = i / 12, x = ax + (bx - ax) * t, z = az + (bz - az) * t; if (blocked(Math.floor(x + HX), Math.floor(z + HZ))) return false; } return true; };
   { const c = freeCell() || [5, 4]; [pet.x, pet.z] = cellC(c[0], c[1]); pet.tx = pet.x; pet.tz = pet.z; me.position.set(pet.x, 0, pet.z); }
+  if (npc) { const c = freeCell() || [2, 2]; [npc.x, npc.z] = cellC(c[0], c[1]); npc.tx = npc.x; npc.tz = npc.z; npc.g.position.set(npc.x, 0, npc.z); }
   const heartTex = Bd.tex('heart', () => rmCanvas(64, 64, x => { x.fillStyle = '#ff6b9a'; x.beginPath(); x.moveTo(32, 54); x.bezierCurveTo(4, 34, 10, 8, 32, 22); x.bezierCurveTo(54, 8, 60, 34, 32, 54); x.fill(); }));
   /* 화면 크기 */
   /* 화면 크기 + v16.463 방 돌려 보기: 기본 방향에서 좌우 35°까지만(두 벽이 늘 뒤에), 돌려도 크기는 그대로 */
@@ -16660,7 +16700,7 @@ function rmStage(T, host, R, u, onSel) {
     if (rc.intersectObject(me, true).length) { pet.jump = 1; pet.heart = 1.2; if (typeof Snd !== 'undefined' && Snd.ok) try { Snd.ok(); } catch (x) {} return; }
     const hs = rc.intersectObjects(objs.map(o => o.g), true); let ob = null;
     if (hs.length) { const cand = hs.map(h => { let g = h.object; while (g && !objs.some(o => o.g === g)) g = g.parent; return objs.find(o => o.g === g); }).filter(Boolean); ob = cand.find(o => !RM_KIND[o.it.s].flat) || cand[0]; }
-    if (ob) { setSel(ob); drag = {ob, moved: false}; cv.setPointerCapture(e.pointerId); } else { setSel(null); if (rc.ray.intersectPlane(pl, hit) && Math.abs(hit.x) < HX && Math.abs(hit.z) < HZ) goTo(Math.floor(hit.x + HX), Math.floor(hit.z + HZ)); else { spinX = e.clientX; cv.setPointerCapture(e.pointerId); } } });
+    if (ob && !opt.visit) { setSel(ob); drag = {ob, moved: false}; cv.setPointerCapture(e.pointerId); } else { setSel(null); if (rc.ray.intersectPlane(pl, hit) && Math.abs(hit.x) < HX && Math.abs(hit.z) < HZ) goTo(Math.floor(hit.x + HX), Math.floor(hit.z + HZ)); else { spinX = e.clientX; cv.setPointerCapture(e.pointerId); } } });
   let spinX = null;
   cv.addEventListener('pointermove', e => { if (spinX !== null) { turn(-(e.clientX - spinX) * .006); spinX = e.clientX; return; } if (!drag) return; ray(e); const ob = drag.ob, k = RM_KIND[ob.it.s];
     if (k.wall) { const pb = new T.Plane(new T.Vector3(0, 0, 1), HZ - .05), plx = new T.Plane(new T.Vector3(1, 0, 0), HX - .05), hb = new T.Vector3(), hl = new T.Vector3(); const okb = rc.ray.intersectPlane(pb, hb), okl = rc.ray.intersectPlane(plx, hl);
@@ -16730,6 +16770,11 @@ function rmStage(T, host, R, u, onSel) {
     let y = walking ? Math.abs(Math.sin(t * 9)) * .07 : 0; if (pet.jump > 0) { pet.jump = Math.max(0, pet.jump - dt * 1.6); y += Math.sin((1 - pet.jump) * Math.PI) * .7; }
     me.position.set(pet.x, y, pet.z); me.rotation.z = walking ? Math.sin(t * 9) * .06 : 0;
     if (pet.heart > 0) { if (!pet.hs) { pet.hs = new T.Sprite(new T.SpriteMaterial({map: heartTex, transparent: true, depthWrite: false})); pet.hs.scale.set(.45, .45, 1); S.add(pet.hs); } pet.heart -= dt; pet.hs.visible = true; pet.hs.position.set(pet.x, 2.0 + (1.2 - pet.heart) * .8, pet.z); pet.hs.material.opacity = Math.min(1, pet.heart * 2); } else if (pet.hs) pet.hs.visible = false;
+    if (npc) { if (blocked(Math.floor(npc.x + HX), Math.floor(npc.z + HZ))) { const c = freeCell(); if (c) { [npc.x, npc.z] = cellC(c[0], c[1]); npc.tx = npc.x; npc.tz = npc.z; } }
+      const ndx = npc.tx - npc.x, ndz = npc.tz - npc.z, nd = Math.hypot(ndx, ndz), nw = nd > .03;
+      if (nw) { const st = Math.min(nd, dt * 1.2); npc.x += ndx / nd * st; npc.z += ndz / nd * st; let dr = Math.atan2(ndx, ndz) - npc.g.rotation.y; dr = Math.atan2(Math.sin(dr), Math.cos(dr)); npc.g.rotation.y += dr * Math.min(1, dt * 8); }
+      else { npc.t -= dt; if (npc.t <= 0) { npc.t = 2 + Math.random() * 3; const c = freeCell(); if (c) { const [x, z] = cellC(c[0], c[1]); if (pathOk(npc.x, npc.z, x, z)) { npc.tx = x; npc.tz = z; } } } }
+      npc.g.position.set(npc.x, nw ? Math.abs(Math.sin(t * 9 + 1)) * .07 : 0, npc.z); npc.g.rotation.z = nw ? Math.sin(t * 9 + 1) * .06 : 0; }
     Rr.render(S, cam); };
   requestAnimationFrame(loop);
   return api;
