@@ -1565,7 +1565,7 @@ function validateContent() {
 <script>
 /* ================= 저장 ================= */
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-const APP_VERSION = '16.471', APP_DATE = '2026-12-16 0257';
+const APP_VERSION = '16.472', APP_DATE = '2026-12-16 0304';
 /* v16.260 얻은 글쇠(키캡) 한 가지 모양 — 1장 v16.180 키캡을 기준으로, 장 조명·화면 거리에 상관없이 1~10장이 같게 보이도록 그늘과 색을 미리 칠함(빛을 받지 않음).
    __axKeyMesh(T, ch): 떠오르는 글쇠 하나 · __axKeyLine(T, cam, MG, n): 화면에서 늘 같은 거리·자리에 줄 서는 자리 */
 /* v16.299 구르미(영어판 3·4·5장이 함께 씀): 모아와 늘 함께 다니는 작은 구름(1·2장과 같은 모습). follow면 모아 왼쪽 조금 앞 위(화면 기준)에 떠서 따라옴.
@@ -15705,7 +15705,7 @@ build(E) { const {T, S, rnd, M, add, flat, MG, burst, sleep} = E;
 };
 })();
 </script>
-<script type="text/plain" id="a3-lib-suhodae">/* 글쇠 수호대 v3.7 (v16.471, 선생님 "시작") — 반 전체가 마을 문을 지키는 지키기 게임. 새 모듈: 다른 장 모듈은 고치지 않고 불러 쓰기만 함 */
+<script type="text/plain" id="a3-lib-suhodae">/* 글쇠 수호대 v3.8 (v16.472, 선생님 "시작") — 반 전체가 마을 문을 지키는 지키기 게임. 새 모듈: 다른 장 모듈은 고치지 않고 불러 쓰기만 함 */
 (function () {
 /* ── 글쇠 수호대 규칙(화면과 떨어진 부분: TV·혼자·집 모드·규칙 계산이 함께 씀) ── */
 const SU = {
@@ -15878,7 +15878,7 @@ function suSim(prof, n, seed) {
 }
 
 /* ── 글쇠 수호대 화면·입력·연결 ── */
-const SUHO_VER = 'v3.7';
+const SUHO_VER = 'v3.8';
 const SU_CS = 1;   /* v16.471 구름 크기: 8장 원래 설정(예전 2.7배 → 1배, 선생님 "원래 설정으로") */
 /* v16.467 글쇠 돌 색: 남은 만큼 금빛(1) → 주황(.66) → 빨강(.33) → 잿빛(0) */
 const suStoneCol = tw => { const S = [[1, '#ffe08a', '#ffb800'], [.66, '#ffa94d', '#ff7a00'], [.33, '#ff6b6b', '#e03131'], [0, '#7d7f86', '#2b2d33']]; tw = Math.max(0, Math.min(1, tw));
@@ -16420,7 +16420,7 @@ function suhoScreen(root, mode) {
   X.labels = (V, mine) => {
     const cl = (V.clouds || []).filter(c => !c.inv && (mode !== 'kid' || mine.has(c.id))); let i = 0; const placed = [];
     cl.forEach(c => { let p = st.cloudScreen(c.id); if (!p) return; let edge = '';
-      if (mode !== 'tv' && mine && mine.has(c.id) && !c.mineRoad) { const vw = st.view.w || innerWidth, vh = st.view.h || innerHeight, m = 90; let x = p.x, y = p.y; if (p.z > 1) { x = vw - x; y = vh - y; }   /* v16.466 화면 밖 친구 길 구름은 가장자리에 */
+      if (X.helpIds && X.helpIds.has(c.id)) { const vw = st.view.w || innerWidth, vh = st.view.h || innerHeight, m = 90; let x = p.x, y = p.y; if (p.z > 1) { x = vw - x; y = vh - y; }   /* v16.466 화면 밖 친구 길 구름은 가장자리에 */
         if (p.z > 1 || x < m || x > vw - m || y < 70 || y > vh - 50) { const cx = vw / 2, cy = vh / 2, dx = x - cx || .001, dy = y - cy || .001, s = Math.min((vw / 2 - m) / Math.abs(dx), (vh / 2 - 70) / Math.abs(dy)); p = {x: cx + dx * s, y: cy + dy * s + 20, z: 0}; const nm = (V.players || []).filter(q => q.road === c.road).map(q => q.name); edge = (dx < 0 ? '← ' : '→ ') + (nm.length ? suEsc(nm[0]) + (nm.length > 1 ? ' 외' : '') + ' 길: ' : ''); } }
       else if (p.z > 1) return;
       const d = wPool[i] || el(wPool, 'suho-word'); i++;
@@ -16430,7 +16430,7 @@ function suhoScreen(root, mode) {
       placed.push({x: p.x, y: p.y, w, h}); d.style.display = ''; d.style.transform = `translate(${p.x}px,${p.y}px) translate(-50%,-100%)`; d.style.left = '0'; d.style.top = '0';
       const isMine = mine && mine.has(c.id) && mode !== 'tv', aim = X.aim === c.id; const hp = c.hp > 1 ? '<i>×' + c.hp + '</i>' : '';
       const html = (aim ? [...c.word].map((ch, k) => '<span class="' + (k < X.aimDone ? 'd' : k === X.aimDone ? 'c' : '') + '">' + suEsc(ch === ' ' ? ' ' : (k === X.aimDone && X.aimKK ? partialChar(ch, X.aimKK) : ch)) + '</span>').join('') : suEsc(c.word)) + hp, html2 = edge ? '<b class="eg">' + edge + '</b>' + html : html;
-      if (d._h !== html2) { d._h = html2; d.innerHTML = html2; } d.className = 'suho-word' + (c.big ? ' big' : '') + (isMine && c.mineRoad ? ' mine' : '') + (isMine && !c.mineRoad ? ' help' : '') + (edge ? ' edge' : '') + (aim ? ' aim' + (performance.now() - (root._miss || 0) < 280 ? ' bad' : '') : ''); });
+      if (d._h !== html2) { d._h = html2; d.innerHTML = html2; } d.className = 'suho-word' + (c.big ? ' big' : '') + (isMine && c.mineRoad ? ' mine' : '') + (X.helpIds && X.helpIds.has(c.id) ? ' help' : '') + (edge ? ' edge' : '') + (aim ? ' aim' + (performance.now() - (root._miss || 0) < 280 ? ' bad' : '') : ''); });
     for (; i < wPool.length; i++) wPool[i].style.display = 'none';
     let j = 0; const put = (s, text, cls) => { if (!s || s.z > 1) return; const d = nPool[j] || el(nPool, 'suho-name'); j++; d.style.display = ''; d.style.transform = `translate(${s.x}px,${s.y}px) translate(-50%,-100%)`; d.style.left = '0'; d.style.top = '0'; if (d.textContent !== text) d.textContent = text; d.className = 'suho-name' + cls; };
     const byRoad = {}; (V.players || []).forEach(p => { (byRoad[p.road] = byRoad[p.road] || []).push(p); });
@@ -16472,7 +16472,7 @@ const suView = (W, myKey) => { const me = W.players.find(p => p.key === myKey);
     players: W.players.filter(p => !p.gone).map(p => ({key: p.key, name: p.name, av: p.av, road: p.road, deco: p.deco})), clouds: W.clouds.map(c => ({id: c.id, road: c.road, d: c.d, lane: c.lane, kind: c.kind, word: c.word, big: c.big, hp: c.hp, ph: c.ph, inv: c.inv || 0, tut: c.tut || 0})), myRoad: me ? me.road : -1, met: W.met}; };
 /* 내가 칠 수 있는 구름: 내 길, 내 길이 비면 옆 길(내 글쇠로 칠 수 있는 낱말만), 요요가 부르면 그 길도 */
 const suTargets = (V, road, bank) => { const mine = V.clouds.filter(c => c.road === road && !c.inv && !c.tut); mine.forEach(c => { c.mineRoad = true; });
-  const W = {nroads: V.nroads}; const help = V.clouds.filter(c => !c.inv && c.road !== road && (suNear(W, c.road, road) || c.road === V.callRoad) && c.d < SU.GATE_R + SU.SEA_D * .7 && bank.ok(c.word));
+  const W = {nroads: V.nroads}; const help = V.clouds.filter(c => !c.inv && c.road !== road && (suNear(W, c.road, road) || c.road === V.callRoad) && c.d < SU.GATE_R + SU.SEA_D * .85 && bank.ok(c.word));
   return mine.concat(help); };   /* v16.461 내 길에 구름이 있어도 이웃 두 길(·도움 요청 길)의 문 가까운 구름을 언제든 도울 수 있음 */
 
 /* 상자: 판을 깰 때마다 하나(아이마다 다른 물건) */
@@ -16889,7 +16889,7 @@ function suhoLocal(root, cfg) {
   let lt = performance.now(), done = false;
   const loop = t => { if (!X.alive) return; const dt = Math.min(.05, (t - lt) / 1000); lt = t;
     if (!paused && !W.over) { suBots(W, dt, wordFor); suStep(W, dt, wordFor); W.ev.forEach(e => { X.st.fx(e); suhoNote(X, e, 'me', W.players[0].road); if (e.t === 'rest') { const it = suBox(); if (it) { suSnd.box(); X.box('🎁 상자를 얻었어요: ' + it.n); } } }); W.ev.length = 0; }
-    const V = suView(W, 'me'); X.st.view.myRoad = V.myRoad; X.st.sync(V); const Tg = suTargets(V, V.myRoad, bank); ty.setCands(Tg); { const hp = Tg.some(c => !c.mineRoad); X.st.view.help = hp; if (hp && X._helpR !== V.round) { X._helpR = V.round; X.msg('🤝 초록 낱말은 친구 길 구름이에요! 쳐서 도와줘요', 3000); } } X.aim = ty.aim ? ty.aim.id : 0; X.aimDone = ty.aim ? (ty.aim.units[ty.pos] || {ci: 99}).ci : 0; X.aimKK = ty.aim ? ty.aim.units.slice(0, ty.pos).filter(u => u.ci === X.aimDone).length : 0;
+    const V = suView(W, 'me'); X.st.view.myRoad = V.myRoad; X.st.sync(V); const Tg = suTargets(V, V.myRoad, bank); ty.setCands(Tg); { X.helpIds = new Set(Tg.filter(c => !c.mineRoad).map(c => c.id)); const hp = X.helpIds.size > 0; X.st.view.help = hp;   /* v16.472 칠 수 있는 친구 길 구름만 초록 */ if (hp && X._helpR !== V.round) { X._helpR = V.round; X.msg('🤝 초록 낱말은 친구 길 구름이에요! 쳐서 도와줘요', 3000); } } X.aim = ty.aim ? ty.aim.id : 0; X.aimDone = ty.aim ? (ty.aim.units[ty.pos] || {ci: 99}).ci : 0; X.aimKK = ty.aim ? ty.aim.units.slice(0, ty.pos).filter(u => u.ci === X.aimDone).length : 0;
     X.labels(V, new Set((X.st.view.mode === 'kid' ? Tg : V.clouds).map(c => c.id))); X.hud(V); SuMus.mood(V);
     root.querySelector('.suho-mine').textContent = '내가 부순 구름 ' + W.players[0].hits; root.querySelector('.suho-tip').textContent = Tg.length && !Tg[0].mineRoad ? '옆 길 돕기!' : '';
     if (W.over && !done) { done = true; Input.handler = null; suStore.set('best', Math.max(suStore.get('best', 0), W.round));
@@ -17005,7 +17005,7 @@ function suhoKid(root) {
   let lt = performance.now();
   const loop = t => { if (!X.alive) return; const dt = Math.min(.05, (t - lt) / 1000); lt = t; pushT -= dt;
     const V = build();
-    if (V) { if (X._wait) { X._wait = 0; X.uncard(); } X.st.sync(V); const Tg = V.myRoad >= 0 ? suTargets(V, V.myRoad, bank) : []; ty.setCands(Tg); { const hp = Tg.some(c => !c.mineRoad); X.st.view.help = hp; if (hp && X._helpR !== V.round) { X._helpR = V.round; X.msg('🤝 초록 낱말은 친구 길 구름이에요! 쳐서 도와줘요', 3000); } } X.aim = ty.aim ? ty.aim.id : 0; X.aimDone = ty.aim ? (ty.aim.units[ty.pos] || {ci: 99}).ci : 0; X.aimKK = ty.aim ? ty.aim.units.slice(0, ty.pos).filter(u => u.ci === X.aimDone).length : 0;
+    if (V) { if (X._wait) { X._wait = 0; X.uncard(); } X.st.sync(V); const Tg = V.myRoad >= 0 ? suTargets(V, V.myRoad, bank) : []; ty.setCands(Tg); { X.helpIds = new Set(Tg.filter(c => !c.mineRoad).map(c => c.id)); const hp = X.helpIds.size > 0; X.st.view.help = hp;   /* v16.472 칠 수 있는 친구 길 구름만 초록 */ if (hp && X._helpR !== V.round) { X._helpR = V.round; X.msg('🤝 초록 낱말은 친구 길 구름이에요! 쳐서 도와줘요', 3000); } } X.aim = ty.aim ? ty.aim.id : 0; X.aimDone = ty.aim ? (ty.aim.units[ty.pos] || {ci: 99}).ci : 0; X.aimKK = ty.aim ? ty.aim.units.slice(0, ty.pos).filter(u => u.ci === X.aimDone).length : 0;
       X.labels(V, new Set(Tg.map(c => c.id))); X.hud(V, V.myRoad < 0 ? '<div>다음 쉼에 길에 들어가요</div>' : '');
       root.querySelector('.suho-mine').textContent = '내가 부순 구름 ' + myHits; root.querySelector('.suho-tip').textContent = Tg.length && !Tg[0].mineRoad ? '옆 길 돕기!' : ''; }
     else if (!X._wait) { X._wait = 1; X.card('<h2>🛡️ 글쇠 수호대</h2><p>선생님이 시작하면 내 문 앞에 서요.<br>TV를 함께 봐요!</p>'); }
