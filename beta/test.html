@@ -1565,7 +1565,7 @@ function validateContent() {
 <script>
 /* ================= 저장 ================= */
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-const APP_VERSION = '16.443', APP_DATE = '2026-12-15 2315';
+const APP_VERSION = '16.444', APP_DATE = '2026-12-15 2316';
 /* v16.260 얻은 글쇠(키캡) 한 가지 모양 — 1장 v16.180 키캡을 기준으로, 장 조명·화면 거리에 상관없이 1~10장이 같게 보이도록 그늘과 색을 미리 칠함(빛을 받지 않음).
    __axKeyMesh(T, ch): 떠오르는 글쇠 하나 · __axKeyLine(T, cam, MG, n): 화면에서 늘 같은 거리·자리에 줄 서는 자리 */
 /* v16.299 구르미(영어판 3·4·5장이 함께 씀): 모아와 늘 함께 다니는 작은 구름(1·2장과 같은 모습). follow면 모아 왼쪽 조금 앞 위(화면 기준)에 떠서 따라옴.
@@ -15705,7 +15705,7 @@ build(E) { const {T, S, rnd, M, add, flat, MG, burst, sleep} = E;
 };
 })();
 </script>
-<script type="text/plain" id="a3-lib-suhodae">/* 글쇠 수호대 v1.6 (v16.443, 선생님 "시작") — 반 전체가 마을 문을 지키는 지키기 게임. 새 모듈: 다른 장 모듈은 고치지 않고 불러 쓰기만 함 */
+<script type="text/plain" id="a3-lib-suhodae">/* 글쇠 수호대 v1.7 (v16.444, 선생님 "시작") — 반 전체가 마을 문을 지키는 지키기 게임. 새 모듈: 다른 장 모듈은 고치지 않고 불러 쓰기만 함 */
 (function () {
 /* ── 글쇠 수호대 규칙(화면과 떨어진 부분: TV·혼자·집 모드·규칙 계산이 함께 씀) ── */
 const SU = {
@@ -15856,7 +15856,7 @@ function suSim(prof, n, seed) {
 }
 
 /* ── 글쇠 수호대 화면·입력·연결 ── */
-const SUHO_VER = 'v1.6';
+const SUHO_VER = 'v1.7';
 const suTouch = matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
 const suEsc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const suStore = {get(k, d) { try { const v = localStorage.getItem('suho_' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('suho_' + k, JSON.stringify(v)); } catch (e) {} }};
@@ -16736,13 +16736,13 @@ function suhoTV(root, cfg) {
   const quit = () => { X.close(); offs.forEach(o => { try { o(); } catch (e) {} }); suhoClose(); }; X.onClose = quit;
   const joined = () => Object.entries(kids).filter(([k, v]) => v && v.id === roomId && v.name).map(([k, v]) => ({key: k, name: String(v.name).slice(0, 12), av: v.av || '🐱', course: v.course === 'en' ? 'en' : 'ko', lv: +v.lv || 1, type: 'remote', deco: v.deco && typeof v.deco === 'object' ? v.deco : null}));
   const bankOf = p => { const k = p.course + p.lv; return banks[k] || (banks[k] = suBank(p.course, p.lv)); };
-  const wordFor = (owner, W2, hard) => (owner && owner.course ? bankOf(owner) : bankOf({course: 'ko', lv: 99})).word(W2.round, hard);
+  const wordFor = (owner, W2, hard) => (owner && owner.course ? bankOf(owner) : bankOf({course: cfg.course === 'en' ? 'en' : 'ko', lv: 99})).word(W2.round, hard);
   /* 반 명단: 오늘 안 들어온 아이 집도 세움(불 꺼짐) */
   (async () => { try { const L = window.suhoRoster ? await suhoRoster(Cloud.code()) : null; let names = L; if (!names) { const st = (await f.get(f.ref(Cloud.db, `classes/${Cloud.code()}/students`))).val() || {}; names = Object.values(st).map(r => r && r.name).filter(Boolean); }
       absent = (names || []).filter(n => n !== TEACHER).map(n => ({key: Cloud.key(n), name: String(n).slice(0, 12)}));
       await Promise.all(absent.slice(0, 40).map(async a => { try { const r = (await f.get(f.ref(Cloud.db, `classes/${Cloud.code()}/backup/${a.key}/suho/room`))).val(); if (r) rooms[a.key] = r; } catch (e) {} })); } catch (e) {} })();
   const decorate = W2 => W2.houses.forEach(h => { const v = kids[h.owner], r = (v && v.rm) || rooms[h.owner]; if (r) { h.roof = typeof r.roof === 'string' ? r.roof : h.roof; h.plant = typeof r.plant === 'string' ? r.plant : h.plant; } });
-  const start = () => { const L = joined(); for (let i = 0; i < cfg.bots; i++) { const r = i / Math.max(1, cfg.bots - 1); L.push({key: 'bot' + i, name: SUHO_BOT[i % 24], av: SUHO_AV[(i * 7 + 3) % SUHO_AV.length], type: 'bot', prof: r < .2 ? 'fast' : r > .8 ? 'slow' : 'mid', course: 'ko', lv: 99}); }
+  const start = () => { const L = joined(); for (let i = 0; i < cfg.bots; i++) { const r = i / Math.max(1, cfg.bots - 1); L.push({key: 'bot' + i, name: SUHO_BOT[i % 24], av: SUHO_AV[(i * 7 + 3) % SUHO_AV.length], type: 'bot', prof: r < .2 ? 'fast' : r > .8 ? 'slow' : 'mid', course: cfg.course === 'en' ? 'en' : 'ko', lv: 99}); }
     if (!L.length) { X.msg('아직 아무도 없어요', 1500); return; }
     roomId = String(Date.now()); W = suNewGame(L, {startRound: cfg.startRound, absent: absent.filter(a => !L.some(p => p.key === a.key))}); decorate(W); ended = false; paused = false; evBuf = []; seenHit = {}; X.uncard();
     f.update(suRef('room'), {id: roomId, st: 'play', paused: false}).catch(() => {}); drawBtns(); };
@@ -16757,7 +16757,7 @@ function suhoTV(root, cfg) {
       C: W.clouds.map(c => [c.id, c.road, Math.round(c.d * 10), Math.round((c.hold > 0 ? 0 : c.sp) * 100), c.kind, c.word, Math.round(c.lane * 100), c.big ? 1 : 0, c.hp, c.id2 || 0]), E: evBuf.slice(-40)};
     if (W.over) s.res = {broken: W.broken, leaked: W.leaked};
     f.set(suRef('tv'), s).catch(() => { if (!X._w) { X._w = 1; X.msg('Firebase 규칙을 확인해 주세요(suhodae 쓰기)', 4000); } }); };
-  f.set(suRef('room'), {on: true, id: roomId, st: 'lobby', paused: false, open: f.serverTimestamp()}).then(() => {
+  f.set(suRef('room'), {on: true, id: roomId, st: 'lobby', paused: false, lang: cfg.course === 'en' ? 'en' : 'ko', open: f.serverTimestamp()})   /* v16.444 방의 말 = 선생님 지도 코스 */.then(() => {
     offs.push(f.onValue(suRef('kids'), sn => { kids = sn.val() || {}; }, () => X.msg('학생 기록을 읽을 수 없어요. Firebase 규칙을 확인해 주세요', 4000)));
   }).catch(() => X.card('<h2>방을 열 수 없어요</h2><p>Firebase 규칙에서 <b>classes/반코드/suhodae</b> 쓰기를 허용해 주세요.</p><button data-x="1">닫기</button>', c => { c.querySelector('[data-x]').onclick = quit; }));
   let lt = performance.now();
@@ -16775,7 +16775,7 @@ function suhoTV(root, cfg) {
 
 /* ── 교실: 학생 ── */
 function suhoKid(root) {
-  const f = Cloud.fb, u = user(), key = Cloud.key(u.name), course = curCourse, lv = (progOf(u, course).unlocked || 1), bank = suBank(course, lv), offs = [];
+  const f = Cloud.fb, u = user(), key = Cloud.key(u.name), course = SUHO.lang || curCourse, lv = (progOf(u, course).unlocked || 1), bank = suBank(course, lv), offs = [];
   const deco = window.suhoDecoOf ? suhoDecoOf(u) : null, inv = window.suhoInv ? suhoInv(u) : null;
   root.classList.add('typing'); const X = suhoScreen(root, 'kid'); X.me = key; X.st.view.me = key; SUHO.cur = X;
   let room = null, tv = null, tvT = 0, roomId = '', hits = [], lastQ = 0, ended = false, pushT = 0, myHits = 0;
@@ -16812,7 +16812,7 @@ function suhoKid(root) {
 
 /* ── 열기·닫기 ── */
 const SUHO = {root: null, cur: null};
-function suhoClose() { if (typeof Input !== 'undefined') Input.handler = null; if (SUHO.cur && SUHO.cur.alive) try { SUHO.cur.close(); } catch (e) {} SUHO.cur = null; if (SUHO.root) { SUHO.root.remove(); SUHO.root = null; } if (typeof Music !== 'undefined' && Music.sync) try { Music.sync(); } catch (e) {} if (typeof renderMap === 'function') try { renderMap(); } catch (e) {} }
+function suhoClose() { try { if (SUHO.lang && typeof setLang === 'function' && typeof curCourse !== 'undefined') setLang(curCourse); } catch (e) {} SUHO.lang = null; if (typeof Input !== 'undefined') Input.handler = null; if (SUHO.cur && SUHO.cur.alive) try { SUHO.cur.close(); } catch (e) {} SUHO.cur = null; if (SUHO.root) { SUHO.root.remove(); SUHO.root = null; } if (typeof Music !== 'undefined' && Music.sync) try { Music.sync(); } catch (e) {} if (typeof renderMap === 'function') try { renderMap(); } catch (e) {} }
 function suhoLibs() { if (!window.THREE) (0, eval)(document.getElementById('a3-lib-three').textContent); }
 function suhoShell() { suhoLibs(); if (typeof stopAll === 'function') stopAll(); SUHO.root = suhoRoot(); SUHO.root.querySelector('.suho-x').onclick = () => { if (SUHO.cur && SUHO.cur.onClose) SUHO.cur.onClose(); else suhoClose(); }; return SUHO.root; }
 function suhoMenu(r, homeOnly) {
@@ -16838,7 +16838,7 @@ function suhoMenu(r, homeOnly) {
 }
 async function suhoOpen() {
   const teacher = (typeof isTeacher === 'function' && isTeacher()) || (typeof LOCAL_CHECK !== 'undefined' && LOCAL_CHECK && (!user() || user().name === TEACHER)), cls = typeof classAvailableFor === 'function' && classAvailableFor();
-  let on = false; if (cls && await Cloud.init()) { try { on = !!(await Cloud.fb.get(suRef('room/on'))).val(); } catch (e) {} }
+  let on = false; if (cls && await Cloud.init()) { try { const rv = (await Cloud.fb.get(suRef('room'))).val(); on = !!(rv && rv.on); SUHO.lang = rv && (rv.lang === 'en' || rv.lang === 'ko') ? rv.lang : null; } catch (e) {} }
   if (!teacher) { if (!user()) { if (typeof toast === 'function') toast('이름을 넣고 들어와 주세요'); return; } const r = suhoShell(); SUHO.cur = {alive: true, close() {}}; if (on && classAvailable()) suhoKid(r); else suhoMenu(r, true); return; }
   const r = suhoShell(); SUHO.cur = {alive: true, close() {}}; suhoMenu(r);
 }
