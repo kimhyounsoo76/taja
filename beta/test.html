@@ -1565,7 +1565,7 @@ function validateContent() {
 <script>
 /* ================= 저장 ================= */
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-const APP_VERSION = '16.474', APP_DATE = '2026-12-16 0324';
+const APP_VERSION = '16.475', APP_DATE = '2026-12-16 0343';
 /* v16.260 얻은 글쇠(키캡) 한 가지 모양 — 1장 v16.180 키캡을 기준으로, 장 조명·화면 거리에 상관없이 1~10장이 같게 보이도록 그늘과 색을 미리 칠함(빛을 받지 않음).
    __axKeyMesh(T, ch): 떠오르는 글쇠 하나 · __axKeyLine(T, cam, MG, n): 화면에서 늘 같은 거리·자리에 줄 서는 자리 */
 /* v16.299 구르미(영어판 3·4·5장이 함께 씀): 모아와 늘 함께 다니는 작은 구름(1·2장과 같은 모습). follow면 모아 왼쪽 조금 앞 위(화면 기준)에 떠서 따라옴.
@@ -15705,13 +15705,13 @@ build(E) { const {T, S, rnd, M, add, flat, MG, burst, sleep} = E;
 };
 })();
 </script>
-<script type="text/plain" id="a3-lib-suhodae">/* 글쇠 수호대 v4.0 (v16.474, 선생님 "시작") — 반 전체가 마을 문을 지키는 지키기 게임. 새 모듈: 다른 장 모듈은 고치지 않고 불러 쓰기만 함 */
+<script type="text/plain" id="a3-lib-suhodae">/* 글쇠 수호대 v4.1 (v16.475, 선생님 "시작") — 반 전체가 마을 문을 지키는 지키기 게임. 새 모듈: 다른 장 모듈은 고치지 않고 불러 쓰기만 함 */
 (function () {
 /* ── 글쇠 수호대 규칙(화면과 떨어진 부분: TV·혼자·집 모드·규칙 계산이 함께 씀) ── */
 const SU_HARD = {sp: 1.1, q: 1.15};
 const SU = {
   MAXR: 8, GATE_R: 20,   /* v16.466 문을 바깥으로(16.5 → 20) — 구름이 오는 거리 SEA_D는 그대로라 난이도 같음 */
-  SEA_D: 17, ROUND_T: 40, REST_T: 8, TOWER_MAX: 100, TOWER_HIT: 5, INV_SP: 6.9, REPAIR: 8, GIANT_T: 20, GULL_T: 15, HIT_K: .5, STONE_R: 2.8, SIGN_N: 3, SHIELD_T: 6,
+  SEA_D: 17, ROUND_T: 40, REST_T: 8, TOWER_MAX: 100, TOWER_HIT: 5, INV_SP: 6.9, REPAIR: 8, GIANT_T: 30, GULL_T: 45, SQ_T: 25, OWL_T: 50, BOT_T: 70, FR_CD: 8, FR_Q: 0, HIT_K: .5, STONE_R: 2.8, SIGN_N: 3, SHIELD_T: 6,
   speed: r => Math.min(3.0, 1.5 + .15 * (r - 1)) * SU_HARD.sp,   /* v16.474 난이도 되살리기: 빠르기 × sp, 구름 수 × q */
                    /* 판마다 조금씩 빨라지고 끝이 있음 */
   rate: (r, n) => Math.max(1, n) * (.05 + .019 * (r - 1)) * (r > 4 ? .82 : 1) * (r > 10 ? 1 + .08 * (r - 10) : 1),   /* 1초에 나오는 구름 수(인원에 맞춤) */
@@ -15776,7 +15776,7 @@ function suMkCloud(W, road, kind, wordFor, d, lane) {
 }
 /* v16.445 구름 간격(선생님 "뭉쳐서 겹침"): 같은 길 앞 구름이 나온 자리에서 SU_GAP만큼 나아가야 그 길에 새 구름. 비어 있는 다른 길로 보내고, 다 차 있으면 가장 덜 찬 길의 맨 뒤 구름보다 SU_GAP 뒤(먼 바다)에서 나옴 — 기다리지 않으므로 구름 수·어려움은 그대로 */
 const SU_GAP = 2.6;
-const suQuota = W => { const n = Math.max(1, W.players.filter(p => !p.gone).length); W.qLeft = Math.round(SU.quota(W.round) * n); W.bombLeft = W.round >= 3 ? Math.max(1, Math.round(n / 8)) * (W.round >= 6 ? 2 : 1) : 0; };   /* v16.474 번개 구름: 3판부터 판마다 조금 */   /* v16.447 이번 판 구름 무리 */
+const suQuota = W => { const n = Math.max(1, W.players.filter(p => !p.gone).length); W.qLeft = Math.round(SU.quota(W.round) * n * (1 + SU.FR_Q * Object.keys(W.met || {}).length));   /* 친구가 올수록 구름도 조금 더 */ W.bombLeft = W.round >= 3 ? Math.max(1, Math.round(n / 8)) * (W.round >= 6 ? 2 : 1) : 0; };   /* v16.474 번개 구름: 3판부터 판마다 조금 */   /* v16.447 이번 판 구름 무리 */
 const suBack = (W, k) => W.clouds.reduce((m, c) => !c.dead && c.road === k ? Math.max(m, c.d) : m, -1e9);
 const suFree = (W, k) => suBack(W, k) <= SU.GATE_R + SU.SEA_D - SU_GAP;
 function suSpawn(W, wordFor) {
@@ -15817,7 +15817,8 @@ function suBreak(W, id, key, wordFor) {
   return true;
 }
 function suStep(W, dt, wordFor) {
-  if (W.over) return; W.time += dt; W.pt -= dt;
+  if (W.over) return; if (W.freeze > 0) { W.freeze -= dt; return; }   /* v16.475 친구 등장 장면 동안 잠깐 멈춤 */
+  W.time += dt; W.pt -= dt;
   if (W.phase === 'ready' && W.pt <= 0) { W.phase = 'wave'; W.pt = SU.ROUND_T; W.botFix = 1; suQuota(W); W.ev.push({t: 'round', r: W.round}); }
   else if (W.phase === 'wave') {
     W.wt = (W.wt || 0) + dt;   /* v16.468 1판 친구 돕기 연습: 판이 시작되고 14초 뒤 사람 있는 길마다 느린 초록 구름 하나 — 내 길 것은 못 치고 옆 친구가 쳐 줌, 그동안 새 구름 쉼 */
@@ -15833,23 +15834,29 @@ function suStep(W, dt, wordFor) {
     W.round++; W.phase = 'wave'; W.pt = SU.ROUND_T; W.botFix = 1; suQuota(W);
     const nr = SU.roads(W.round); if (nr !== W.nroads) { W.nroads = nr; W.ev.push({t: 'road', road: nr - 1}); suBalance(W); }
     W.ev.push({t: 'round', r: W.round});
-    { const np = Math.max(1, W.players.filter(p => !p.gone).length), f = SU_FRIENDS.find(q => !W.met[q.k]); if (f && W.broken >= f.n * np) { W.met[f.k] = 1; W.ev.push({t: 'friend', k: f.k}); } }   /* 기준에 닿으면 다음 판 시작 때 한 명씩 */
+    { const np = Math.max(1, W.players.filter(p => !p.gone).length), f = SU_FRIENDS.find(q => !W.met[q.k]); if (f && W.broken >= f.n * np) { W.met[f.k] = 1; W.freeze = 2.6; W.frCD = 6; W.ev.push({t: 'friend', k: f.k}); } }   /* 기준에 닿으면 다음 판 시작 때 한 명씩 */
   }
   /* 보호막 */
   if (W.shield > 0) { W.shield = Math.max(0, W.shield - dt); if (!W.shield) W.ev.push({t: 'shieldoff'}); }
   /* 친구 힘 */
   if (W.botT > 0) { W.botT -= dt; if (W.botT <= 0) { W.botT = 0; const R = W.roads[W.botRoad]; if (R && R.sign < SU.SIGN_N) { R.sign++; W.ev.push({t: 'fix', road: W.botRoad, left: R.sign, bot: 1}); } } }
   W.frCD = Math.max(0, (W.frCD || 0) - dt);   /* 친구는 한 번에 하나씩 */
+  if (W.slow > 0) W.slow -= dt;
+  /* v16.475 친구 필살기(눈에 보이는 한 방): 다람쥐 도토리·부엉이 느려져라·로봇 판 중간 수리 */
+  if (W.phase === 'wave') { const live = W.clouds.filter(c => !c.dead && !c.inv && !c.tut);
+    if (suHas(W, 'sq')) { W.sqT = (W.sqT == null ? 12 : W.sqT) - dt; if (W.sqT <= 0 && W.frCD <= 0 && live.length) { const t = live.sort((a, b) => a.d - b.d)[0]; t.dead = true; W.broken++; W.sqT = SU.SQ_T; W.frCD = SU.FR_CD; W.ev.push({t: 'acorn', id: t.id, road: t.road}); } }
+    if (suHas(W, 'owl')) { W.owlT = (W.owlT == null ? 25 : W.owlT) - dt; if (W.owlT <= 0 && W.frCD <= 0 && live.length >= 3) { W.slow = 3; W.owlT = SU.OWL_T; W.frCD = SU.FR_CD; W.ev.push({t: 'hoot'}); } }
+    if (suHas(W, 'bot')) { W.botMT = (W.botMT == null ? 40 : W.botMT) - dt; if (W.botMT <= 0 && W.frCD <= 0 && W.tower < SU.TOWER_MAX - 3) { W.tower = Math.min(SU.TOWER_MAX, W.tower + 3); W.botMT = SU.BOT_T; W.frCD = SU.FR_CD; W.ev.push({t: 'repair', v: W.tower, small: 1}); } } }
   if (W.phase === 'wave' && suHas(W, 'gull') && W.frCD <= 0) { W.gullT -= dt; if (W.gullT <= 0) { W.gullT = SU.GULL_T;
       const cnt = Array.from({length: W.nroads}, (_, k) => W.clouds.filter(c => c.road === k && !c.dead && !c.inv).length), mx = Math.max(...cnt);
-      if (mx >= 3) { W.callRoad = cnt.indexOf(mx); W.callT = 5; W.frCD = 5; W.ev.push({t: 'gull', road: W.callRoad}); } } }
+      if (mx >= 3) { W.callRoad = cnt.indexOf(mx); W.callT = 5; W.frCD = SU.FR_CD; W.clouds.forEach(c => { if (!c.dead && !c.inv && !c.tut && c.road === W.callRoad) c.d = Math.min(SU.GATE_R + SU.SEA_D + 3, c.d + 5); }); W.ev.push({t: 'gull', road: W.callRoad}); } else W.gullT = 5; } }   /* 갈매기 바람: 붐비는 길 구름을 바다 쪽으로 밀어냄 */
   if (W.callT > 0) { W.callT -= dt; if (W.callT <= 0) W.callRoad = -1; }
   if (W.phase === 'wave' && suHas(W, 'giant')) { W.giantT = (W.giantT || 0) - dt; if (W.giantT <= 0 && W.frCD <= 0) {   /* v16.471 철갑 거인: 글쇠 돌로 들어오는 검은 구름 하나를 붙잡아 부숨 */
       const t = W.clouds.filter(c => !c.dead && c.inv).sort((a, b) => a.d - b.d)[0];
-      if (t) { t.dead = true; W.giantT = SU.GIANT_T; W.frCD = 5; W.ev.push({t: 'giantcatch', id: t.id, road: t.road, d: t.d}); } } }
+      if (t) { t.dead = true; W.giantT = SU.GIANT_T; W.frCD = SU.FR_CD; W.ev.push({t: 'giantcatch', id: t.id, road: t.road, d: t.d}); } } }
   W.clouds.forEach(c => { if (c.dead) return;
     if (c.inv) { if (W.shield > 0) { c.dead = true; W.ev.push({t: 'shieldhit', id: c.id, road: c.road}); return; } c.d -= SU.INV_SP * dt; if (c.d <= SU.STONE_R) { c.dead = true; suHitStone(W, c); } return; }   /* v16.467 마을 안으로 들어와 글쇠 돌로 */
-    if (c.hold > 0) { c.hold -= dt; return; } c.d -= c.sp * dt;
+    if (c.hold > 0) { c.hold -= dt; return; } c.d -= c.sp * (W.slow > 0 ? .35 : 1) * dt;
     if (W.shield > 0 && c.d <= SU.GATE_R + 3) { c.dead = true; W.broken++; W.ev.push({t: 'shieldhit', id: c.id, road: c.road}); return; }
     if (c.d <= SU.GATE_R && c.tut) { c.dead = true; W.ev.push({t: 'tutgone', id: c.id, road: c.road}); return; }   /* 연습 구름은 피해 없이 사라짐 */
     if (c.d <= SU.GATE_R) { c.inv = 1; c.d = SU.GATE_R; W.ev.push({t: 'leak', id: c.id, road: c.road}); suLeak(W, c); } });
@@ -15881,7 +15888,7 @@ function suSim(prof, n, seed) {
 }
 
 /* ── 글쇠 수호대 화면·입력·연결 ── */
-const SUHO_VER = 'v4.0';
+const SUHO_VER = 'v4.1';
 const SU_CS = 1;   /* v16.471 구름 크기: 8장 원래 설정(예전 2.7배 → 1배, 선생님 "원래 설정으로") */
 /* v16.467 글쇠 돌 색: 남은 만큼 금빛(1) → 주황(.66) → 빨강(.33) → 잿빛(0) */
 const suStoneCol = tw => { const S = [[1, '#ffc928', '#ffa000'], [.8, '#ff9a2e', '#ff6f00'], [.5, '#ff5a4d', '#e02020'], [.2, '#8a8d94', '#3a3d44'], [0, '#5d6067', '#1f2126']]; tw = Math.max(0, Math.min(1, tw));   /* v16.474 진한 금빛 → 주황(80%) → 빨강(50%) → 잿빛(20%) */
@@ -16226,7 +16233,7 @@ const house = (x, z, w, d, h, roof, ry, trim) => { const g = new T.Group(); g.po
   const toStone = (p, word, fast) => { [...String(word || 'ㄱ').replace(/\s/g, '')].slice(0, 3).forEach((ch, i) => { if (glyphs.length > 36) return; const sp = new T.Sprite(new T.SpriteMaterial({map: glyphTex(ch), transparent: true, depthWrite: false, fog: false})); sp.scale.set(1.1, 1.1, 1); sp.position.copy(p); S.add(sp); glyphs.push({sp, p0: p.clone(), t: -i * .1, sp2: fast ? 1.6 : 1}); }); };
 
   /* 화면 상태(V)를 받아 그림 */
-  const CL = new Map(); let V = null, clock = 0, stonePulse = 0, shake = 0, nroads = 4, stoneFlash = 0;
+  const CL = new Map(); let V = null, clock = 0, stonePulse = 0, shake = 0, nroads = 4, stoneFlash = 0, slowT = 0; const waves = [];
   const cloudPos = (c, out) => { const f = c.d > GR ? Math.min(1, (c.d - GR) / SU.SEA_D) : 0, fp = f, a = roadAngle(c.road) + (((c.id * .6180339) % 1) * 2 - 1) * (nroads > 4 ? .23 : .35), d = c.d,   /* v16.471 흩어진 자리에서 글쇠 돌을 향해 곧게 */   /* v16.468 먼 바다에선 부채꼴로 흩어져 있다가 문으로 모임 */ sw = c.kind === 'wind' ? Math.sin(clock * 2.2 + (c.ph || 0)) * 1.1 : 0, side = sideOf(c.road).multiplyScalar(((c.lane || 0) + sw) * (d < GR ? Math.max(0, (d - SU.STONE_R) / (GR - SU.STONE_R)) : 1)); return out.set(Math.cos(a) * d + side.x, 3.2 + Math.max(0, d - GR) * .1 + (((c.id * .381966) % 1) - .3) * 2.4 * fp, Math.sin(a) * d + side.z); };
   const MODEL = {normal: 'normal', fast: 'fast', armor: 'armor', wind: 'fast', split: 'split', twin: 'twin', umbrella: 'umbrella', shieldc: 'shieldc', mung: 'mung', captain: 'armor', mini: 'mini'};
   const sync = v => { V = v;
@@ -16242,7 +16249,7 @@ const house = (x, z, w, d, h, roof, ry, trim) => { const g = new T.Group(); g.po
   const removeCloud = id => { const o = CL.get(id); if (!o) return; S.remove(o.g); if (o.shd) S.remove(o.shd); if (o.ring) S.remove(o.ring); CL.delete(id); };
   /* v16.471 친구 클로즈업: 친구가 일할 때 TV 모서리에 3초 동안 앞에서 크게 */
   const cuCam = new T.PerspectiveCamera(30, 1.4, .1, 300), cu = {t: 0, k: null, hh: 2}, cuBox = document.createElement('div'); cuBox.className = 'suho-cu'; host.appendChild(cuBox);
-  const closeUp = (k, t) => { if (view.mode === 'kid' || !FR[k]) return; cu.t = t || 3; cu.k = k; const b = new T.Box3().setFromObject(FR[k].g); cu.hh = Math.max(1, b.max.y - b.min.y); };
+  const closeUp = (k, t, big) => { if (view.mode === 'kid' || !FR[k]) return; if (cu.big && cu.t > 0 && !big) return; cu.t = t || 3; cu.k = k; cu.big = !!big; const b = new T.Box3().setFromObject(FR[k].g); cu.hh = Math.max(1, b.max.y - b.min.y); };
   const roadOfP = p => { let b = 0, bd = 9; for (let k = 0; k < nroads; k++) { const a = roadAngle(k), d = Math.abs(Math.atan2(Math.sin(Math.atan2(p.z, p.x) - a), Math.cos(Math.atan2(p.z, p.x) - a))); if (d < bd) { bd = d; b = k; } } return b; };
   const friendGo = (k, p, y) => { const f = FR[k]; if (!f) return; const yy = y != null ? y : 0; f.q = [];   /* v16.469 땅으로 다니는 친구는 길을 따라(광장 → 길 → 목적지), 집·소품을 지나가지 않게 */
     if (!f.fly && f.p) { const far = v => Math.hypot(v.x, v.z) > 7.5, from = f.p, kf = roadOfP(from), kt = roadOfP(p);
@@ -16261,8 +16268,10 @@ const house = (x, z, w, d, h, roof, ry, trim) => { const g = new T.Group(); g.po
     else if (e.t === 'light' || e.t === 'fix') { const p = e.owner ? (HOUSES.get(e.owner) || {}).g : gates[e.road] && gates[e.road].g; if (p) burst(p.position.clone().add(new T.Vector3(0, 1.6, 0)), 10, '#ffe066', 2); }
     else if (e.t === 'tower') { shake = .7; stonePulse = -1; stoneFlash = .45; burst(new T.Vector3(0, 3.4, 0), 22, '#ff8787', 4); if (e.id) removeCloud(e.id); }
     else if (e.t === 'shield') { dome.visible = true; burst(new T.Vector3(0, 6, 0), 30, '#bff4ff', 6); }
-    else if (e.t === 'friend') { const f = FR[e.k]; if (f) { f.on = 1; f.arr = 2.4; f.p.set(0, 26, 6); f.g.position.copy(f.p); f.g.visible = true; friendGo(e.k, postOf(e.k), e.k === 'owl' ? 6.7 : undefined); burst(new T.Vector3(0, 4, 4), 20, '#ffe066', 4); closeUp(e.k, 3.5); } }
-    else if (e.t === 'gull') { if (FR.gull.on) { FR.gull.road = e.road; FR.gull.work = 5; friendGo('gull', at(e.road, GR + 2, 0), 9.5); closeUp('gull', 3); } }
+    else if (e.t === 'friend') { const f = FR[e.k]; if (f) { f.on = 1; f.arr = 2.4; f.p.set(0, 26, 6); f.g.position.copy(f.p); f.g.visible = true; friendGo(e.k, postOf(e.k), e.k === 'owl' ? 6.7 : undefined); burst(new T.Vector3(0, 4, 4), 20, '#ffe066', 4); closeUp(e.k, 3.2, 1); } }
+    else if (e.t === 'gull') { if (FR.gull.on) { FR.gull.road = e.road; FR.gull.work = 4; friendGo('gull', at(e.road, GR + 6, 0), 9.5); closeUp('gull', 3); } for (let i = 0; i < 5; i++) burst(at(e.road, GR + 3 + i * 3, 0).setY(3.5), 6, '#ffffff', 4); }
+    else if (e.t === 'acorn') { const f = FR.sq, o = CL.get(e.id), p = o ? o.g.position.clone() : at(e.road, GR + 4, 0).setY(3.2); if (f.on) { f.work = 1.2; f.g.rotation.y = Math.atan2(p.x - f.p.x, p.z - f.p.z); shoot(f.g.position.clone().setY(1.4), p); closeUp('sq', 2.5); } burst(p, 14, '#c98a4b', 3.2); if (o) toStone(p.clone(), o.c ? o.c.word : '', 1); removeCloud(e.id); }
+    else if (e.t === 'hoot') { if (FR.owl.on) { FR.owl.work = 3; closeUp('owl', 3); } const rg = new T.Mesh(new T.RingGeometry(.9, 1.15, 64), new T.MeshBasicMaterial({color: '#74c0fc', transparent: true, opacity: .85, side: T.DoubleSide, depthWrite: false, fog: false})); rg.rotation.x = -Math.PI / 2; rg.position.y = 1.2; S.add(rg); waves.push({m: rg, t: 0}); slowT = 3; }
     else if (e.t === 'giantcatch') { const f = FR.giant, p = cloudPos({road: e.road, d: e.d || 8, lane: 0, id: e.id}, new T.Vector3()); const o = CL.get(e.id); if (o) p.copy(o.g.position); if (f.on) { f.road = e.road; f.work = 1.6; f.g.rotation.y = Math.atan2(p.x - f.p.x, p.z - f.p.z); shoot(f.g.position.clone().setY(4.5), p); closeUp('giant', 3); } burst(p, 18, '#c0c8d0', 3.5); removeCloud(e.id); shake = .25; }
     else if (e.t === 'repair') { const f = FR.bot; if (f.on) { f.work = 2; f.g.rotation.y = Math.atan2(-f.p.x, -f.p.z); shoot(f.g.position.clone().setY(2.2), new T.Vector3(0, 3.4, 0)); closeUp('bot', 3); } burst(new T.Vector3(0, 3.4, 0), 24, '#ffd43b', 3); }
   };
@@ -16272,7 +16281,7 @@ const house = (x, z, w, d, h, roof, ry, trim) => { const g = new T.Group(); g.po
   const frame = dt => { clock += dt;
     { const k = view.mode === 'kid'; if (frame._k !== k) { frame._k = k; R.toneMappingExposure = k ? 1.0 : .85; hemi.intensity = k ? .7 : .45; S.background.set(k ? '#a9cdf2' : '#7d93d6'); S.fog.color.set(k ? '#bcd8f4' : '#8a9fdc'); } }   /* v16.470 내 화면일 때 늘 밝게(혼자 점검의 📱 내 화면 포함) */
     const tw = V ? V.tower / SU.TOWER_MAX : 1; if (stonePulse < 0) stonePulse = Math.min(0, stonePulse + dt * 2);
-    seaAnim(dt, clock);
+    seaAnim(dt, clock); if (slowT > 0) slowT -= dt; for (let i = waves.length - 1; i >= 0; i--) { const w = waves[i]; w.t += dt; w.m.scale.setScalar(1 + w.t * 42); w.m.material.opacity = Math.max(0, .85 - w.t * .7); if (w.t > 1.2) { S.remove(w.m); waves.splice(i, 1); } }
     { const [c1, c2] = suStoneCol(tw); stoneM.color.set(c1); stoneM.emissive.set(c2); stoneHalo.material.color.set(c1); CRACKS.forEach((cg, i) => { cg.visible = tw < [.97, .91, .84, .76, .66, .55, .42, .28][i]; }); if (stoneFlash > 0) { stoneFlash -= dt; stoneM.color.set('#ff3b30'); stoneM.emissive.set('#ff1a0a'); } }   /* v16.467 깎인 만큼 금빛 → 주황 → 빨강 → 잿빛, 금이 감 */
     stoneM.emissiveIntensity = .15 + .55 * Math.max(tw, .35) + Math.sin(clock * 3) * .05 + stonePulse * .3 + (tw < .4 ? Math.max(0, Math.sin(clock * (6 + (.4 - tw) * 20))) * .5 : 0);
     { const inv = CL.size ? [...CL.values()].filter(o => o.c && o.c.inv && o.die == null) : []; if (inv.length || frame._inv) { frame._inv = inv.length; HOUSES.forEach(o => { if (!o.on) return; const near = inv.some(q => Math.hypot(q.g.position.x - o.g.position.x, q.g.position.z - o.g.position.z) < 4); o.win.emissiveIntensity = near ? (Math.sin(clock * 28) > 0 ? 1.3 : .05) : .9; }); } } stoneHalo.material.opacity = .12 + .3 * tw; stoneHalo.scale.setScalar(3.5 + 3 * tw); ring.material.opacity = .2 + .6 * tw; stone.rotation.y += dt * .4; stone.position.y = 3.4 + Math.sin(clock * 1.6) * .12;
@@ -16312,7 +16321,7 @@ const house = (x, z, w, d, h, roof, ry, trim) => { const g = new T.Group(); g.po
     else { const Rr = GR + SU.SEA_D * .6 + 4, fov = port ? 52 : 38, tv = Math.tan(fov * Math.PI / 360), dist = Math.max(Rr * .64 / tv, Rr * .92 / (tv * cam.aspect)); cam.fov = fov; cam.position.set(0, dist * .78, dist * .63); cam.lookAt(0, -2, 1.5); S.fog.near = dist * 2.2; S.fog.far = dist * 4.5; }
     if (shake > 0) { shake -= dt; cam.position.x += (Math.random() - .5) * shake; cam.position.y += (Math.random() - .5) * shake; }
     cam.updateProjectionMatrix(); R.render(S, cam);
-    if (cu.t > 0 && view.mode !== 'kid' && FR[cu.k] && FR[cu.k].on) { cu.t -= dt; const f = FR[cu.k], W0 = view.w || host.clientWidth, H0 = view.h || host.clientHeight, w = Math.round(Math.min(W0 * .26, 360)), h = Math.round(w / 1.4), x = 14, y = 64, fp = f.g.position, ry = f.g.rotation.y, hh = cu.hh;
+    if (cu.t > 0 && view.mode !== 'kid' && FR[cu.k] && FR[cu.k].on) { cu.t -= dt; const f = FR[cu.k], W0 = view.w || host.clientWidth, H0 = view.h || host.clientHeight, w = Math.round(cu.big ? Math.min(W0 * .44, 640) : Math.min(W0 * .26, 360)), h = Math.round(w / 1.4), x = cu.big ? Math.round((W0 - w) / 2) : 14, y = cu.big ? Math.round((H0 - h) / 2) : 64, fp = f.g.position, ry = f.g.rotation.y, hh = cu.hh;
       cuCam.position.set(fp.x + Math.sin(ry) * (2.2 + hh * 1.5), fp.y + hh * .62, fp.z + Math.cos(ry) * (2.2 + hh * 1.5)); cuCam.lookAt(fp.x, fp.y + hh * .5, fp.z); cuCam.aspect = w / h; cuCam.updateProjectionMatrix();
       R.setScissorTest(true); R.setScissor(x, y, w, h); R.setViewport(x, y, w, h); R.render(S, cuCam); R.setScissorTest(false); R.setViewport(0, 0, W0, H0); cuBox.style.cssText = 'display:block;left:' + x + 'px;bottom:' + y + 'px;width:' + w + 'px;height:' + h + 'px'; }
     else if (cuBox.style.display !== 'none') cuBox.style.display = 'none';
@@ -16335,6 +16344,7 @@ const SUHO_CSS = `
 #suho-root .suho-word{position:absolute;left:0;top:0;transform:translate(-50%,-100%);background:#fffdf5;color:#14324a;border-radius:10px;padding:1px 8px 2px;font-weight:900;font-size:clamp(12px,1.9vmin,20px);white-space:nowrap;box-shadow:0 3px 0 #c9b98a}
 #suho-root .suho-word.big{font-size:clamp(14px,2.3vmin,24px);background:#ffe8cc}
 #suho-root .suho-word.mine{background:#fff3bf;box-shadow:0 3px 0 #f08c00;font-size:clamp(18px,3.4vmin,34px)}
+#suho-root .suho-intro{position:absolute;left:50%;top:12%;transform:translateX(-50%) scale(.6);opacity:0;pointer-events:none;z-index:3;text-align:center;color:#fff;text-shadow:0 4px 0 #14324a,0 0 18px #ffd43b;font-weight:900;white-space:nowrap}#suho-root .suho-intro i{display:block;font-style:normal;font-size:clamp(60px,14vmin,150px);line-height:1}#suho-root .suho-intro b{font-size:clamp(28px,6vmin,64px)}#suho-root .suho-intro.on{animation:suIntro 3s ease-out}@keyframes suIntro{0%{opacity:0;transform:translateX(-50%) scale(.4)}12%{opacity:1;transform:translateX(-50%) scale(1.15)}20%{transform:translateX(-50%) scale(1)}85%{opacity:1}100%{opacity:0;transform:translateX(-50%) scale(1)}}
 #suho-root .suho-cu{position:absolute;display:none;border:3px solid #fff;border-radius:14px;box-shadow:0 6px 18px #0006;pointer-events:none;z-index:2}
 #suho-root .suho-word.bomb{background:#fff3bf;border:2px solid #f59f00;box-shadow:0 0 10px #ffd43b}
 #suho-root .suho-word.help{background:#d3f9d8;box-shadow:0 3px 0 #2f9e44}#suho-root .suho-word.edge{border:2px solid #2f9e44}#suho-root .suho-word .eg{color:#2b8a3e;font-size:.8em;margin-right:2px}#suho-root .suho-word.help::before{content:'🤝 ';font-size:.8em}
@@ -16915,10 +16925,13 @@ function suhoNote(X, e, me, myRoad) {
   else if (e.t === 'tower') { suSnd.tower(); X.msg('먹구름이 글쇠 돌에 닿았어!', 1300); }
   else if (e.t === 'shield') { suSnd.shield(); X.msg('🫧 빛 돔이 마을을 덮었어요!', 1800); }
   else if (e.t === 'road') X.msg('🛤️ ' + SU_DIR[e.road] + '에 새 길이 열렸어요!', 2200);
-  else if (e.t === 'friend') { const f = SU_FRIENDS.find(x => x.k === e.k); suSnd.friend(); const jo = ((f.name.charCodeAt(f.name.length - 1) - 0xAC00) % 28) ? '이' : '가'; X.msg(f.ico + ' ' + f.name + jo + ' 왔어요! ' + ({sq: '빛 돔을 더 빨리 채워 줘요', owl: '구름이 몰린 길을 비춰 줘요', bot: '쉬는 시간마다 글쇠 돌을 고쳐 줘요', gull: '붐비는 길에 도움을 불러 줘요', giant: '글쇠 돌로 들어오는 검은 구름을 막아 줘요'})[e.k], 3000); }
-  else if (e.t === 'gull' && (X.mode !== 'kid' || myRoad !== e.road)) X.msg('🕊️ 요요: ' + SU_DIR[e.road] + ' 길이 붐벼요! 도와줘요', 2000);
+  else if (e.t === 'friend') { const f = SU_FRIENDS.find(x => x.k === e.k); suSnd.friend(); const jo = ((f.name.charCodeAt(f.name.length - 1) - 0xAC00) % 28) ? '이' : '가'; X.msg(f.ico + ' ' + f.name + jo + ' 왔어요! ' + ({sq: '도토리를 던져 구름을 터뜨려요', owl: '부엉! 하면 구름이 느려져요', bot: '글쇠 돌의 금을 고쳐 줘요', gull: '바람으로 구름을 밀어내요', giant: '검은 구름을 주먹으로 부숴요'})[e.k], 3000);
+    { const rt = document.getElementById('suho-root'); if (rt) { let d = rt.querySelector('.suho-intro'); if (!d) { d = document.createElement('div'); d.className = 'suho-intro'; rt.querySelector('.suho-stage').appendChild(d); } d.innerHTML = '<i>' + f.ico + '</i><b>' + f.name + jo + ' 왔다!</b>'; d.classList.remove('on'); void d.offsetWidth; d.classList.add('on'); } } }   /* v16.475 등장 장면: 크게 */
+  else if (e.t === 'gull') X.msg('🕊️ 요요의 바람! ' + SU_DIR[e.road] + ' 길 구름을 밀어냈어요', 2000);
+  else if (e.t === 'acorn') { suTone(880, .08, 'triangle', .05); X.msg('🐿️ 도토리 팡!', 1000); }
+  else if (e.t === 'hoot') { suTone(330, .4, 'sine', .07); suTone(262, .5, 'sine', .07, .25); X.msg('🦉 부엉! 구름이 느려져요', 1800); }
   else if (e.t === 'giantcatch') X.msg('🛡️ 철갑 거인이 검은 구름을 막았어!', 1600);
-  else if (e.t === 'repair') X.msg('🤖 로봇이 글쇠 돌을 고쳤어요!', 1800);
+  else if (e.t === 'repair') X.msg(e.small ? '🤖 로봇이 금을 메웠어요' : '🤖 로봇이 글쇠 돌을 고쳤어요!', 1800);
   else if (e.t === 'boom') { suSnd.shield(); X.msg('⚡ 번개 구름! 구름 ' + ((e.ids || []).length + 1) + '개를 한꺼번에!', 1800); }
   else if (e.t === 'break' && me && e.key === me && myRoad != null && myRoad >= 0 && e.road !== myRoad) X.msg('🤝 ' + SU_DIR[e.road] + ' 길을 도왔어요!', 1600);
   else if (e.t === 'break' && e.tut && me && e.road === myRoad && e.key !== me) X.msg('🤝 친구가 내 길을 도와줬어요!', 2200);
@@ -16963,7 +16976,7 @@ function suhoTV(root, cfg) {
       p.keys = v.k || 0; (v.hits || []).forEach(h => { const key = k + ':' + h; if (seenHit[key]) return; seenHit[key] = 1; const [id, n] = String(h).split('.'); const c = W.clouds.find(x => x.id === +id); if (c && (c.id2 || 0) === (+n || 0)) suBreak(W, +id, k, wordFor); }); }); };
   const push = () => { if (!W) return; const s = {id: roomId, s: ++seq, r: W.round, ph: W.phase, pt: +W.pt.toFixed(1), lf: Math.max(0, W.qLeft || 0) + W.clouds.filter(c => !c.dead).length, tw: W.tower, ov: W.over ? 1 : 0, nr: W.nroads, ch: +(W.charge / SU.need(W.players.filter(p => !p.gone).length)).toFixed(2), sh: +W.shield.toFixed(1), ow: suHas(W, 'owl') ? suCrowd(W) : -1, cr: W.callRoad, met: W.met,
       P: W.players.filter(p => !p.gone).map(p => [p.key, p.name, p.av, p.road, p.deco || 0]), H: W.houses.map(h => [h.owner, h.name, h.road, h.on ? 1 : 0, h.absent ? 1 : 0, h.roof || '', h.plant || '']), G: W.roads.map(r => r.sign),
-      C: W.clouds.map(c => [c.id, c.road, Math.round(c.d * 10), Math.round((c.hold > 0 ? 0 : c.sp) * 100), c.kind, c.word, Math.round(c.lane * 100), c.big ? 1 : 0, c.hp, c.id2 || 0, c.inv ? 1 : 0, c.tut ? 1 : 0, c.bomb ? 1 : 0]), E: evBuf.slice(-40)};
+      C: W.clouds.map(c => [c.id, c.road, Math.round(c.d * 10), Math.round((c.hold > 0 ? 0 : c.sp * (W.slow > 0 ? .35 : 1)) * 100), c.kind, c.word, Math.round(c.lane * 100), c.big ? 1 : 0, c.hp, c.id2 || 0, c.inv ? 1 : 0, c.tut ? 1 : 0, c.bomb ? 1 : 0]), E: evBuf.slice(-40)};
     if (W.over) s.res = {broken: W.broken, leaked: W.leaked};
     f.set(suRef('tv'), s).catch(() => { if (!X._w) { X._w = 1; X.msg('Firebase 규칙을 확인해 주세요(suhodae 쓰기)', 4000); } }); };
   f.set(suRef('room'), {on: true, id: roomId, st: 'lobby', paused: false, lang: cfg.course === 'en' ? 'en' : 'ko', open: f.serverTimestamp()})   /* v16.444 방의 말 = 선생님 지도 코스 */.then(() => {
