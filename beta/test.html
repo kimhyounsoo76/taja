@@ -1565,7 +1565,7 @@ function validateContent() {
 <script>
 /* ================= 저장 ================= */
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-const APP_VERSION = '16.445', APP_DATE = '2026-12-15 2323';
+const APP_VERSION = '16.446', APP_DATE = '2026-12-15 2327';
 /* v16.260 얻은 글쇠(키캡) 한 가지 모양 — 1장 v16.180 키캡을 기준으로, 장 조명·화면 거리에 상관없이 1~10장이 같게 보이도록 그늘과 색을 미리 칠함(빛을 받지 않음).
    __axKeyMesh(T, ch): 떠오르는 글쇠 하나 · __axKeyLine(T, cam, MG, n): 화면에서 늘 같은 거리·자리에 줄 서는 자리 */
 /* v16.299 구르미(영어판 3·4·5장이 함께 씀): 모아와 늘 함께 다니는 작은 구름(1·2장과 같은 모습). follow면 모아 왼쪽 조금 앞 위(화면 기준)에 떠서 따라옴.
@@ -15705,7 +15705,7 @@ build(E) { const {T, S, rnd, M, add, flat, MG, burst, sleep} = E;
 };
 })();
 </script>
-<script type="text/plain" id="a3-lib-suhodae">/* 글쇠 수호대 v1.8 (v16.445, 선생님 "시작") — 반 전체가 마을 문을 지키는 지키기 게임. 새 모듈: 다른 장 모듈은 고치지 않고 불러 쓰기만 함 */
+<script type="text/plain" id="a3-lib-suhodae">/* 글쇠 수호대 v1.9 (v16.446, 선생님 "시작") — 반 전체가 마을 문을 지키는 지키기 게임. 새 모듈: 다른 장 모듈은 고치지 않고 불러 쓰기만 함 */
 (function () {
 /* ── 글쇠 수호대 규칙(화면과 떨어진 부분: TV·혼자·집 모드·규칙 계산이 함께 씀) ── */
 const SU = {
@@ -15862,7 +15862,7 @@ function suSim(prof, n, seed) {
 }
 
 /* ── 글쇠 수호대 화면·입력·연결 ── */
-const SUHO_VER = 'v1.8';
+const SUHO_VER = 'v1.9';
 const suTouch = matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
 const suEsc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const suStore = {get(k, d) { try { const v = localStorage.getItem('suho_' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('suho_' + k, JSON.stringify(v)); } catch (e) {} }};
@@ -15880,6 +15880,29 @@ const suSnd = {
   hit: () => { suTone(880, .1, 'triangle', .07); suTone(1320, .18, 'sine', .05, .05); }, leak: () => suTone(200, .3, 'sawtooth', .05),
   round: () => { suTone(392, .25, 'triangle', .07); suTone(523, .35, 'triangle', .07, .15); }, tower: () => { suTone(160, .5, 'sine', .1); suTone(110, .6, 'sine', .08, .1); },
   shield: () => { [523, 659, 784, 1047].forEach((f, i) => suTone(f, .3, 'sine', .06, i * .08)); }, friend: () => { [660, 880, 990].forEach((f, i) => suTone(f, .2, 'triangle', .06, i * .1)); }, box: () => { [784, 988, 1175].forEach((f, i) => suTone(f, .16, 'triangle', .06, i * .07)); }
+};
+
+/* v16.446 수호대 전용 음악(선생님 "지도 음악이 수호대에 나오는 것은 이상함"): TV·혼자 점검에서만, 학생 내 화면은 효과음만. 소리를 합성해 파일 없음.
+   쉼 = 느리고 차분, 판 진행 = 빠른 박자, 글쇠 돌 빛이 35% 아래 = 단조로 더 빠르게, 판을 막아 내면 짧은 신호. 🎵(배경음악)·소리 끄기를 따름 */
+const SuMus = {
+  on: false, want: false, g: null, timer: 0, next: 0, step: 0, mode: 'rest', nz: null,
+  ok() { return !(typeof DB !== 'undefined' && (DB.sound === false || DB.music === false)); },
+  start() { if (this.on || !this.ok()) return; try { if (!suAC) suAC = new (window.AudioContext || window.webkitAudioContext)(); if (suAC.state === 'suspended') suAC.resume(); } catch (e) { return; }
+    const c = suAC; this.on = true; this.g = c.createGain(); this.g.gain.value = .0001; this.g.gain.exponentialRampToValueAtTime(.5, c.currentTime + 1); this.g.connect(c.destination); this.next = c.currentTime + .15; this.step = 0; this.timer = setInterval(() => this.pump(), 120); },
+  stop() { if (!this.on) return; this.on = false; clearInterval(this.timer); const c = suAC, g = this.g; try { g.gain.cancelScheduledValues(c.currentTime); g.gain.setValueAtTime(Math.max(.0001, g.gain.value), c.currentTime); g.gain.exponentialRampToValueAtTime(.0001, c.currentTime + .5); setTimeout(() => { try { g.disconnect(); } catch (e) {} }, 800); } catch (e) {} },
+  mood(V) { if (!this.on) { if (this.ok() && this.want) this.start(); return; } if (!this.ok()) { this.stop(); return; } this.mode = !V || V.over || V.phase !== 'wave' ? 'rest' : V.tower < SU.TOWER_MAX * .35 ? 'danger' : 'wave'; },
+  n(f, t, d, type, v) { const c = suAC, o = c.createOscillator(), a = c.createGain(); o.type = type; o.frequency.value = f; a.gain.setValueAtTime(.0001, t); a.gain.exponentialRampToValueAtTime(v, t + .012); a.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(a); a.connect(this.g); o.start(t); o.stop(t + d + .03); },
+  hat(t, v) { const c = suAC; if (!this.nz) { const b = c.createBuffer(1, c.sampleRate * .06, c.sampleRate), x = b.getChannelData(0); for (let i = 0; i < x.length; i++) x[i] = (Math.random() * 2 - 1) * (1 - i / x.length); this.nz = b; }
+    const s = c.createBufferSource(), h = c.createBiquadFilter(), a = c.createGain(); s.buffer = this.nz; h.type = 'highpass'; h.frequency.value = 6000; a.gain.value = v; s.connect(h); h.connect(a); a.connect(this.g); s.start(t); },
+  kick(t, v) { const c = suAC, o = c.createOscillator(), a = c.createGain(); o.frequency.setValueAtTime(130, t); o.frequency.exponentialRampToValueAtTime(45, t + .12); a.gain.setValueAtTime(v, t); a.gain.exponentialRampToValueAtTime(.0001, t + .18); o.connect(a); a.connect(this.g); o.start(t); o.stop(t + .2); },
+  pump() { if (!this.on) return; const c = suAC; while (this.next < c.currentTime + .35) { this.beat(this.next); const bpm = this.mode === 'danger' ? 152 : this.mode === 'wave' ? 128 : 84; this.next += 60 / bpm / 2; this.step++; } },
+  beat(t) { const M = this.mode, s = this.step % 32, bar = Math.floor(s / 8) % 4, hz = m => 440 * Math.pow(2, (m - 69) / 12);
+    const P = M === 'danger' ? [[45, 57, 60, 64], [41, 53, 57, 60], [43, 55, 59, 62], [40, 52, 56, 59]] : [[48, 60, 64, 67], [45, 57, 60, 64], [41, 53, 57, 60], [43, 55, 59, 62]], ch = P[bar];
+    if (M === 'rest') { if (s % 8 === 0) this.n(hz(ch[0]), 1.6, 'sine', .07); if (s % 2 === 0) this.n(hz(ch[1 + (s / 2) % 3] + 12), .7, 'sine', .028); return; }
+    if (s % 4 === 0) this.kick(t, M === 'danger' ? .22 : .18); if (s % 2 === 1) this.hat(t, .05);
+    if (s % 2 === 0) this.n(hz(ch[0] + (s % 4 === 2 ? 12 : 0)), .2, 'triangle', .09);
+    this.n(hz(ch[1 + s % 3] + 12), .12, 'square', M === 'danger' ? .02 : .016); },
+  clear() { if (!this.on) return; const t = suAC.currentTime + .05, hz = m => 440 * Math.pow(2, (m - 69) / 12); [72, 76, 79, 84].forEach((m, k) => this.n(hz(m), t + k * .09, .45, 'triangle', .07)); this.n(hz(88), t + .36, .7, 'sine', .05); }
 };
 
 /* ── 낱말: 아이 코스·진도(배운 글쇠) 안에서만. 쉬운 낱말은 끝까지, 판이 오르면 어려운 → 쌍자음 → 짧은 문장이 더해짐 ── */
@@ -16688,6 +16711,7 @@ function suhoRoom2D(root, back) {
 
 /* ── 혼자·집 모드(컴퓨터 친구와) ── */
 function suhoLocal(root, cfg) {
+  SuMus.want = true; SuMus.start();
   const course = cfg.course, bank = suBank(course, cfg.lv), u = typeof user === 'function' && user();
   const myDeco = window.suhoDecoOf ? suhoDecoOf(u) : null, myRoom = u && u.suho && u.suho.room ? u.suho.room : {};
   const players = [{key: 'me', name: cfg.name, av: cfg.av, type: 'me', deco: myDeco}];
@@ -16704,7 +16728,7 @@ function suhoLocal(root, cfg) {
   const loop = t => { if (!X.alive) return; const dt = Math.min(.05, (t - lt) / 1000); lt = t;
     if (!paused && !W.over) { suBots(W, dt, wordFor); suStep(W, dt, wordFor); W.ev.forEach(e => { X.st.fx(e); suhoNote(X, e, 'me', W.players[0].road); if (e.t === 'rest') { const it = suBox(); if (it) { suSnd.box(); X.box('🎁 상자를 얻었어요: ' + it.n); } } }); W.ev.length = 0; }
     const V = suView(W, 'me'); X.st.view.myRoad = V.myRoad; X.st.sync(V); const Tg = suTargets(V, V.myRoad, bank); ty.setCands(Tg); X.aim = ty.aim ? ty.aim.id : 0; X.aimDone = ty.aim ? (ty.aim.units[ty.pos] || {ci: 99}).ci : 0; X.aimKK = ty.aim ? ty.aim.units.slice(0, ty.pos).filter(u => u.ci === X.aimDone).length : 0;
-    X.labels(V, new Set((X.st.view.mode === 'kid' ? Tg : V.clouds).map(c => c.id))); X.hud(V);
+    X.labels(V, new Set((X.st.view.mode === 'kid' ? Tg : V.clouds).map(c => c.id))); X.hud(V); SuMus.mood(V);
     root.querySelector('.suho-mine').textContent = '내가 부순 구름 ' + W.players[0].hits; root.querySelector('.suho-tip').textContent = Tg.length && !Tg[0].mineRoad ? '옆 길 돕기!' : '';
     if (W.over && !done) { done = true; Input.handler = null; suStore.set('best', Math.max(suStore.get('best', 0), W.round));
       const end = () => X.alive && X.card(suResult(W, '<p>내가 부순 구름 <b>' + W.players[0].hits + '</b> · 정확도 <b>' + ty.acc() + '%</b></p>') + '<div><button class="go" data-a="1">한 판 더</button>' + (u && u.name !== TEACHER ? '<button data-room="1">🏠 내 방 꾸미기</button>' : '') + '<button data-h="1">처음으로</button></div>', c => {
@@ -16716,7 +16740,7 @@ function suhoLocal(root, cfg) {
 function suhoNote(X, e, me, myRoad) {
   const near = r => myRoad == null || r === myRoad;
   if (e.t === 'round') { suSnd.round(); X.msg(e.r + '판', 1500); }
-  else if (e.t === 'rest') X.msg('잠깐 숨 돌리기', 1300);
+  else if (e.t === 'rest') { if (X.mode !== 'kid') SuMus.clear(); X.msg('잠깐 숨 돌리기', 1300); }
   else if (e.t === 'leak') suSnd.leak();
   else if (e.t === 'tower') { suSnd.tower(); X.msg('글쇠 돌이 흐려져!', 1300); }
   else if (e.t === 'shield') { suSnd.shield(); X.msg('🫧 빛 돔이 마을을 덮었어요!', 1800); }
@@ -16733,6 +16757,7 @@ function suhoNote(X, e, me, myRoad) {
 const suBase = () => 'classes/' + Cloud.code() + '/suhodae';
 const suRef = p => Cloud.fb.ref(Cloud.db, suBase() + (p ? '/' + p : ''));
 function suhoTV(root, cfg) {
+  SuMus.want = true; SuMus.start();
   const f = Cloud.fb, offs = []; let kids = {}, W = null, roomId = String(Date.now()), seq = 0, evq = 0, evBuf = [], pushT = 0, paused = false, ended = false, banks = {}, seenHit = {}, absent = [], rooms = {};
   root.classList.remove('typing'); const X = suhoScreen(root, 'tv'); X.names = cfg.names !== false; SUHO.cur = X;
   const btns = root.querySelector('.suho-btns');
@@ -16771,7 +16796,7 @@ function suhoTV(root, cfg) {
     if (!W) { const L = joined(); const fake = {round: 1, phase: 'ready', pt: 0, tower: SU.TOWER_MAX, nroads: 4, charge: 0, shield: 0, owlRoad: -1, callRoad: -1, roads: [3, 3, 3, 3].map(n => ({sign: n})), players: L.map((p, i) => ({key: p.key, name: p.name, av: p.av, road: i % 4, deco: p.deco})), houses: L.map((p, i) => ({owner: p.key, name: p.name, road: i % 4, on: true})).concat(absent.filter(a => !L.some(p => p.key === a.key)).map((a, i) => ({owner: a.key, name: a.name, road: (L.length + i) % 4, on: false, absent: true}))), clouds: []};
       X.st.sync(fake); X.labels(fake, new Set()); X.hud(fake, '<div>모인 친구 ' + L.length + (absent.length ? '/' + absent.length : '') + '명' + (cfg.bots ? ' + 컴퓨터 ' + cfg.bots : '') + '</div>'); }
     else { if (!paused && !W.over) { takeHits(); suBots(W, dt, wordFor); suStep(W, dt, wordFor); W.ev.forEach(e => { evq++; const s = Object.assign({q: evq}, e); evBuf.push(s); if (evBuf.length > 60) evBuf.shift(); X.st.fx(e); suhoNote(X, e, null); }); W.ev.length = 0; }
-      const V = suView(W, null); X.st.sync(V); X.labels(V, new Set(V.clouds.map(c => c.id))); X.hud(V);
+      const V = suView(W, null); X.st.sync(V); X.labels(V, new Set(V.clouds.map(c => c.id))); X.hud(V); SuMus.mood(V);
       pushT -= dt; if (pushT <= 0) { pushT = .5; push(); }
       if (W.over && !ended) { ended = true; suStore.set('best', Math.max(suStore.get('best', 0), W.round)); f.update(suRef('room'), {st: 'end'}).catch(() => {}); push(); drawBtns();
         setTimeout(() => X.alive && X.card(suResult(W) + '<div><button class="go" data-a="1">🔁 한 판 더</button><button data-c="1">📄 보고(CSV)</button></div>', c => { c.querySelector('[data-a]').onclick = () => { X.uncard(); start(); }; c.querySelector('[data-c]').onclick = csv; }), 1800); } }
@@ -16818,9 +16843,10 @@ function suhoKid(root) {
 
 /* ── 열기·닫기 ── */
 const SUHO = {root: null, cur: null};
-function suhoClose() { try { if (SUHO.lang && typeof setLang === 'function' && typeof curCourse !== 'undefined') setLang(curCourse); } catch (e) {} SUHO.lang = null; if (typeof Input !== 'undefined') Input.handler = null; if (SUHO.cur && SUHO.cur.alive) try { SUHO.cur.close(); } catch (e) {} SUHO.cur = null; if (SUHO.root) { SUHO.root.remove(); SUHO.root = null; } if (typeof Music !== 'undefined' && Music.sync) try { Music.sync(); } catch (e) {} if (typeof renderMap === 'function') try { renderMap(); } catch (e) {} }
+function suhoClose() { SuMus.want = false; SuMus.stop(); setTimeout(() => { try { if (typeof Music !== 'undefined') Music.sync(); } catch (e) {} }, 0); try { if (SUHO.lang && typeof setLang === 'function' && typeof curCourse !== 'undefined') setLang(curCourse); } catch (e) {} SUHO.lang = null; if (typeof Input !== 'undefined') Input.handler = null; if (SUHO.cur && SUHO.cur.alive) try { SUHO.cur.close(); } catch (e) {} SUHO.cur = null; if (SUHO.root) { SUHO.root.remove(); SUHO.root = null; } if (typeof Music !== 'undefined' && Music.sync) try { Music.sync(); } catch (e) {} if (typeof renderMap === 'function') try { renderMap(); } catch (e) {} }
 function suhoLibs() { if (!window.THREE) (0, eval)(document.getElementById('a3-lib-three').textContent); }
-function suhoShell() { suhoLibs(); if (typeof stopAll === 'function') stopAll(); SUHO.root = suhoRoot(); SUHO.root.querySelector('.suho-x').onclick = () => { if (SUHO.cur && SUHO.cur.onClose) SUHO.cur.onClose(); else suhoClose(); }; return SUHO.root; }
+function suhoShell() { suhoLibs(); if (typeof Music !== 'undefined' && !Music.__suho) { const w0 = Music.want; Music.__suho = 1; Music.want = function () { return document.getElementById('suho-root') ? false : w0.call(this); }; }   /* v16.446 수호대가 열려 있는 동안 지도 음악은 쉼 */
+  if (typeof stopAll === 'function') stopAll(); SUHO.root = suhoRoot(); SUHO.root.querySelector('.suho-x').onclick = () => { if (SUHO.cur && SUHO.cur.onClose) SUHO.cur.onClose(); else suhoClose(); }; if (typeof Music !== 'undefined') try { Music.sync(); } catch (e) {} return SUHO.root; }
 function suhoMenu(r, homeOnly) {
   r.classList.remove('typing'); const u = typeof user === 'function' ? user() : null, course = typeof curCourse !== 'undefined' ? curCourse : 'ko', Ls = COURSES[course].levels, teacher = !homeOnly;
   const cfg = Object.assign({bots: 7, startRound: 1}, suStore.get('cfg', {}));
