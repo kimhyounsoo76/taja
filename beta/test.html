@@ -1565,7 +1565,7 @@ function validateContent() {
 <script>
 /* ================= 저장 ================= */
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-const APP_VERSION = '16.452', APP_DATE = '2026-12-16 0002';
+const APP_VERSION = '16.453', APP_DATE = '2026-12-16 0007';
 /* v16.260 얻은 글쇠(키캡) 한 가지 모양 — 1장 v16.180 키캡을 기준으로, 장 조명·화면 거리에 상관없이 1~10장이 같게 보이도록 그늘과 색을 미리 칠함(빛을 받지 않음).
    __axKeyMesh(T, ch): 떠오르는 글쇠 하나 · __axKeyLine(T, cam, MG, n): 화면에서 늘 같은 거리·자리에 줄 서는 자리 */
 /* v16.299 구르미(영어판 3·4·5장이 함께 씀): 모아와 늘 함께 다니는 작은 구름(1·2장과 같은 모습). follow면 모아 왼쪽 조금 앞 위(화면 기준)에 떠서 따라옴.
@@ -2640,7 +2640,7 @@ var G3 = {
   animal(av, vest, deco) {   /* v16.423 deco: 꾸민 아이만(없으면 예전 모습 그대로) */
     const C0 = this.ANI[av] || this.ANI['🐱'], C = deco && deco.col ? Object.assign({}, C0, {c: deco.col}) : C0; const g = new this.T.Group(); const add = o => { g.add(o); return o; }; const limb = C.limb || C.c;
     const body = add(this.m(this.sph(.36), vest || C.c, 0, .44, 0)); body.scale.set(1, 1.08, .9);
-    if (!vest) { const b = add(this.m(this.sph(.26), C.belly || '#fff8ee', 0, .42, .17)); b.scale.set(1, 1, .6); }
+    if (!vest) { const T = this.T, B = this._belly || (this._belly = (() => { const N = 24, M = 6, a = .6, b = .7, R = .371, c = new T.Vector3(0, -.12, 1).normalize(), e1 = new T.Vector3(1, 0, 0), e2 = new T.Vector3().crossVectors(c, e1).normalize(), P = [], I = [], v = new T.Vector3(); P.push(c.x * R, c.y * R, c.z * R); for (let k = 1; k <= M; k++) for (let j = 0; j < N; j++) { const t = j / N * Math.PI * 2, r = k / M; v.copy(c).addScaledVector(e1, Math.cos(t) * a * r).addScaledVector(e2, Math.sin(t) * b * r).normalize().multiplyScalar(R); P.push(v.x, v.y, v.z); } for (let j = 0; j < N; j++) I.push(0, 1 + j, 1 + (j + 1) % N); for (let k = 1; k < M; k++) for (let j = 0; j < N; j++) { const i0 = 1 + (k - 1) * N + j, i1 = 1 + (k - 1) * N + (j + 1) % N, o0 = 1 + k * N + j, o1 = 1 + k * N + (j + 1) % N; I.push(i0, o0, o1, i0, o1, i1); } const G = new T.BufferGeometry(); G.setAttribute('position', new T.Float32BufferAttribute(P, 3)); G.setIndex(I); G.computeVertexNormals(); return G; })()); const bl = new T.Mesh(B, this.mat(C.belly || '#fff8ee', {flatShading: false})); bl.castShadow = false; bl.receiveShadow = true; body.add(bl); }   /* v16.453 배: 몸통 곡면에 붙은 매끈한 타원(선생님 "톱니처럼 이상함", 공통 동물 모델 허락) */
     else { const s = add(this.m(this.tor(.3, .05), '#ffffff', 0, .62, 0)); s.rotation.x = Math.PI / 2; }
     add(this.m(this.sph(.46, 18), C.c, 0, 1.04, 0));
     if (C.face) { const f = add(this.m(this.sph(.36), C.face, 0, 1.0, .16)); f.scale.set(1, 1, .7); }
@@ -15705,7 +15705,7 @@ build(E) { const {T, S, rnd, M, add, flat, MG, burst, sleep} = E;
 };
 })();
 </script>
-<script type="text/plain" id="a3-lib-suhodae">/* 글쇠 수호대 v2.2 (v16.452, 선생님 "시작") — 반 전체가 마을 문을 지키는 지키기 게임. 새 모듈: 다른 장 모듈은 고치지 않고 불러 쓰기만 함 */
+<script type="text/plain" id="a3-lib-suhodae">/* 글쇠 수호대 v2.2 (v16.453, 선생님 "시작") — 반 전체가 마을 문을 지키는 지키기 게임. 새 모듈: 다른 장 모듈은 고치지 않고 불러 쓰기만 함 */
 (function () {
 /* ── 글쇠 수호대 규칙(화면과 떨어진 부분: TV·혼자·집 모드·규칙 계산이 함께 씀) ── */
 const SU = {
