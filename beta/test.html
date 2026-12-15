@@ -1565,7 +1565,7 @@ function validateContent() {
 <script>
 /* ================= 저장 ================= */
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-const APP_VERSION = '16.464', APP_DATE = '2026-12-16 0136';
+const APP_VERSION = '16.465', APP_DATE = '2026-12-16 0150';
 /* v16.260 얻은 글쇠(키캡) 한 가지 모양 — 1장 v16.180 키캡을 기준으로, 장 조명·화면 거리에 상관없이 1~10장이 같게 보이도록 그늘과 색을 미리 칠함(빛을 받지 않음).
    __axKeyMesh(T, ch): 떠오르는 글쇠 하나 · __axKeyLine(T, cam, MG, n): 화면에서 늘 같은 거리·자리에 줄 서는 자리 */
 /* v16.299 구르미(영어판 3·4·5장이 함께 씀): 모아와 늘 함께 다니는 작은 구름(1·2장과 같은 모습). follow면 모아 왼쪽 조금 앞 위(화면 기준)에 떠서 따라옴.
@@ -15705,7 +15705,7 @@ build(E) { const {T, S, rnd, M, add, flat, MG, burst, sleep} = E;
 };
 })();
 </script>
-<script type="text/plain" id="a3-lib-suhodae">/* 글쇠 수호대 v3.0 (v16.464, 선생님 "시작") — 반 전체가 마을 문을 지키는 지키기 게임. 새 모듈: 다른 장 모듈은 고치지 않고 불러 쓰기만 함 */
+<script type="text/plain" id="a3-lib-suhodae">/* 글쇠 수호대 v3.1 (v16.465, 선생님 "시작") — 반 전체가 마을 문을 지키는 지키기 게임. 새 모듈: 다른 장 모듈은 고치지 않고 불러 쓰기만 함 */
 (function () {
 /* ── 글쇠 수호대 규칙(화면과 떨어진 부분: TV·혼자·집 모드·규칙 계산이 함께 씀) ── */
 const SU = {
@@ -15724,12 +15724,13 @@ const SU_KIND = {
   twin: {sp: 1.05, hp: 1, twin: 1}, umbrella: {sp: .8, hp: 1, hard: 1}, shieldc: {sp: .85, hp: 2}, mung: {sp: .7, hp: 1, hard: 1}, captain: {sp: .72, hp: 3, hard: 1}, mini: {sp: 1.2, hp: 1}
 };
 /* 친구 다섯: 2판부터 한 판에 한 명 */
-const SU_FRIENDS = [{k: 'sq', r: 2, name: '다람쥐', ico: '🐿️'}, {k: 'owl', r: 3, name: '부엉이', ico: '🦉'}, {k: 'bot', r: 4, name: '로봇', ico: '🤖'}, {k: 'gull', r: 5, name: '갈매기 요요', ico: '🕊️'}, {k: 'giant', r: 6, name: '철갑 거인', ico: '🛡️'}];
+/* v16.465 친구는 판 수가 아니라 반이 함께 부순 구름 수로 옴: n(한 사람당) × 참가 인원. r은 예전 값(안 씀) */
+const SU_FRIENDS = [{k: 'sq', r: 2, n: 12, name: '다람쥐', ico: '🐿️'}, {k: 'owl', r: 3, n: 30, name: '부엉이', ico: '🦉'}, {k: 'bot', r: 4, n: 44, name: '로봇', ico: '🤖'}, {k: 'gull', r: 5, n: 70, name: '갈매기 요요', ico: '🕊️'}, {k: 'giant', r: 6, n: 110, name: '철갑 거인', ico: '🛡️'}];
 let suRand = Math.random;
 const suPick = a => a[Math.floor(suRand() * a.length)];
 /* 길 자리: 처음 넷은 동서남북, 늘어나는 넷은 그 사이 */
 const roadAngle = k => k < 4 ? Math.PI / 2 + k * Math.PI / 2 : Math.PI / 2 + Math.PI / 4 + (k - 4) * Math.PI / 2;
-const suHas = (W, k) => SU_FRIENDS.some(f => f.k === k && W.round >= f.r);
+const suHas = (W, k) => !!(W.met && W.met[k]);
 
 function suNewGame(players, opt) {
   opt = opt || {};
@@ -15740,7 +15741,6 @@ function suNewGame(players, opt) {
   suBalance(W);
   W.players.forEach(p => W.houses.push({owner: p.key, name: p.name, road: p.road, on: true}));
   (opt.absent || []).forEach(a => { if (W.houses.some(h => h.owner === a.key)) return; const cnt = Array.from({length: 4}, (_, k) => W.houses.filter(h => h.road === k).length); W.houses.push({owner: a.key, name: a.name, road: cnt.indexOf(Math.min(...cnt)), on: false, absent: true}); });
-  SU_FRIENDS.forEach(f => { if (W.round >= f.r) W.met[f.k] = 1; });
   return W;
 }
 /* 길 나누기: 길마다 고르게(사람 없는 길이 없게) */
@@ -15821,7 +15821,7 @@ function suStep(W, dt, wordFor) {
     W.round++; W.phase = 'wave'; W.pt = SU.ROUND_T; W.botFix = 1; suQuota(W);
     const nr = SU.roads(W.round); if (nr !== W.nroads) { W.nroads = nr; W.ev.push({t: 'road', road: nr - 1}); suBalance(W); }
     W.ev.push({t: 'round', r: W.round});
-    SU_FRIENDS.forEach(f => { if (f.r === W.round) { W.met[f.k] = 1; W.ev.push({t: 'friend', k: f.k}); } });
+    { const np = Math.max(1, W.players.filter(p => !p.gone).length), f = SU_FRIENDS.find(q => !W.met[q.k]); if (f && W.broken >= f.n * np) { W.met[f.k] = 1; W.ev.push({t: 'friend', k: f.k}); } }   /* 기준에 닿으면 다음 판 시작 때 한 명씩 */
   }
   /* 보호막 */
   if (W.shield > 0) { W.shield = Math.max(0, W.shield - dt); if (!W.shield) W.ev.push({t: 'shieldoff'}); }
@@ -15865,7 +15865,7 @@ function suSim(prof, n, seed) {
 }
 
 /* ── 글쇠 수호대 화면·입력·연결 ── */
-const SUHO_VER = 'v3.0';
+const SUHO_VER = 'v3.1';
 const suTouch = matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
 const suEsc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const suStore = {get(k, d) { try { const v = localStorage.getItem('suho_' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('suho_' + k, JSON.stringify(v)); } catch (e) {} }};
@@ -16239,7 +16239,7 @@ const house = (x, z, w, d, h, roof, ry, trim) => { const g = new T.Group(); g.po
     /* 카메라 */
     const W = host.clientWidth || innerWidth, H = host.clientHeight || innerHeight; if (W !== view.w || H !== view.h) { view.w = W; view.h = H; R.setSize(W, H, false); R.domElement.style.width = '100%'; R.domElement.style.height = '100%'; } cam.aspect = W / Math.max(1, H);
     const me = view.me && KIDS.get(view.me), port = cam.aspect < 1;
-    if (view.mode === 'kid' && me) { const dir = dirOf(me.road), back = port ? 9.5 : 8, up = port ? 9 : 7; tmp.copy(me.tp).addScaledVector(dir, -back).setY(up); cam.position.lerp(tmp, Math.min(1, dt * 3)); cam.fov = port ? 66 : 52; tmp2.copy(me.tp).addScaledVector(dir, port ? 11 : 13).setY(2.2); cam.lookAt(tmp2); S.fog.near = 70; S.fog.far = 240; }
+    if (view.mode === 'kid' && me) { const dir = dirOf(me.road), back = port ? 9.5 : 8, up = port ? 9 : 7; tmp.copy(me.tp).addScaledVector(dir, -back).setY(up); if (view._snap !== me) { view._snap = me; cam.position.copy(tmp); } else cam.position.lerp(tmp, Math.min(1, dt * 3));   /* v16.465 처음엔 바로 내 동물 뒤로 */ cam.fov = port ? 66 : 52; tmp2.copy(me.tp).addScaledVector(dir, port ? 11 : 13).setY(2.2); cam.lookAt(tmp2); S.fog.near = 70; S.fog.far = 240; }
     else { const Rr = GR + SU.SEA_D + 5, fov = port ? 52 : 38, tv = Math.tan(fov * Math.PI / 360), dist = Math.max(Rr * .64 / tv, Rr * .92 / (tv * cam.aspect)); cam.fov = fov; cam.position.set(0, dist * .78, dist * .63); cam.lookAt(0, -2, 1.5); S.fog.near = dist * 2.2; S.fog.far = dist * 4.5; }
     if (shake > 0) { shake -= dt; cam.position.x += (Math.random() - .5) * shake; cam.position.y += (Math.random() - .5) * shake; }
     cam.updateProjectionMatrix(); R.render(S, cam);
@@ -16358,9 +16358,9 @@ function suhoScreen(root, mode) {
     (V.players || []).forEach(p => { if (!X.names && p.key !== X.me) return; if (mode === 'kid' && p.road !== V.myRoad) return; const s = st.kidScreen(p.key); if (!s) return; const idx = byRoad[p.road].indexOf(p); if (mode !== 'kid') s.y -= (idx % 2) * 15; put(s, p.name, p.key === X.me ? ' me' : ''); });
     SU_FRIENDS.forEach(f => { const s = st.friendScreen(f.k); if (s) put(s, f.ico + ' ' + f.name, ' fr'); });
     for (; j < nPool.length; j++) nPool[j].style.display = 'none'; };
-  X.hud = (V, extra) => { const ph = V.phase === 'ready' ? '곧 시작' : V.phase === 'rest' ? '숨 돌리기' : '남은 구름 ' + Math.max(0, V.left || 0);
+  X.hud = (V, extra) => { const ph = V.phase === 'ready' ? '곧 시작' : V.phase === 'rest' ? '숨 돌리기' : '';   /* v16.465 남은 구름 숫자 지움 */
     const shv = V.shield > 0 ? '<div>🫧 빛 돔 ' + Math.ceil(V.shield) + '초</div>' : '<div>🫧 <span class="suho-bar sh"><i style="width:' + Math.round((V.charge || 0) * 100) + '%"></i></span></div>';
-    const h = '<div>🌊 ' + V.round + '판 · ' + ph + '</div><div>글쇠 돌 <span class="suho-bar"><i style="width:' + Math.round(V.tower / SU.TOWER_MAX * 100) + '%"></i></span></div>' + shv + (extra || '');
+    const h = '<div>🌊 ' + V.round + '판' + (ph ? ' · ' + ph : '') + '</div><div>글쇠 돌 <span class="suho-bar"><i style="width:' + Math.round(V.tower / SU.TOWER_MAX * 100) + '%"></i></span></div>' + shv + (extra || '');
     if (h !== X._h) { X._h = h; hud.innerHTML = h; } };
   X.close = () => { X.alive = false; st.dispose(); };
   return X;
@@ -16401,7 +16401,7 @@ function suBox() {
   const u = typeof user === 'function' && user(); if (!u || u.name === TEACHER || !window.suhoInv) return null; const S = suhoInv(u), left = (window.SUHO_ITEMS || []).filter(i => !S.own.includes(i.id));
   if (!left.length) return {n: '별 조각'}; const it = left[Math.floor(Math.random() * left.length)]; S.own.push(it.id); S.boxes = (S.boxes || 0) + 1; try { save(); } catch (e) {} return it;
 }
-const suFriendRow = met => '<div class="suho-frs">' + SU_FRIENDS.map(f => '<span class="' + (met && met[f.k] ? '' : 'no') + '"><b>' + f.ico + '</b>' + (met && met[f.k] ? f.name : f.r + '판에 와요') + '</span>').join('') + '</div>';
+const suFriendRow = met => '<div class="suho-frs">' + SU_FRIENDS.map(f => '<span class="' + (met && met[f.k] ? '' : 'no') + '"><b>' + f.ico + '</b>' + (met && met[f.k] ? f.name : '?') + '</span>').join('') + '</div>';
 function suResult(W, extra) { const best = suStore.get('best', 0); const nextF = SU_FRIENDS.find(f => !(W.met && W.met[f.k]));
   return '<h1>🌅 수고했어요!</h1><div class="suho-big">' + W.round + '판까지 지켰어!</div>' + (best > W.round ? '<p>최고 기록까지 <b>' + (best - W.round) + '</b>판!</p>' : W.round >= best && best ? '<p><b>새 기록!</b></p>' : '')
     + '<p>부순 구름 <b>' + W.broken + '</b> · 놓친 구름 <b>' + W.leaked + '</b></p>' + suFriendRow(W.met) + (nextF ? '<p class="suho-small">다음엔 ' + nextF.name + '까지 가 보자!</p>' : '') + (extra || ''); }
@@ -16859,12 +16859,12 @@ function suhoTV(root, cfg) {
   const start = () => { const L = joined(); for (let i = 0; i < cfg.bots; i++) { const r = i / Math.max(1, cfg.bots - 1); L.push({key: 'bot' + i, name: SUHO_BOT[i % 24], av: SUHO_AV[(i * 7 + 3) % SUHO_AV.length], type: 'bot', prof: r < .2 ? 'fast' : r > .8 ? 'slow' : 'mid', course: cfg.course === 'en' ? 'en' : 'ko', lv: 99}); }
     if (!L.length) { X.msg('아직 아무도 없어요', 1500); return; }
     roomId = String(Date.now()); W = suNewGame(L, {startRound: cfg.startRound, absent: absent.filter(a => !L.some(p => p.key === a.key))}); decorate(W); ended = false; paused = false; evBuf = []; seenHit = {}; X.uncard();
-    f.update(suRef('room'), {id: roomId, st: 'play', paused: false}).catch(() => {}); drawBtns(); };
+    f.update(suRef('room'), {id: roomId, st: 'play', paused: false}).catch(() => {}); drawBtns(); pushT = .5; push(); };   /* v16.465 시작하자마자 첫 소식 */
   const csv = () => { if (!W) return; const rows = [['이름', '맡은 길', '부순 구름', '옆 길 도움', '친 타수', '정확도(%)', '지킨 판']].concat(W.players.filter(p => p.type !== 'bot').map(p => { const v = kids[p.key] || {}; return [p.name, SU_DIR[p.road] || '', p.hits, p.helps || 0, v.k || 0, v.acc != null ? v.acc : '', W.round]; }));
     const text = '﻿' + rows.map(r => r.map(x => { x = String(x); return /[",\n]/.test(x) ? '"' + x.replace(/"/g, '""') + '"' : x; }).join(',')).join('\n');
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], {type: 'text/csv'})); const d = new Date(); a.download = `글쇠수호대_보고_${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}.csv`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); };
   const takeHits = () => { if (!W) return; Object.entries(kids).forEach(([k, v]) => { if (!v || v.id !== roomId) return; let p = W.players.find(q => q.key === k);
-      if (!p) { if (v.name && W.phase === 'rest') { suAddPlayer(W, {key: k, name: String(v.name).slice(0, 12), av: v.av || '🐱', course: v.course === 'en' ? 'en' : 'ko', lv: +v.lv || 1, type: 'remote', deco: v.deco || null}); decorate(W); } return; }
+      if (!p) { if (v.name) { suAddPlayer(W, {key: k, name: String(v.name).slice(0, 12), av: v.av || '🐱', course: v.course === 'en' ? 'en' : 'ko', lv: +v.lv || 1, type: 'remote', deco: v.deco || null}); decorate(W); } return; }
       p.keys = v.k || 0; (v.hits || []).forEach(h => { const key = k + ':' + h; if (seenHit[key]) return; seenHit[key] = 1; const [id, n] = String(h).split('.'); const c = W.clouds.find(x => x.id === +id); if (c && (c.id2 || 0) === (+n || 0)) suBreak(W, +id, k, wordFor); }); }); };
   const push = () => { if (!W) return; const s = {id: roomId, s: ++seq, r: W.round, ph: W.phase, pt: +W.pt.toFixed(1), lf: Math.max(0, W.qLeft || 0) + W.clouds.filter(c => !c.dead).length, tw: W.tower, ov: W.over ? 1 : 0, nr: W.nroads, ch: +(W.charge / SU.need(W.players.filter(p => !p.gone).length)).toFixed(2), sh: +W.shield.toFixed(1), ow: suHas(W, 'owl') ? W.nextRoad : -1, cr: W.callRoad, met: W.met,
       P: W.players.filter(p => !p.gone).map(p => [p.key, p.name, p.av, p.road, p.deco || 0]), H: W.houses.map(h => [h.owner, h.name, h.road, h.on ? 1 : 0, h.absent ? 1 : 0, h.roof || '', h.plant || '']), G: W.roads.map(r => r.sign),
@@ -16893,6 +16893,7 @@ function suhoKid(root) {
   const deco = window.suhoDecoOf ? suhoDecoOf(u) : null, inv = window.suhoInv ? suhoInv(u) : null;
   root.classList.add('typing'); const X = suhoScreen(root, 'kid'); X.me = key; X.st.view.me = key; SUHO.cur = X;
   let room = null, tv = null, tvT = 0, roomId = '', hits = [], lastQ = 0, ended = false, pushT = 0, myHits = 0;
+  const newRoom = id => { roomId = id; hits = []; myHits = 0; ended = false; lastQ = 0; hidden.clear(); X.uncard(); Input.handler = (c, s) => ty.key(c, s); send(true); };
   const hidden = new Set();
   const mineFx = new Set();   /* v16.459 내가 친 빔은 바로 쏘고, TV에서 같은 소식이 오면 다시 쏘지 않음 */
   const ty = suhoTyper(root, course, id => { const c = tv && (tv.C || []).find(x => x[0] === id); hits.push(id + '.' + (c ? c[9] || 0 : 0)); if (hits.length > 14) hits.shift(); myHits++; suSnd.hit(); if (!c || c[8] <= 1) hidden.add(id); send(true);
@@ -16902,9 +16903,9 @@ function suhoKid(root) {
   const send = now => { if (!now && pushT > 0) return; pushT = .5; const rm = inv && inv.room ? {roof: inv.room.roof || '', plant: inv.room.plant || ''} : null;
     f.set(f.ref(Cloud.db, suBase() + '/kids/' + key), {id: roomId, name: u.name, av: avatarOf(u), course, lv, hits, k: ty.keys, acc: ty.acc(), deco: deco || null, rm, t: Date.now()}).catch(() => {}); };
   offs.push(f.onValue(suRef('room'), sn => { room = sn.val(); if (!room || !room.on) { X.card('<h2>선생님이 방을 닫았어요</h2><button data-x="1">지도로</button>', c => { c.querySelector('[data-x]').onclick = quit; }); return; }
-    if (room.id !== roomId) { roomId = room.id; hits = []; myHits = 0; ended = false; lastQ = 0; hidden.clear(); X.uncard(); Input.handler = (c, s) => ty.key(c, s); send(true); } }));
+    if (room.id !== roomId) newRoom(room.id); }));
   let myRoad = -1;
-  offs.push(f.onValue(suRef('tv'), sn => { const v = sn.val(); if (!v || v.id !== roomId) return; tv = v; tvT = performance.now(); const me = (v.P || []).find(p => p[0] === key); myRoad = me ? me[3] : -1;
+  offs.push(f.onValue(suRef('tv'), sn => { const v = sn.val(); if (!v) return; if (v.id !== roomId) { if (room && room.on && +v.id > +roomId) newRoom(v.id); else return; }   /* v16.465 TV 소식이 먼저 와도 새 판이면 바로 받음 */ tv = v; tvT = performance.now(); const me = (v.P || []).find(p => p[0] === key); myRoad = me ? me[3] : -1;
     (v.E || []).forEach(e => { if (!e.q || e.q <= lastQ) return; lastQ = e.q; if ((e.t === 'hit' || e.t === 'break') && e.key === key && mineFx.has(e.id)) mineFx.delete(e.id); else X.st.fx(e); suhoNote(X, e, key, myRoad); if (e.t === 'rest' && myRoad >= 0) { const it = suBox(); if (it) { suSnd.box(); X.box('🎁 상자를 얻었어요: ' + it.n); } } if (e.t === 'hit' || e.t === 'break') hidden.delete(e.id) || 0; });
     if (v.ov && !ended) { ended = true; Input.handler = null; send(true); const W = {round: v.r, broken: v.res ? v.res.broken : 0, leaked: v.res ? v.res.leaked : 0, met: v.met};
       const end = () => X.alive && X.card(suResult(W, '<p>내가 부순 구름 <b>' + myHits + '</b> · 정확도 <b>' + ty.acc() + '%</b></p>') + '<p class="suho-small">선생님이 한 판 더 시작하면 바로 이어져요</p><button data-room="1">🏠 내 방 꾸미기</button><button data-x="1">지도로</button>', c => { c.querySelector('[data-x]').onclick = quit; c.querySelector('[data-room]').onclick = () => suhoRoom(root, () => { send(true); end(); }); });
