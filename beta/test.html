@@ -1565,7 +1565,7 @@ function validateContent() {
 <script>
 /* ================= 저장 ================= */
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-const APP_VERSION = '16.453', APP_DATE = '2026-12-16 0007';
+const APP_VERSION = '16.454', APP_DATE = '2026-12-16 0009';
 /* v16.260 얻은 글쇠(키캡) 한 가지 모양 — 1장 v16.180 키캡을 기준으로, 장 조명·화면 거리에 상관없이 1~10장이 같게 보이도록 그늘과 색을 미리 칠함(빛을 받지 않음).
    __axKeyMesh(T, ch): 떠오르는 글쇠 하나 · __axKeyLine(T, cam, MG, n): 화면에서 늘 같은 거리·자리에 줄 서는 자리 */
 /* v16.299 구르미(영어판 3·4·5장이 함께 씀): 모아와 늘 함께 다니는 작은 구름(1·2장과 같은 모습). follow면 모아 왼쪽 조금 앞 위(화면 기준)에 떠서 따라옴.
@@ -15705,7 +15705,7 @@ build(E) { const {T, S, rnd, M, add, flat, MG, burst, sleep} = E;
 };
 })();
 </script>
-<script type="text/plain" id="a3-lib-suhodae">/* 글쇠 수호대 v2.2 (v16.453, 선생님 "시작") — 반 전체가 마을 문을 지키는 지키기 게임. 새 모듈: 다른 장 모듈은 고치지 않고 불러 쓰기만 함 */
+<script type="text/plain" id="a3-lib-suhodae">/* 글쇠 수호대 v2.3 (v16.454, 선생님 "시작") — 반 전체가 마을 문을 지키는 지키기 게임. 새 모듈: 다른 장 모듈은 고치지 않고 불러 쓰기만 함 */
 (function () {
 /* ── 글쇠 수호대 규칙(화면과 떨어진 부분: TV·혼자·집 모드·규칙 계산이 함께 씀) ── */
 const SU = {
@@ -15865,7 +15865,7 @@ function suSim(prof, n, seed) {
 }
 
 /* ── 글쇠 수호대 화면·입력·연결 ── */
-const SUHO_VER = 'v2.2';
+const SUHO_VER = 'v2.3';
 const suTouch = matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
 const suEsc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const suStore = {get(k, d) { try { const v = localStorage.getItem('suho_' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('suho_' + k, JSON.stringify(v)); } catch (e) {} }};
@@ -16214,7 +16214,7 @@ const house = (x, z, w, d, h, roof, ry, trim) => { const g = new T.Group(); g.po
     seaAnim(dt, clock);
     stoneM.emissiveIntensity = .15 + .55 * tw + Math.sin(clock * 3) * .05 + stonePulse * .3; stoneHalo.material.opacity = .12 + .3 * tw; stoneHalo.scale.setScalar(3.5 + 3 * tw); ring.material.opacity = .2 + .6 * tw; stone.rotation.y += dt * .4; stone.position.y = 3.4 + Math.sin(clock * 1.6) * .12;
     setCharge(V ? V.charge || 0 : 0);
-    const sh = V ? V.shield || 0 : 0; if (sh > 0) { dome.visible = true; const blink = sh < 2.5 ? (Math.sin(clock * 22) > 0 ? 1 : .25) : 1; domeM.opacity = Math.min(.28, domeM.opacity + dt) * blink + (blink < 1 ? 0 : 0); domeM.opacity = .26 * blink; } else { domeM.opacity = Math.max(0, domeM.opacity - dt * .6); if (domeM.opacity <= 0) dome.visible = false; }
+    const sh = V ? V.shield || 0 : 0; if (sh > 0) { dome.visible = true; const blink = view.mode === 'kid' ? (sh < 2.5 ? .25 + .75 * sh / 2.5 : 1) : sh < 2.5 ? (Math.sin(clock * 22) > 0 ? 1 : .25) : 1;   /* v16.454 학생 화면: 깜박임 대신 천천히 흐려짐(선생님 "눈이 아픔") */ domeM.opacity = Math.min(.28, domeM.opacity + dt) * blink + (blink < 1 ? 0 : 0); domeM.opacity = .26 * blink; } else { domeM.opacity = Math.max(0, domeM.opacity - dt * .6); if (domeM.opacity <= 0) dome.visible = false; }
     gates.forEach((g, k) => { const lit = V && ((V.owlRoad === k && FR.owl.on) || (V.callRoad === k && FR.gull.on)); g.lm.opacity += ((lit ? .32 + Math.sin(clock * 5) * .08 : 0) - g.lm.opacity) * Math.min(1, dt * 5); g.lm.color.set(V && V.callRoad === k ? '#ffb3b3' : '#fff3a0'); });
     CL.forEach((o, id) => { if (o.die != null) { o.die += dt; o.g.scale.multiplyScalar(Math.max(.01, 1 - dt * 6)); if (o.die > .3) removeCloud(id); return; }
       cloudPos(o.c, tmp); o.pos.lerp(tmp, Math.min(1, dt * 8)); o.g.position.copy(o.pos); o.g.position.y += Math.sin(clock * 3 + id) * .15; o.g.lookAt(0, o.pos.y, 0); o.s = Math.min(1, o.s + dt * 3); if (o.held > 0) o.held -= dt;
