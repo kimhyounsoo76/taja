@@ -1565,7 +1565,7 @@ function validateContent() {
 <script>
 /* ================= 저장 ================= */
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-const APP_VERSION = '16.462', APP_DATE = '2026-12-16 0128';
+const APP_VERSION = '16.463', APP_DATE = '2026-12-16 0131';
 /* v16.260 얻은 글쇠(키캡) 한 가지 모양 — 1장 v16.180 키캡을 기준으로, 장 조명·화면 거리에 상관없이 1~10장이 같게 보이도록 그늘과 색을 미리 칠함(빛을 받지 않음).
    __axKeyMesh(T, ch): 떠오르는 글쇠 하나 · __axKeyLine(T, cam, MG, n): 화면에서 늘 같은 거리·자리에 줄 서는 자리 */
 /* v16.299 구르미(영어판 3·4·5장이 함께 씀): 모아와 늘 함께 다니는 작은 구름(1·2장과 같은 모습). follow면 모아 왼쪽 조금 앞 위(화면 기준)에 떠서 따라옴.
@@ -15705,7 +15705,7 @@ build(E) { const {T, S, rnd, M, add, flat, MG, burst, sleep} = E;
 };
 })();
 </script>
-<script type="text/plain" id="a3-lib-suhodae">/* 글쇠 수호대 v2.8 (v16.462, 선생님 "시작") — 반 전체가 마을 문을 지키는 지키기 게임. 새 모듈: 다른 장 모듈은 고치지 않고 불러 쓰기만 함 */
+<script type="text/plain" id="a3-lib-suhodae">/* 글쇠 수호대 v2.9 (v16.463, 선생님 "시작") — 반 전체가 마을 문을 지키는 지키기 게임. 새 모듈: 다른 장 모듈은 고치지 않고 불러 쓰기만 함 */
 (function () {
 /* ── 글쇠 수호대 규칙(화면과 떨어진 부분: TV·혼자·집 모드·규칙 계산이 함께 씀) ── */
 const SU = {
@@ -15865,7 +15865,7 @@ function suSim(prof, n, seed) {
 }
 
 /* ── 글쇠 수호대 화면·입력·연결 ── */
-const SUHO_VER = 'v2.8';
+const SUHO_VER = 'v2.9';
 const suTouch = matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
 const suEsc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const suStore = {get(k, d) { try { const v = localStorage.getItem('suho_' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('suho_' + k, JSON.stringify(v)); } catch (e) {} }};
@@ -16437,6 +16437,7 @@ const RM_CSS = `#suho-mr{position:fixed;inset:0;z-index:80;background:radial-gra
 #suho-mr .st canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
 #suho-mr .tb{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);display:none;gap:8px;background:#fffdf5ee;border-radius:99px;padding:6px 8px;box-shadow:0 6px 18px #0003}
 #suho-mr .tb.on{display:flex}#suho-mr .tb button{border:0;border-radius:99px;padding:.45em 1em;font:inherit;font-weight:800;cursor:pointer;background:#fff3bf;color:#14324a;font-size:14px}
+#suho-mr .rot{position:absolute;right:12px;bottom:12px;display:flex;gap:6px}#suho-mr .rot button{width:40px;height:40px;border:0;border-radius:50%;background:#fffdf5ee;box-shadow:0 4px 12px #0003;font-size:20px;font-weight:900;color:#14324a;cursor:pointer}#suho-mr .rot button:hover{background:#fff3bf}
 #suho-mr .tip{position:absolute;left:12px;top:10px;font-size:12px;color:#14324acc;background:#fffdf5cc;border-radius:12px;padding:4px 10px;pointer-events:none}
 #suho-mr .pn{flex:1;display:flex;flex-direction:column;min-width:0;border-left:2px solid #f1e6cc;background:#fffaf0}
 #suho-mr .tabs{display:flex;gap:6px;padding:10px}
@@ -16553,7 +16554,7 @@ function suhoRoom(root, back) {
   if (!document.getElementById('suho-mr-css')) { const st = document.createElement('style'); st.id = 'suho-mr-css'; st.textContent = RM_CSS; document.head.appendChild(st); }
   const R = rmMigrate(JSON.parse(JSON.stringify(S.room || {})));
   const ov = document.createElement('div'); ov.id = 'suho-mr';
-  ov.innerHTML = `<div class="mr"><div class="hd"><h2>🏠 ${suEsc(u.name)}의 방</h2><button data-ok="1">다 꾸몄어요</button></div><div class="bd"><div class="st"><div class="tip">물건을 끌어서 옮겨요 · 바닥을 누르거나 방향키로 내 동물을 움직여요</div><div class="tb"><button data-rot="1">↻ 돌리기</button><button data-put="1">📦 넣기</button></div></div><div class="pn"><div class="tabs">${RM_TABS.map((t, i) => `<button data-t="${i}" class="${i === 2 ? 'on' : ''}"><i>${t[1]}</i>${t[2]}</button>`).join('')}</div><div class="grid"></div><div class="ft">잠긴 물건은 「글쇠 수호대」에서 판을 깰 때 받는 상자로 열려요</div></div></div></div>`;
+  ov.innerHTML = `<div class="mr"><div class="hd"><h2>🏠 ${suEsc(u.name)}의 방</h2><button data-ok="1">다 꾸몄어요</button></div><div class="bd"><div class="st"><div class="tip">물건을 끌어서 옮겨요 · 바닥을 누르거나 방향키로 내 동물을 움직여요 · ↺↻나 빈 곳을 끌어 방을 돌려요</div><div class="tb"><button data-rot="1">↻ 돌리기</button><button data-put="1">📦 넣기</button></div></div><div class="pn"><div class="tabs">${RM_TABS.map((t, i) => `<button data-t="${i}" class="${i === 2 ? 'on' : ''}"><i>${t[1]}</i>${t[2]}</button>`).join('')}</div><div class="grid"></div><div class="ft">잠긴 물건은 「글쇠 수호대」에서 판을 깰 때 받는 상자로 열려요</div></div></div></div>`;
   document.body.appendChild(ov);
   const stEl = ov.querySelector('.st'), grid = ov.querySelector('.grid'), tb = ov.querySelector('.tb'); let tab = 2, alive = true, V = null;
   const close = () => { alive = false; if (V) V.dispose(); ov.remove(); };
@@ -16640,9 +16641,17 @@ function rmStage(T, host, R, u, onSel) {
   { const c = freeCell() || [5, 4]; [pet.x, pet.z] = cellC(c[0], c[1]); pet.tx = pet.x; pet.tz = pet.z; me.position.set(pet.x, 0, pet.z); }
   const heartTex = Bd.tex('heart', () => rmCanvas(64, 64, x => { x.fillStyle = '#ff6b9a'; x.beginPath(); x.moveTo(32, 54); x.bezierCurveTo(4, 34, 10, 8, 32, 22); x.bezierCurveTo(54, 8, 60, 34, 32, 54); x.fill(); }));
   /* 화면 크기 */
-  let W = 0, Hh = 0; const fit = () => { const w = host.clientWidth, h = host.clientHeight; if (!w || !h) return; if (w === W && h === Hh) return; W = w; Hh = h; Rr.setSize(w, h, false); const a = w / h; let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; const v = new T.Vector3();
-    for (const x of [-HX - RM_T - .05, HX + .05]) for (const y of [-.35, RM_H + .1]) for (const z of [-HZ - RM_T - .05, HZ + .05]) { v.set(x, y, z).applyMatrix4(cam.matrixWorldInverse); x0 = Math.min(x0, v.x); x1 = Math.max(x1, v.x); y0 = Math.min(y0, v.y); y1 = Math.max(y1, v.y); }
-    let bw = (x1 - x0) * 1.05, bh = (y1 - y0) * 1.05; if (bw / bh > a) bh = bw / a; else bw = bh * a; const mx = (x0 + x1) / 2, my = (y0 + y1) / 2; cam.left = mx - bw / 2; cam.right = mx + bw / 2; cam.top = my + bh / 2; cam.bottom = my - bh / 2; cam.updateProjectionMatrix(); };
+  /* 화면 크기 + v16.463 방 돌려 보기: 기본 방향에서 좌우 35°까지만(두 벽이 늘 뒤에), 돌려도 크기는 그대로 */
+  const A0 = Math.atan2(8.0, 11.5), CR = Math.hypot(8.0, 11.5), CH = 7.45, RMAX = 35 * Math.PI / 180; let rotT = 0, rotC = 0, maxW = 1, maxH = 1;
+  const camAt = r => { cam.position.set(Math.sin(A0 + r) * CR, CH, Math.cos(A0 + r) * CR); cam.lookAt(0, 1.0, 0); cam.updateMatrixWorld(true); };
+  const bounds = () => { let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; const v = new T.Vector3();
+    for (const x of [-HX - RM_T - .05, HX + .05]) for (const y of [-.35, RM_H + .1]) for (const z of [-HZ - RM_T - .05, HZ + .05]) { v.set(x, y, z).applyMatrix4(cam.matrixWorldInverse); x0 = Math.min(x0, v.x); x1 = Math.max(x1, v.x); y0 = Math.min(y0, v.y); y1 = Math.max(y1, v.y); } return {x0, x1, y0, y1}; };
+  const proj = () => { if (!W || !Hh) return; const a = W / Hh, b = bounds(); let bw = maxW * 1.05, bh = maxH * 1.05; if (bw / bh > a) bh = bw / a; else bw = bh * a; const mx = (b.x0 + b.x1) / 2, my = (b.y0 + b.y1) / 2; cam.left = mx - bw / 2; cam.right = mx + bw / 2; cam.top = my + bh / 2; cam.bottom = my - bh / 2; cam.updateProjectionMatrix(); };
+  let W = 0, Hh = 0; const fit = () => { const w = host.clientWidth, h = host.clientHeight; if (!w || !h) return; if (w === W && h === Hh) return; W = w; Hh = h; Rr.setSize(w, h, false);
+    maxW = 0; maxH = 0; for (let k = -5; k <= 5; k++) { camAt(RMAX * k / 5); const b = bounds(); maxW = Math.max(maxW, b.x1 - b.x0); maxH = Math.max(maxH, b.y1 - b.y0); } camAt(rotC); proj(); };
+  const turn = d => { rotT = Math.max(-RMAX, Math.min(RMAX, rotT + d)); };
+  host.insertAdjacentHTML('beforeend', '<div class="rot"><button type="button" data-r="-1" title="방 돌리기">↺</button><button type="button" data-r="1" title="방 돌리기">↻</button></div>');
+  host.querySelectorAll('.rot button').forEach(b => b.onclick = () => turn(+b.dataset.r * RMAX / 2.5));
   /* 끌기 */
   const rc = new T.Raycaster(), pv = new T.Vector2(), pl = new T.Plane(new T.Vector3(0, 1, 0), 0), hit = new T.Vector3(); let drag = null;
   const ray = e => { const r = Rr.domElement.getBoundingClientRect(); pv.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1); rc.setFromCamera(pv, cam); };
@@ -16651,14 +16660,15 @@ function rmStage(T, host, R, u, onSel) {
     if (rc.intersectObject(me, true).length) { pet.jump = 1; pet.heart = 1.2; if (typeof Snd !== 'undefined' && Snd.ok) try { Snd.ok(); } catch (x) {} return; }
     const hs = rc.intersectObjects(objs.map(o => o.g), true); let ob = null;
     if (hs.length) { const cand = hs.map(h => { let g = h.object; while (g && !objs.some(o => o.g === g)) g = g.parent; return objs.find(o => o.g === g); }).filter(Boolean); ob = cand.find(o => !RM_KIND[o.it.s].flat) || cand[0]; }
-    if (ob) { setSel(ob); drag = {ob, moved: false}; cv.setPointerCapture(e.pointerId); } else { setSel(null); if (rc.ray.intersectPlane(pl, hit)) goTo(Math.floor(hit.x + HX), Math.floor(hit.z + HZ)); } });
-  cv.addEventListener('pointermove', e => { if (!drag) return; ray(e); const ob = drag.ob, k = RM_KIND[ob.it.s];
+    if (ob) { setSel(ob); drag = {ob, moved: false}; cv.setPointerCapture(e.pointerId); } else { setSel(null); if (rc.ray.intersectPlane(pl, hit) && Math.abs(hit.x) < HX && Math.abs(hit.z) < HZ) goTo(Math.floor(hit.x + HX), Math.floor(hit.z + HZ)); else { spinX = e.clientX; cv.setPointerCapture(e.pointerId); } } });
+  let spinX = null;
+  cv.addEventListener('pointermove', e => { if (spinX !== null) { turn(-(e.clientX - spinX) * .006); spinX = e.clientX; return; } if (!drag) return; ray(e); const ob = drag.ob, k = RM_KIND[ob.it.s];
     if (k.wall) { const pb = new T.Plane(new T.Vector3(0, 0, 1), HZ - .05), plx = new T.Plane(new T.Vector3(1, 0, 0), HX - .05), hb = new T.Vector3(), hl = new T.Vector3(); const okb = rc.ray.intersectPlane(pb, hb), okl = rc.ray.intersectPlane(plx, hl);
       let w = null, p = 0; if (okl && hl.z > -HZ && hl.z < HZ && hl.y > 0 && hl.y < RM_H + 1) { w = 'l'; p = Math.floor(hl.z + HZ); } if (okb && hb.x > -HX && hb.x < HX && hb.y > 0 && hb.y < RM_H + 1 && (!w || hb.x > -HX + .3)) { w = 'b'; p = Math.floor(hb.x + HX); }
       if (w && wallFits(w, p, ob) && (w !== ob.d.w || p !== ob.d.p)) { ob.d.w = w; ob.d.p = p; place(ob); drag.moved = true; } return; }
     if (!rc.ray.intersectPlane(pl, hit)) return; const f = rmFoot(ob.it, ob.d.r || 0); const x = Math.round(hit.x + HX - f.w / 2), z = Math.round(hit.z + HZ - f.d / 2);
     if ((x !== ob.d.x || z !== ob.d.z) && fits(ob.it, x, z, ob.d.r || 0, ob)) { ob.d.x = x; ob.d.z = z; place(ob); drag.moved = true; } });
-  const up = () => { drag = null; }; cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+  const up = () => { drag = null; spinX = null; }; cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
   /* 고르기 칸에서 고른 물건 */
   const spot = it => { if (RM_KIND[it.s].wall) { for (const w of ['l', 'b']) for (const p of (w === 'b' ? [1, 8, 0, 9] : [1, 4, 2, 5, 0, 3])) if (wallFits(w, p)) return {w, p}; return null; }
     const order = []; for (let z = 0; z < RM_D; z++) for (let x = 0; x < RM_W; x++) order.push([x, z]); const byWall = ['bed', 'desk', 'sofa', 'shelf', 'lamp', 'plant'].includes(it.s), sc = ([x, z]) => byWall ? Math.min(x, z) * 6 + Math.hypot(x - 4.5, z - 2.5) * .3 : Math.hypot(x - 5, z - 3.5); order.sort((a, b) => sc(a) - sc(b));   /* 큰 가구·스탠드·화분은 벽 쪽부터 */
@@ -16699,11 +16709,12 @@ function rmStage(T, host, R, u, onSel) {
   function goTo(gx, gz) { if (gx < 0 || gz < 0 || gx >= RM_W || gz >= RM_D || blocked(gx, gz)) return; const [sx, sz] = cellOf(pet.x, pet.z), r = route(sx, sz, gx, gz); if (!r) return;
     pet.path = [cellC(sx, sz)].concat(r.map(c => cellC(c[0], c[1]))); [pet.tx, pet.tz] = pet.path.shift(); pet.ctrl = 10; pet.t = 0; [mark.position.x, mark.position.z] = cellC(gx, gz); mark.material.opacity = .9; }
   const KEYS = {ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0]};
-  function onKey(e) { const d = KEYS[e.key]; if (!d || dead || !host.isConnected) return; e.preventDefault(); if (pet.path.length >= 1) return;
+  function onKey(e) { const k = KEYS[e.key]; if (!k || dead || !host.isConnected) return; e.preventDefault(); if (pet.path.length >= 1) return;
+    const a = A0 + rotC, sx = k[0] * Math.cos(a) + k[1] * Math.sin(a), sz = -k[0] * Math.sin(a) + k[1] * Math.cos(a), d = Math.abs(sx) > Math.abs(sz) ? [Math.sign(sx), 0] : [0, Math.sign(sz)];   /* 화면 위·아래·왼쪽·오른쪽에 가장 가까운 칸 방향 */
     const [bx, bz2] = cellOf(pet.tx, pet.tz), nx = bx + d[0], nz = bz2 + d[1]; pet.ctrl = 10;
     if (nx < 0 || nz < 0 || nx >= RM_W || nz >= RM_D || blocked(nx, nz)) { me.rotation.y = Math.atan2(d[0], d[1]); return; } pet.path.push(cellC(nx, nz)); }
   window.addEventListener('keydown', onKey);
-  const loop = now => { if (dead) return; requestAnimationFrame(loop); if (!host.isConnected) return; const dt = Math.min(.05, (now - last) / 1000), t = now / 1000; last = now; fit();
+  const loop = now => { if (dead) return; requestAnimationFrame(loop); if (!host.isConnected) return; const dt = Math.min(.05, (now - last) / 1000), t = now / 1000; last = now; fit(); if (Math.abs(rotT - rotC) > 1e-4) { rotC += (rotT - rotC) * Math.min(1, dt * 8); if (Math.abs(rotT - rotC) < 1e-4) rotC = rotT; camAt(rotC); proj(); }
     objs.forEach(o => { o.g.position.x += (o.tx - o.g.position.x) * Math.min(1, dt * 14); o.g.position.z += (o.tz - o.g.position.z) * Math.min(1, dt * 14);
       if (o.drop) { o.g.position.y = Math.max(o.ty, o.g.position.y - dt * 9); if (o.g.position.y <= o.ty) { o.drop = 0; o.bounce = .25; } } else if (o.bounce) { o.bounce = Math.max(0, o.bounce - dt); o.g.scale.setScalar(RM_FS * (1 + Math.sin(o.bounce * 25) * o.bounce * .25)); } else o.g.position.y += (o.ty - o.g.position.y) * Math.min(1, dt * 14); });
     if (sel) { const k = RM_KIND[sel.it.s]; ring.visible = !k.wall; if (!k.wall) { const f = rmFoot(sel.it, sel.d.r || 0); ring.position.set(sel.g.position.x, .03, sel.g.position.z); ring.scale.set(f.w * 1.05, f.d * 1.05, 1); ring.material.opacity = .55 + Math.sin(t * 6) * .35; } } else ring.visible = false;
