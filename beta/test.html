@@ -1565,7 +1565,7 @@ function validateContent() {
 <script>
 /* ================= 저장 ================= */
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-const APP_VERSION = '16.447', APP_DATE = '2026-12-15 2329';
+const APP_VERSION = '16.448', APP_DATE = '2026-12-15 2331';
 /* v16.260 얻은 글쇠(키캡) 한 가지 모양 — 1장 v16.180 키캡을 기준으로, 장 조명·화면 거리에 상관없이 1~10장이 같게 보이도록 그늘과 색을 미리 칠함(빛을 받지 않음).
    __axKeyMesh(T, ch): 떠오르는 글쇠 하나 · __axKeyLine(T, cam, MG, n): 화면에서 늘 같은 거리·자리에 줄 서는 자리 */
 /* v16.299 구르미(영어판 3·4·5장이 함께 씀): 모아와 늘 함께 다니는 작은 구름(1·2장과 같은 모습). follow면 모아 왼쪽 조금 앞 위(화면 기준)에 떠서 따라옴.
@@ -15705,7 +15705,7 @@ build(E) { const {T, S, rnd, M, add, flat, MG, burst, sleep} = E;
 };
 })();
 </script>
-<script type="text/plain" id="a3-lib-suhodae">/* 글쇠 수호대 v2.0 (v16.447, 선생님 "시작") — 반 전체가 마을 문을 지키는 지키기 게임. 새 모듈: 다른 장 모듈은 고치지 않고 불러 쓰기만 함 */
+<script type="text/plain" id="a3-lib-suhodae">/* 글쇠 수호대 v2.1 (v16.448, 선생님 "시작") — 반 전체가 마을 문을 지키는 지키기 게임. 새 모듈: 다른 장 모듈은 고치지 않고 불러 쓰기만 함 */
 (function () {
 /* ── 글쇠 수호대 규칙(화면과 떨어진 부분: TV·혼자·집 모드·규칙 계산이 함께 씀) ── */
 const SU = {
@@ -15865,7 +15865,7 @@ function suSim(prof, n, seed) {
 }
 
 /* ── 글쇠 수호대 화면·입력·연결 ── */
-const SUHO_VER = 'v2.0';
+const SUHO_VER = 'v2.1';
 const suTouch = matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
 const suEsc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const suStore = {get(k, d) { try { const v = localStorage.getItem('suho_' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('suho_' + k, JSON.stringify(v)); } catch (e) {} }};
@@ -16856,8 +16856,7 @@ function suhoMenu(r, homeOnly) {
   cfg.course = course; cfg.name = u ? u.name : '나'; cfg.av = u ? avatarOf(u) : '🐱'; cfg.lv = u && u.name !== TEACHER ? (progOf(u, course).unlocked || 1) : Math.min(Ls.length, cfg.lv || Ls.length);
   const ov = r.querySelector('.suho-ov'), card = r.querySelector('.suho-card'), cls = typeof classAvailableFor === 'function' && classAvailableFor(); ov.classList.add('on');
   const draw = () => {
-    if (homeOnly) { card.innerHTML = '<h1>🛡️ 글쇠 수호대</h1><p>먹구름이 글쇠 돌을 노려요. 컴퓨터 친구들과 우리 마을 문을 지켜요!</p><p class="suho-small">교실에서는 선생님이 방을 열면 반 친구들과 함께 해요</p><div><button class="go" data-local="1">집에서 하기</button></div><p><button data-room="1">🏠 내 방 꾸미기</button><button data-x="1">닫기</button></p>';
-      card.querySelector('[data-local]').onclick = () => { ov.classList.remove('on'); suhoLocal(r, Object.assign({}, cfg, {bots: 7, startRound: 1})); };
+    if (homeOnly) { card.innerHTML = '<h1>🛡️ 글쇠 수호대</h1><p>먹구름이 글쇠 돌을 노려요. 선생님이 교실 방을 열면 반 친구들과 함께 우리 마을 문을 지켜요!</p><p class="suho-small">지금은 방이 닫혀 있어요 · 내 방을 꾸밀 수 있어요</p><p><button class="go" data-room="1">🏠 내 방 꾸미기</button><button data-x="1">닫기</button></p>';   /* v16.448 학생 집 모드 없앰(선생님 "필요 없음") */
       card.querySelector('[data-room]').onclick = () => suhoRoom(r, draw); card.querySelector('[data-x]').onclick = suhoClose; return; }
     card.innerHTML = '<h1>🛡️ 글쇠 수호대</h1><p>먹구름이 글쇠 돌을 노려요. 반 전체가 문을 지켜요!</p>'
       + (cls ? '<h2>📺 교실 방 열기</h2><label>점검용 컴퓨터 학생 <b>' + cfg.bots + '</b>명</label><input type="range" min="0" max="24" value="' + cfg.bots + '" data-b="1"><label>판 골라 시작(점검용) <b>' + cfg.startRound + '</b></label><input type="range" min="1" max="15" value="' + cfg.startRound + '" data-s="1"><div><button class="go" data-tv="1">방 열기(TV 화면)</button></div>' : '<p class="suho-small">교실 방은 반 코드가 있어야 열 수 있어요</p>')
@@ -16880,7 +16879,7 @@ async function suhoOpen() {
 
 window.__SUHO = {open: suhoOpen, ver: SUHO_VER, sim: suSim};
 })();</script>
-<script id="suho-card-js">/* 글쇠 수호대 지도 카드(v16.422, v16.423 집 모드) — 줄다리기 카드 아래. 선생님은 방 열기·점검, 학생은 방이 열렸으면 교실로, 아니면 집에서 하기 */
+<script id="suho-card-js">/* 글쇠 수호대 지도 카드(v16.422, v16.448 학생 집 모드 없앰) — 줄다리기 카드 아래. 선생님은 방 열기·점검, 학생은 방이 열렸으면 교실로, 아니면 내 방 꾸미기 */
 (function () {
   let roomOn = false, watching = '', off = null;
   const teacher = () => (typeof isTeacher === 'function' && isTeacher()) || (typeof LOCAL_CHECK !== 'undefined' && LOCAL_CHECK);
@@ -16896,11 +16895,11 @@ window.__SUHO = {open: suhoOpen, ver: SUHO_VER, sim: suSim};
   const upd = () => {
     const b = document.getElementById('boss-card'); if (!b) return; let c = document.getElementById('suho-card');
     if (!c) { c = document.createElement('div'); c.className = 'card gamecard'; c.id = 'suho-card'; c.style.cssText = 'display:none;margin-top:14px';
-      c.innerHTML = '<div class="icon" style="background:#e3ecff;font-size:28px">🛡️</div><div class="body"><div class="name">글쇠 수호대</div><div class="desc">먹구름에 적힌 낱말을 쳐서 우리 마을 문을 지켜요. 교실에서는 반 전체가, 집에서는 컴퓨터 친구와 함께!</div></div><button class="btn" id="suho-card-btn">들어가기</button>';
+      c.innerHTML = '<div class="icon" style="background:#e3ecff;font-size:28px">🛡️</div><div class="body"><div class="name">글쇠 수호대</div><div class="desc">먹구름에 적힌 낱말을 쳐서 우리 마을 문을 지켜요. 선생님이 방을 열면 반 전체가 함께 해요.</div></div><button class="btn" id="suho-card-btn">들어가기</button>';
       b.after(c); c.querySelector('#suho-card-btn').onclick = open; }
     watch(); const u = typeof user === 'function' && user(), show = teacher() || !!u;
     const d = show ? 'flex' : 'none'; if (c.style.display !== d) c.style.display = d;
-    const live = !teacher() && typeof classAvailable === 'function' && classAvailable() && roomOn, txt = live ? '🔔 선생님이 방을 열었어요! 들어가기' : teacher() ? '들어가기' : '집에서 하기', bt = c.querySelector('#suho-card-btn'); if (bt.textContent !== txt) bt.textContent = txt; bt.classList.toggle('sec', !live && !teacher());
+    const live = !teacher() && typeof classAvailable === 'function' && classAvailable() && roomOn, txt = live ? '🔔 선생님이 방을 열었어요! 들어가기' : teacher() ? '들어가기' : '🏠 내 방 꾸미기', bt = c.querySelector('#suho-card-btn'); if (bt.textContent !== txt) bt.textContent = txt; bt.classList.toggle('sec', !live && !teacher());
   };
   const go = () => { upd(); const b = document.getElementById('boss-card'); if (b && window.MutationObserver) new MutationObserver(upd).observe(b, {attributes: true}); setInterval(upd, 2000); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
