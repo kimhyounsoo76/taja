@@ -1565,7 +1565,7 @@ function validateContent() {
 <script>
 /* ================= 저장 ================= */
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-const APP_VERSION = '16.460', APP_DATE = '2026-12-16 0118';
+const APP_VERSION = '16.461', APP_DATE = '2026-12-16 0122';
 /* v16.260 얻은 글쇠(키캡) 한 가지 모양 — 1장 v16.180 키캡을 기준으로, 장 조명·화면 거리에 상관없이 1~10장이 같게 보이도록 그늘과 색을 미리 칠함(빛을 받지 않음).
    __axKeyMesh(T, ch): 떠오르는 글쇠 하나 · __axKeyLine(T, cam, MG, n): 화면에서 늘 같은 거리·자리에 줄 서는 자리 */
 /* v16.299 구르미(영어판 3·4·5장이 함께 씀): 모아와 늘 함께 다니는 작은 구름(1·2장과 같은 모습). follow면 모아 왼쪽 조금 앞 위(화면 기준)에 떠서 따라옴.
@@ -15705,7 +15705,7 @@ build(E) { const {T, S, rnd, M, add, flat, MG, burst, sleep} = E;
 };
 })();
 </script>
-<script type="text/plain" id="a3-lib-suhodae">/* 글쇠 수호대 v2.6 (v16.460, 선생님 "시작") — 반 전체가 마을 문을 지키는 지키기 게임. 새 모듈: 다른 장 모듈은 고치지 않고 불러 쓰기만 함 */
+<script type="text/plain" id="a3-lib-suhodae">/* 글쇠 수호대 v2.7 (v16.461, 선생님 "시작") — 반 전체가 마을 문을 지키는 지키기 게임. 새 모듈: 다른 장 모듈은 고치지 않고 불러 쓰기만 함 */
 (function () {
 /* ── 글쇠 수호대 규칙(화면과 떨어진 부분: TV·혼자·집 모드·규칙 계산이 함께 씀) ── */
 const SU = {
@@ -15865,7 +15865,7 @@ function suSim(prof, n, seed) {
 }
 
 /* ── 글쇠 수호대 화면·입력·연결 ── */
-const SUHO_VER = 'v2.6';
+const SUHO_VER = 'v2.7';
 const suTouch = matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
 const suEsc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const suStore = {get(k, d) { try { const v = localStorage.getItem('suho_' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('suho_' + k, JSON.stringify(v)); } catch (e) {} }};
@@ -16262,6 +16262,7 @@ const SUHO_CSS = `
 #suho-root .suho-word{position:absolute;left:0;top:0;transform:translate(-50%,-100%);background:#fffdf5;color:#14324a;border-radius:10px;padding:1px 8px 2px;font-weight:900;font-size:clamp(12px,1.9vmin,20px);white-space:nowrap;box-shadow:0 3px 0 #c9b98a}
 #suho-root .suho-word.big{font-size:clamp(14px,2.3vmin,24px);background:#ffe8cc}
 #suho-root .suho-word.mine{background:#fff3bf;box-shadow:0 3px 0 #f08c00;font-size:clamp(18px,3.4vmin,34px)}
+#suho-root .suho-word.help{background:#d3f9d8;box-shadow:0 3px 0 #2f9e44}#suho-root .suho-word.help::before{content:'🤝 ';font-size:.8em}
 #suho-root .suho-word.aim{background:#ffe066;outline:3px solid #f08c00}
 #suho-root .suho-word span.d{color:#b8c2cc}#suho-root .suho-word span.c{background:#fff;border-radius:.2em;box-shadow:inset 0 -3px 0 #f08c00}#suho-root .suho-word.aim.bad{background:#ffc9c9;outline-color:#e03131}
 #suho-root .suho-word i{font-style:normal;font-size:.7em;color:#e8590c;margin-left:4px}
@@ -16350,7 +16351,7 @@ function suhoScreen(root, mode) {
       placed.push({x: p.x, y: p.y, w, h}); d.style.display = ''; d.style.transform = `translate(${p.x}px,${p.y}px) translate(-50%,-100%)`; d.style.left = '0'; d.style.top = '0';
       const isMine = mine && mine.has(c.id) && mode !== 'tv', aim = X.aim === c.id; const hp = c.hp > 1 ? '<i>×' + c.hp + '</i>' : '';
       const html = (aim ? [...c.word].map((ch, k) => '<span class="' + (k < X.aimDone ? 'd' : k === X.aimDone ? 'c' : '') + '">' + suEsc(ch === ' ' ? ' ' : (k === X.aimDone && X.aimKK ? partialChar(ch, X.aimKK) : ch)) + '</span>').join('') : suEsc(c.word)) + hp;
-      if (d._h !== html) { d._h = html; d.innerHTML = html; } d.className = 'suho-word' + (c.big ? ' big' : '') + (isMine && c.mineRoad ? ' mine' : '') + (aim ? ' aim' + (performance.now() - (root._miss || 0) < 280 ? ' bad' : '') : ''); });
+      if (d._h !== html) { d._h = html; d.innerHTML = html; } d.className = 'suho-word' + (c.big ? ' big' : '') + (isMine && c.mineRoad ? ' mine' : '') + (isMine && !c.mineRoad ? ' help' : '') + (aim ? ' aim' + (performance.now() - (root._miss || 0) < 280 ? ' bad' : '') : ''); });
     for (; i < wPool.length; i++) wPool[i].style.display = 'none';
     let j = 0; const put = (s, text, cls) => { if (!s || s.z > 1) return; const d = nPool[j] || el(nPool, 'suho-name'); j++; d.style.display = ''; d.style.transform = `translate(${s.x}px,${s.y}px) translate(-50%,-100%)`; d.style.left = '0'; d.style.top = '0'; if (d.textContent !== text) d.textContent = text; d.className = 'suho-name' + cls; };
     const byRoad = {}; (V.players || []).forEach(p => { (byRoad[p.road] = byRoad[p.road] || []).push(p); });
@@ -16372,7 +16373,7 @@ function suhoTyper(root, lang, onBreak) {
   const draw = () => { if (!T.aim) { now.innerHTML = '&nbsp;'; return; } const chars = [...T.aim.word], cur = T.pos < T.aim.units.length ? T.aim.units[T.pos].ci : 99, kk = T.aim.units.slice(0, T.pos).filter(u => u.ci === cur).length;
     now.innerHTML = chars.map((c, i) => '<span class="' + (i < cur ? 'd' : i === cur ? 'c' : '') + '">' + suEsc(c === ' ' ? ' ' : (i === cur && kk ? partialChar(c, kk) : c)) + '</span>').join(''); };
   const hint = () => { const t = T.aim || T.cands[0]; if (typeof KB !== 'undefined' && KB.setNext) try { KB.setNext(t ? t.units[T.aim ? T.pos : 0] : null); } catch (e) {} };
-  T.setCands = list => { T.cands = list.map(c => { let units = null; try { units = textUnits(c.word, lang); } catch (e) {} return units ? {id: c.id, word: c.word, units, d: c.d} : null; }).filter(Boolean).sort((a, b) => a.d - b.d);
+  T.setCands = list => { T.cands = list.map(c => { let units = null; try { units = textUnits(c.word, lang); } catch (e) {} return units ? {id: c.id, word: c.word, units, d: c.d, m: c.mineRoad ? 0 : 1} : null; }).filter(Boolean).sort((a, b) => (a.m - b.m) || (a.d - b.d));   /* 첫 글자가 겹치면 내 길 구름 먼저 */
     if (T.aim) { const same = T.cands.find(c => c.id === T.aim.id); if (!same || same.word !== T.aim.word) { T.aim = null; T.pos = 0; draw(); } }
     if (!T.aim) { const f = T.cands[0]; const h = f ? '<span style="opacity:.55">' + suEsc(f.word) + '</span>' : '&nbsp;'; if (now._h !== h) { now._h = h; now.innerHTML = h; } } else now._h = ''; hint(); };
   T.key = (code, shift) => { const ch = keyChar(code, shift, lang); if (ch == null || ch === '\n' || ch === '\b') return;
@@ -16393,7 +16394,7 @@ const suView = (W, myKey) => { const me = W.players.find(p => p.key === myKey);
 /* 내가 칠 수 있는 구름: 내 길, 내 길이 비면 옆 길(내 글쇠로 칠 수 있는 낱말만), 요요가 부르면 그 길도 */
 const suTargets = (V, road, bank) => { const mine = V.clouds.filter(c => c.road === road); mine.forEach(c => { c.mineRoad = true; });
   const W = {nroads: V.nroads}; const help = V.clouds.filter(c => c.road !== road && (suNear(W, c.road, road) || c.road === V.callRoad) && c.d < SU.GATE_R + SU.SEA_D * .7 && bank.ok(c.word));
-  return mine.length ? mine.concat(V.callRoad >= 0 && V.callRoad !== road ? help.filter(c => c.road === V.callRoad) : []) : help; };
+  return mine.concat(help); };   /* v16.461 내 길에 구름이 있어도 이웃 두 길(·도움 요청 길)의 문 가까운 구름을 언제든 도울 수 있음 */
 
 /* 상자: 판을 깰 때마다 하나(아이마다 다른 물건) */
 function suBox() {
