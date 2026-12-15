@@ -1565,7 +1565,7 @@ function validateContent() {
 <script>
 /* ================= 저장 ================= */
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-const APP_VERSION = '16.468', APP_DATE = '2026-12-16 0219';
+const APP_VERSION = '16.469', APP_DATE = '2026-12-16 0223';
 /* v16.260 얻은 글쇠(키캡) 한 가지 모양 — 1장 v16.180 키캡을 기준으로, 장 조명·화면 거리에 상관없이 1~10장이 같게 보이도록 그늘과 색을 미리 칠함(빛을 받지 않음).
    __axKeyMesh(T, ch): 떠오르는 글쇠 하나 · __axKeyLine(T, cam, MG, n): 화면에서 늘 같은 거리·자리에 줄 서는 자리 */
 /* v16.299 구르미(영어판 3·4·5장이 함께 씀): 모아와 늘 함께 다니는 작은 구름(1·2장과 같은 모습). follow면 모아 왼쪽 조금 앞 위(화면 기준)에 떠서 따라옴.
@@ -15705,7 +15705,7 @@ build(E) { const {T, S, rnd, M, add, flat, MG, burst, sleep} = E;
 };
 })();
 </script>
-<script type="text/plain" id="a3-lib-suhodae">/* 글쇠 수호대 v3.4 (v16.468, 선생님 "시작") — 반 전체가 마을 문을 지키는 지키기 게임. 새 모듈: 다른 장 모듈은 고치지 않고 불러 쓰기만 함 */
+<script type="text/plain" id="a3-lib-suhodae">/* 글쇠 수호대 v3.5 (v16.469, 선생님 "시작") — 반 전체가 마을 문을 지키는 지키기 게임. 새 모듈: 다른 장 모듈은 고치지 않고 불러 쓰기만 함 */
 (function () {
 /* ── 글쇠 수호대 규칙(화면과 떨어진 부분: TV·혼자·집 모드·규칙 계산이 함께 씀) ── */
 const SU = {
@@ -15877,7 +15877,7 @@ function suSim(prof, n, seed) {
 }
 
 /* ── 글쇠 수호대 화면·입력·연결 ── */
-const SUHO_VER = 'v3.4';
+const SUHO_VER = 'v3.5';
 /* v16.467 글쇠 돌 색: 남은 만큼 금빛(1) → 주황(.66) → 빨강(.33) → 잿빛(0) */
 const suStoneCol = tw => { const S = [[1, '#ffe08a', '#ffb800'], [.66, '#ffa94d', '#ff7a00'], [.33, '#ff6b6b', '#e03131'], [0, '#7d7f86', '#2b2d33']]; tw = Math.max(0, Math.min(1, tw));
   const h = s => [1, 3, 5].map(i => parseInt(s.slice(i, i + 2), 16)), mix = (a, b, t) => '#' + h(a).map((v, i) => Math.round(v + (h(b)[i] - v) * t).toString(16).padStart(2, '0')).join('');
@@ -16038,7 +16038,7 @@ function SuhoStage(host, kidView) {
     const bed = (x, z) => { for (let j = 0; j < (low ? 5 : 10); j++) { const fx = x + (rnd() - .5) * 2.4, fz = z + (rnd() - .5) * 2.4; add(new T.CylinderGeometry(.015, .015, .3, 4), M('#2f9e44'), fx, .25, fz); add(new T.SphereGeometry(.13, 6, 4), M(flowerC[j % flowerC.length]), fx, .42, fz); } };
     const line = (x, z, a) => { const l = new T.Group(); l.position.set(x, 0, z); l.rotation.y = -a; S.add(l); [-1, 1].forEach(s => add(new T.BoxGeometry(.08, 1.7, .08), wood, s * 1.3, .85, 0, l)); add(new T.BoxGeometry(2.6, .03, .03), M('#f8f9fa'), 0, 1.6, 0, l); ['#ff8787', '#74c0fc', '#ffe066'].forEach((c, j) => add(new T.BoxGeometry(.45, .55, .03), M(c), -.8 + j * .8, 1.3, 0, l)); };
     for (let k = 0; k < 4; k++) [-1, 1].forEach((s, h) => {
-      const [x1, z1, a1] = P(6.8, s * 22.5, k); [well, (x, z) => bench(x, z, a1), pot, (x, z) => tree(x, z, .8)][(k * 2 + h) % 4](x1, z1);
+      const [x1, z1, a1] = P(GR + 5.6, s * 27, k);   /* v16.469 광장은 친구들 자리로 비우고 섬 가장자리로 */ [well, (x, z) => bench(x, z, a1), pot, (x, z) => tree(x, z, .8)][(k * 2 + h) % 4](x1, z1);
       if (low) return;
       const [x2, z2, a2] = P(GR + 3.4, s * 20, k); [(x, z) => field(x, z, a2), bed][(k + h) % 2](x2, z2);
       const [x3, z3, a3] = P(GR + 3.2, s * 34, k); [(x, z) => { tree(x - .8, z, .9); tree(x + .8, z + .6, 1.1); tree(x, z - .9, .8); }, (x, z) => line(x, z, a3)][(k + h + 1) % 2](x3, z3); }); }
@@ -16097,7 +16097,7 @@ const house = (x, z, w, d, h, roof, ry, trim) => { const g = new T.Group(); g.po
   const TRIM = ['#3f7fbf', '#d9534f', '#3d8a36', '#c9684e', '#5b4a9e'];
   const plateTex = {}; const nameTex = nm => plateTex[nm] || (plateTex[nm] = canvasTex(256, 64, x => { x.fillStyle = '#fff8e8'; x.fillRect(0, 0, 256, 64); x.strokeStyle = '#7a5230'; x.lineWidth = 6; x.strokeRect(3, 3, 250, 58); x.fillStyle = '#3b2a17'; x.font = '900 40px ' + FONT; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(nm, 128, 34); }));
   /* v16.466 집 자리: 문 바로 안쪽 줄부터, 길 사이에 부채꼴로(길 위·대각선 길 자리 비움), 구역마다 14채 */
-  const SLOTS = []; [[GR - 2.5, [12, -12, 22.5, -22.5, 33, -33]], [GR - 6, [13, -13, 29, -29]], [GR - 9.5, [20, -20]], [GR - 12.5, [24, -24]]].forEach(([r, L]) => L.forEach(d => SLOTS.push([r, d * Math.PI / 180])));
+  const SLOTS = []; [[GR - 2.5, [12, -12, 22.5, -22.5, 33, -33]], [GR - 6, [13, -13, 29, -29]], [GR - 9.5, [20, -20]]].forEach(([r, L]) => L.forEach(d => SLOTS.push([r, d * Math.PI / 180])));
   const HOUSES = new Map(), used = Array.from({length: 4}, () => new Set());
   const houseAt = (h, i) => {
     const k = h.road % 4; let sl = SLOTS.findIndex((_, j) => !used[k].has(j)); if (sl < 0) { sl = SLOTS.length + used[k].size; } used[k].add(sl);
@@ -16233,11 +16233,15 @@ const house = (x, z, w, d, h, roof, ry, trim) => { const g = new T.Group(); g.po
     const keep = new Set(); (v.clouds || []).forEach(c => { keep.add(c.id); let o = CL.get(c.id); if (!o) { o = mkMob(MODEL[c.kind] || 'normal'); if (o.ring) { S.remove(o.ring); o.ring = null; } o.pos = cloudPos(c, new T.Vector3()); o.s = 0; o.boost = c.kind === 'captain' ? 1.7 : c.kind === 'mung' ? 1.2 : 1; CL.set(c.id, o); } o.c = c; });
     CL.forEach((o, id) => { if (!keep.has(id) && o.die == null) o.die = 0; }); };
   const removeCloud = id => { const o = CL.get(id); if (!o) return; S.remove(o.g); if (o.ring) S.remove(o.ring); CL.delete(id); };
-  const friendGo = (k, p, y) => { const f = FR[k]; if (!f) return; f.to.set(p.x, y != null ? y : 0, p.z); };
+  const roadOfP = p => { let b = 0, bd = 9; for (let k = 0; k < nroads; k++) { const a = roadAngle(k), d = Math.abs(Math.atan2(Math.sin(Math.atan2(p.z, p.x) - a), Math.cos(Math.atan2(p.z, p.x) - a))); if (d < bd) { bd = d; b = k; } } return b; };
+  const friendGo = (k, p, y) => { const f = FR[k]; if (!f) return; const yy = y != null ? y : 0; f.q = [];   /* v16.469 땅으로 다니는 친구는 길을 따라(광장 → 길 → 목적지), 집·소품을 지나가지 않게 */
+    if (!f.fly && f.p) { const far = v => Math.hypot(v.x, v.z) > 7.5, from = f.p, kf = roadOfP(from), kt = roadOfP(p);
+      if (far(from) && (!far(p) || kf !== kt)) { const w = at(kf, 6, 0); f.q.push(w); } if (far(p) && (!far(from) || kf !== kt)) { const w = at(kt, 6, 0); f.q.push(w); } }
+    f.q.push(new T.Vector3(p.x, yy, p.z)); f.to.copy(f.q.shift()); };
   const fx = e => {
     if (e.t === 'break' || e.t === 'hit') { const o = CL.get(e.id), p = o ? o.g.position.clone() : cloudPos({road: e.road, d: e.d || GR + 4, lane: e.lane}, new T.Vector3()); const k = KIDS.get(e.key);
       if (k) { const from = k.g.position.clone().add(new T.Vector3(0, 1.6, 0)); shoot(from, p); k.pop = .35; } burst(p, e.t === 'break' ? 16 : 8, '#e9e4ff', 3);
-      if (e.t === 'break') { toStone(p, o && o.c ? o.c.word : '', e.sq); removeCloud(e.id); if (e.sq && FR.sq.on) { FR.sq.dash = 1; friendGo('sq', p.clone().multiplyScalar(.5)); } } else if (o) { o.g.scale.multiplyScalar(.85); o.hitT = .3; } }
+      if (e.t === 'break') { toStone(p, o && o.c ? o.c.word : '', e.sq); removeCloud(e.id); if (e.sq && FR.sq.on) { FR.sq.dash = 1; friendGo('sq', at(e.road != null ? e.road : roadOfP(p), Math.min(GR - 2, Math.hypot(p.x, p.z) * .5), 0)); } } else if (o) { o.g.scale.multiplyScalar(.85); o.hitT = .3; } }
     else if (e.t === 'tutgone') { const o = CL.get(e.id); if (o) { burst(o.g.position, 10, '#b2f2bb', 2.2); removeCloud(e.id); } }
     else if (e.t === 'shieldhit') { const o = CL.get(e.id); if (o) { burst(o.g.position, 14, '#bff4ff', 3); toStone(o.g.position.clone(), o.c ? o.c.word : '', 0); removeCloud(e.id); } }
     else if (e.t === 'leak') { const o = CL.get(e.id); if (o) burst(o.g.position, 10, '#5a5f7a', 2.2); shake = .2; }   /* v16.467 문을 뚫은 구름은 사라지지 않고 글쇠 돌로 */
@@ -16247,9 +16251,9 @@ const house = (x, z, w, d, h, roof, ry, trim) => { const g = new T.Group(); g.po
     else if (e.t === 'tower') { shake = .7; stonePulse = -1; burst(new T.Vector3(0, 3.4, 0), 22, '#ff8787', 4); if (e.id) removeCloud(e.id); }
     else if (e.t === 'shield') { dome.visible = true; burst(new T.Vector3(0, 6, 0), 30, '#bff4ff', 6); }
     else if (e.t === 'friend') { const f = FR[e.k]; if (f) { f.on = 1; f.arr = 2.4; f.p.set(0, 26, 6); f.g.position.copy(f.p); f.g.visible = true; friendGo(e.k, new T.Vector3(1.5, 0, 4.2)); burst(new T.Vector3(0, 4, 4), 20, '#ffe066', 4); } }
-    else if (e.t === 'owl') { if (FR.owl.on) { FR.owl.road = e.road; friendGo('owl', at(e.road, GR + 4, 0), 5); } }
-    else if (e.t === 'bot') { if (FR.bot.on) { FR.bot.road = e.road; FR.bot.work = 3; friendGo('bot', at(e.road, GR - 1.2, 2.6)); } }
-    else if (e.t === 'gull') { if (FR.gull.on) { FR.gull.road = e.road; FR.gull.work = 5; friendGo('gull', at(e.road, GR + 2, 0), 7); } }
+    else if (e.t === 'owl') { if (FR.owl.on) { FR.owl.road = e.road; friendGo('owl', at(e.road, GR + 4, 0), 8.5); } }
+    else if (e.t === 'bot') { if (FR.bot.on) { FR.bot.road = e.road; FR.bot.work = 3; friendGo('bot', at(e.road, GR - 1.2, 1.5)); } }
+    else if (e.t === 'gull') { if (FR.gull.on) { FR.gull.road = e.road; FR.gull.work = 5; friendGo('gull', at(e.road, GR + 2, 0), 9.5); } }
     else if (e.t === 'giant') { const o = CL.get(e.id); if (FR.giant.on) { FR.giant.road = e.road; FR.giant.work = 4; FR.giant.hold = e.id; friendGo('giant', at(e.road, GR + 1.5, -2.8)); } if (o) o.held = 4; }
   };
   const view = {mode: kidView ? 'kid' : 'tv', me: null, w: 0, h: 0};
@@ -16274,8 +16278,9 @@ const house = (x, z, w, d, h, roof, ry, trim) => { const g = new T.Group(); g.po
     const myRoad = V ? V.myRoad : -1;
     Object.values(FR).forEach(f => { if (!f.on) return; if (f.arr > 0) f.arr -= dt; if (f.work > 0) { f.work -= dt; if (f.work <= 0) { f.road = -1; friendGo(f.k, new T.Vector3(Math.cos(clock + f.k.length) * 5.5, 0, Math.sin(clock + f.k.length) * 5.5)); } }
       if (f.k === 'sq' && !(f.dash > 0) && Math.random() < dt * .4) friendGo('sq', new T.Vector3((Math.random() - .5) * 8, 0, (Math.random() - .5) * 8)); if (f.dash > 0) { f.dash -= dt; if (f.dash <= 0) friendGo('sq', new T.Vector3(2.6, 0, 2.6)); }
-      if (f.k === 'owl' && f.road >= 0 && V && V.owlRoad !== f.road && V.owlRoad >= 0) { f.road = V.owlRoad; friendGo('owl', at(V.owlRoad, GR + 4, 0), 5); }
-      const fly = f.fly ? 1 : 0, sp = f.arr > 0 ? 1.6 : f.k === 'giant' ? .8 : 2.2; f.p.lerp(f.to, Math.min(1, dt * sp)); f.g.position.copy(f.p); if (fly) f.g.position.y = Math.max(f.p.y, 3 + Math.sin(clock * 2) * .4) + (f.arr > 0 ? f.arr * 6 : 0); else f.g.position.y = f.arr > 0 ? f.arr * 9 : Math.abs(Math.sin(clock * (f.hop ? 9 : 5))) * (f.hop ? .3 : .08);
+      if (f.k === 'owl' && f.road >= 0 && V && V.owlRoad !== f.road && V.owlRoad >= 0) { f.road = V.owlRoad; friendGo('owl', at(V.owlRoad, GR + 4, 0), 8.5); }
+      if (f.q && f.q.length && Math.hypot(f.to.x - f.p.x, f.to.z - f.p.z) < .5) f.to.copy(f.q.shift());
+      const fly = f.fly ? 1 : 0, sp = (f.arr > 0 ? 1.6 : f.k === 'giant' ? .8 : 2.2) * (f.q && f.q.length ? 1.6 : 1); f.p.lerp(f.to, Math.min(1, dt * sp)); f.g.position.copy(f.p); if (fly) f.g.position.y = Math.max(f.p.y, 3 + Math.sin(clock * 2) * .4) + (f.arr > 0 ? f.arr * 6 : 0); else f.g.position.y = f.arr > 0 ? f.arr * 9 : Math.abs(Math.sin(clock * (f.hop ? 9 : 5))) * (f.hop ? .3 : .08);
       const d = tmp.copy(f.to).sub(f.p); if (d.lengthSq() > .04) f.g.rotation.y = Math.atan2(d.x, d.z); else if (f.road >= 0) f.g.rotation.y = Math.atan2(dirOf(f.road).x, dirOf(f.road).z);
       if (f.wings) f.wings.forEach((w, i) => { w.rotation.z = (i ? -1 : 1) * Math.sin(clock * 12) * .5; });
       if (f.legs && f.legs.length === 2) f.legs.forEach((l, i) => { l.rotation.x = Math.sin(clock * 8 + i * Math.PI) * (d.lengthSq() > .04 ? .5 : 0); });
